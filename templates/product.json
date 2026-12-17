@@ -1,0 +1,158 @@
+{
+  "sections": {
+    "ring": {
+      "type": "ring",
+      "settings": {}
+    },
+    "set": {
+      "type": "set",
+      "settings": {}
+    },
+    "about": {
+      "type": "ring-made",
+      "settings": {}
+    },
+    "hand": {
+      "type": "ring-hand",
+      "settings": {}
+    },
+    "forhim": {
+      "type": "for-him",
+      "settings": {}
+    },
+    "questions": {
+      "type": "questions",
+      "settings": {}
+    },
+    "more": {
+      "type": "ring-more",
+      "settings": {}
+    },
+    "reviews": {
+      "type": "reviews-example",
+      "blocks": {
+        "r1": {
+          "type": "card",
+          "settings": {
+            "ring": "kelham",
+            "photo": "say-kelham-pov-2.jpg",
+            "title": "Walking the dog",
+            "text": "Example text: two or three lines about forgetting he has it on.",
+            "name": "Customer name",
+            "kind": "day"
+          }
+        },
+        "r2": {
+          "type": "card",
+          "settings": {
+            "ring": "rannoch",
+            "photo": "say-rannoch-worn.jpg",
+            "title": "How it looks in person",
+            "text": "Example text: two or three lines about the antler, the weight and what people say when they notice it.",
+            "name": "Customer name",
+            "kind": "day"
+          }
+        },
+        "r3": {
+          "type": "card",
+          "settings": {
+            "ring": "kelham",
+            "photo": "say-kelham-pov-beach.jpg",
+            "title": "She bought it for him",
+            "text": "Example text: two or three lines about guessing his size, then swapping it for free.",
+            "name": "Customer name",
+            "kind": "gift fit"
+          }
+        },
+        "r4": {
+          "type": "card",
+          "settings": {
+            "ring": "kelham",
+            "photo": "say-kelham-pov-garage.jpg",
+            "title": "In the garage",
+            "text": "Example text: two or three lines about spanners, engines and no marks on the ring.",
+            "name": "Customer name",
+            "kind": "day"
+          }
+        },
+        "r5": {
+          "type": "card",
+          "settings": {
+            "ring": "fenwick",
+            "photo": "say-fenwick-worn.jpg",
+            "title": "The day itself",
+            "text": "Example text: two or three lines about the wedding, the box and his face.",
+            "name": "Customer name",
+            "kind": "gift"
+          }
+        },
+        "r6": {
+          "type": "card",
+          "settings": {
+            "ring": "kelham",
+            "photo": "say-kelham-pov-coffee.jpg",
+            "title": "How it fits",
+            "text": "Example text: two or three lines about the size, the free sizer and how it feels after a full day.",
+            "name": "Customer name",
+            "kind": "fit"
+          }
+        },
+        "r7": {
+          "type": "card",
+          "settings": {
+            "ring": "thorne",
+            "photo": "say-thorne-worn.jpg",
+            "title": "At work",
+            "text": "Example text: two or three lines about wearing it with his hands in an engine.",
+            "name": "Customer name",
+            "kind": "day"
+          }
+        },
+        "r8": {
+          "type": "card",
+          "settings": {
+            "ring": "cooper",
+            "photo": "say-cooper-worn.jpg",
+            "title": "A night out",
+            "text": "Example text: two or three lines about the oak, and who asked about it first.",
+            "name": "Customer name",
+            "kind": "day"
+          }
+        },
+        "r9": {
+          "type": "card",
+          "settings": {
+            "ring": "blackwell",
+            "photo": "say-blackwell-worn.jpg",
+            "title": "At the gym",
+            "text": "Example text: two or three lines about the weights, and the silicone ring.",
+            "name": "Customer name",
+            "kind": "day fit"
+          }
+        }
+      },
+      "block_order": [
+        "r1",
+        "r2",
+        "r3",
+        "r4",
+        "r5",
+        "r6",
+        "r7",
+        "r8",
+        "r9"
+      ],
+      "settings": {}
+    }
+  },
+  "order": [
+    "ring",
+    "set",
+    "reviews",
+    "about",
+    "hand",
+    "forhim",
+    "questions",
+    "more"
+  ]
+}

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#14161A">
+  <link rel="canonical" href="{{ canonical_url }}">
+  <link rel="icon" type="image/svg+xml" href="{{ 'icon.svg' | asset_url }}">
+  <title>{{ page_title }}{% unless page_title contains shop.name %} | {{ shop.name }}{% endunless %}</title>
+  {% if page_description %}<meta name="description" content="{{ page_description | escape }}">{% endif %}
+  {% render 'share-tags' %}
+  <link rel="preload" as="font" type="font/woff2" href="{{ 'montserrat-700.woff2' | asset_url }}" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="{{ 'jost-400.woff2' | asset_url }}" crossorigin>
+  <style>
+    @font-face{font-family:Montserrat;font-weight:600;font-display:swap;src:url({{ 'montserrat-600.woff2' | asset_url }}) format('woff2')}
+    @font-face{font-family:Montserrat;font-weight:700;font-display:swap;src:url({{ 'montserrat-700.woff2' | asset_url }}) format('woff2')}
+    @font-face{font-family:'Barlow Condensed';font-weight:600;font-display:swap;src:url({{ 'barlow-condensed-latin-600-normal.woff2' | asset_url }}) format('woff2')}
+    @font-face{font-family:'Barlow Condensed';font-weight:700;font-display:swap;src:url({{ 'barlow-condensed-latin-700-normal.woff2' | asset_url }}) format('woff2')}
+    @font-face{font-family:Jost;font-weight:400;font-display:swap;src:url({{ 'jost-400.woff2' | asset_url }}) format('woff2')}
+    @font-face{font-family:Jost;font-weight:500;font-display:swap;src:url({{ 'jost-500.woff2' | asset_url }}) format('woff2')}
+    @font-face{font-family:Jost;font-weight:600;font-display:swap;src:url({{ 'jost-600.woff2' | asset_url }}) format('woff2')}
+  </style>
+  {{ 'frangino.css' | asset_url | stylesheet_tag }}
+  {{ 'v5.css' | asset_url | stylesheet_tag }}
+  {{ content_for_header }}
+</head>
+<body>
+  <a class="sr" href="#main">Skip to the page</a>
+  {% sections 'header-group' %}
+  <main id="main" data-page>{{ content_for_layout }}</main>
+  {% sections 'footer-group' %}
+  {% render 'finder' %}
+  <dialog class="sheet" id="basket" aria-labelledby="bk-t" data-basket>
+    <div class="sh"><h2 id="bk-t">Your basket</h2><button class="ib" type="button" data-close aria-label="Close">{% render 'icon', name: 'close' %}</button></div>
+    <div class="lines"></div>
+    <div class="cf" hidden>
+      <div class="t"><span>Total</span><span data-total></span></div>
+      <p>Delivery is free, in the UK and Australia.</p>
+      <a class="btn" href="{{ routes.cart_url }}" data-checkout>Check out</a>
+    </div>
+  </dialog>
+  <script src="{{ 'frangino.js' | asset_url }}" defer></script>
+</body>
+</html>

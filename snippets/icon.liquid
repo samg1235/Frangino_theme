@@ -1,0 +1,28 @@
+{%- doc -%}
+  Line icons.
+  @param {string} name - which icon
+  @param {string} [class] - extra class
+{%- enddoc -%}
+<svg class="{{ class }}" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+{%- case name -%}
+  {%- when 'menu' -%}<path d="M4 8h20M4 14h20M4 20h20"/>
+  {%- when 'close' -%}<path d="M7 7l14 14M21 7L7 21"/>
+  {%- when 'basket' -%}<path d="M6 9h16l1 15H5L6 9zM10 9V7.500a4 4 0 0 1 8 0V9"/>
+  {%- when 'arrow' -%}<path d="M5 14h18M16 7l7 7-7 7" stroke-width="2.400"/>
+  {%- when 'plus' -%}<path d="M14 4v20M4 14h20" stroke-width="2.800"/>
+  {%- when 'check' -%}<path d="M5 15l6 6L23.500 8" stroke-width="2.500"/>
+  {%- when 'ring' -%}<circle cx="14" cy="14" r="10.500"/><circle cx="14" cy="14" r="7"/>
+  {%- when 'sizer' -%}<circle cx="14" cy="14" r="10"/><path d="M8 14h12M8 14l2.500-2.500M8 14l2.500 2.500M20 14l-2.500-2.500M20 14l-2.500 2.500"/>
+  {%- when 'swap' -%}<path d="M6 11a9 9 0 0 1 15.500-3.500L24 10M24 4.500V10h-5.500M22 17a9 9 0 0 1-15.500 3.500L4 18M4 23.500V18h5.500"/>
+  {%- when 'truck' -%}<path d="M3 7h13v13H3zM16 11h5l4 4.500V20h-9z"/><circle cx="8" cy="21" r="2.300" fill="var(--cut,#fff)"/><circle cx="20" cy="21" r="2.300" fill="var(--cut,#fff)"/>
+  {%- when 'back' -%}<path d="M9 6L4 11l5 5M4 11h13a6 6 0 0 1 0 12h-5"/>
+  {%- when 'shield' -%}<path d="M14 3l9 3.500V13c0 6-4 10-9 12-5-2-9-6-9-12V6.500L14 3zM9.500 13.500l3.200 3.200L19 10.500"/>
+  {%- when 'screen' -%}<rect x="7.500" y="2.500" width="13" height="23" rx="2.500"/><circle cx="14" cy="13" r="4.200"/>
+  {%- when 'post' -%}<path d="M3 7h22v14H3zM3 8l11 8L25 8"/>
+  {%- when 'water' -%}<path d="M14 3c4.500 5.500 7.500 9 7.500 13a7.500 7.500 0 0 1-15 0C6.500 12 9.500 8.500 14 3z"/>
+  {%- when 'cloth' -%}<path d="M4 8c3-2.500 6 1 10 0s6-2.500 10 0v12c-4-2.500-6 1-10 0s-7 2.500-10 0V8zM9 13h6M9 16.500h9"/>
+  {%- when 'box' -%}<path d="M4.500 14h19v8.500a1.500 1.500 0 0 1-1.500 1.500h-16a1.500 1.500 0 0 1-1.500-1.500V14zM4.500 14L7 4.500h14l2.500 9.500" stroke-width="1"/><path d="M9.800 14a4.200 4.200 0 0 1 8.400 0M11.400 14a2.600 2.600 0 0 1 5.200 0" stroke-width="1"/>
+  {%- when 'silicone' -%}<ellipse cx="14" cy="10" rx="9" ry="4.200" stroke-width="1"/><path d="M5 10v7.500c0 2.300 4 4.200 9 4.200s9-1.900 9-4.200V10" stroke-width="1"/><path d="M8 15.500v4.200M11.500 16.500v4.700M16.500 16.500v4.700M20 15.500v4.200" stroke-width="1"/>
+  {%- when 'gauge' -%}<circle cx="9" cy="9" r="4.600" stroke-width="1"/><circle cx="19.500" cy="9.500" r="3.900" stroke-width="1"/><circle cx="9.500" cy="20" r="4" stroke-width="1"/><circle cx="19.500" cy="19.500" r="4.700" stroke-width="1"/>
+{%- endcase -%}
+</svg>

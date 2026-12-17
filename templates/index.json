@@ -1,0 +1,227 @@
+{
+  "sections": {
+    "hero": {
+      "type": "home-hero",
+      "settings": {
+        "photo": "pub-tall.jpg",
+        "wide": "pub.jpg",
+        "alt": "A man laughing with friends in a pub, his black ring on the hand around his pint",
+        "heading": "Rings made for everyday wear",
+        "text": "",
+        "button": "Shop the rings",
+        "link": "/collections/rings"
+      }
+    },
+    "trust": {
+      "type": "trust",
+      "settings": {}
+    },
+    "rings": {
+      "type": "rings-grid",
+      "settings": {
+        "heading": "Signature rings"
+      }
+    },
+    "types": {
+      "type": "types",
+      "settings": {
+        "heading": "Shop by style"
+      },
+      "blocks": {
+        "b1": {
+          "type": "type",
+          "settings": {
+            "text": "Wood inside",
+            "link": "/collections/wood-inside",
+            "photo": "oak.jpg"
+          }
+        },
+        "b2": {
+          "type": "type",
+          "settings": {
+            "text": "Wood inlay",
+            "link": "/collections/wood-inlay",
+            "photo": "antler.jpg"
+          }
+        },
+        "b3": {
+          "type": "type",
+          "settings": {
+            "text": "Hammered",
+            "link": "/collections/hammered",
+            "photo": "marlow-1.jpg"
+          }
+        },
+        "b4": {
+          "type": "type",
+          "settings": {
+            "text": "Plain",
+            "link": "/collections/plain",
+            "photo": "hand-8.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4"
+      ]
+    },
+    "set": {
+      "type": "set",
+      "settings": {}
+    },
+    "pairs": {
+      "type": "pairs",
+      "settings": {}
+    },
+    "everyday": {
+      "type": "everyday",
+      "settings": {
+        "photo": "groom.jpg",
+        "alt": "A groom wearing the Dunmore, fixing his cuff",
+        "heading": "Put it on and get on with your day",
+        "one": "Shrugs off keys, tools and gym bars",
+        "two": "Rounded inside, so it slides on easily",
+        "three": "If it cracks in the first 2 years, we replace it once, free"
+      }
+    },
+    "forhim": {
+      "type": "for-him",
+      "settings": {}
+    },
+    "questions": {
+      "type": "questions",
+      "settings": {}
+    },
+    "reviews": {
+      "type": "reviews-example",
+      "blocks": {
+        "r1": {
+          "type": "card",
+          "settings": {
+            "ring": "kelham",
+            "photo": "say-kelham-pov-2.jpg",
+            "title": "Walking the dog",
+            "text": "Example text: two or three lines about forgetting he has it on.",
+            "name": "Customer name",
+            "kind": "day"
+          }
+        },
+        "r2": {
+          "type": "card",
+          "settings": {
+            "ring": "rannoch",
+            "photo": "say-rannoch-worn.jpg",
+            "title": "How it looks in person",
+            "text": "Example text: two or three lines about the antler, the weight and what people say when they notice it.",
+            "name": "Customer name",
+            "kind": "day"
+          }
+        },
+        "r3": {
+          "type": "card",
+          "settings": {
+            "ring": "kelham",
+            "photo": "say-kelham-pov-beach.jpg",
+            "title": "She bought it for him",
+            "text": "Example text: two or three lines about guessing his size, then swapping it for free.",
+            "name": "Customer name",
+            "kind": "gift fit"
+          }
+        },
+        "r4": {
+          "type": "card",
+          "settings": {
+            "ring": "kelham",
+            "photo": "say-kelham-pov-garage.jpg",
+            "title": "In the garage",
+            "text": "Example text: two or three lines about spanners, engines and no marks on the ring.",
+            "name": "Customer name",
+            "kind": "day"
+          }
+        },
+        "r5": {
+          "type": "card",
+          "settings": {
+            "ring": "fenwick",
+            "photo": "say-fenwick-worn.jpg",
+            "title": "The day itself",
+            "text": "Example text: two or three lines about the wedding, the box and his face.",
+            "name": "Customer name",
+            "kind": "gift"
+          }
+        },
+        "r6": {
+          "type": "card",
+          "settings": {
+            "ring": "kelham",
+            "photo": "say-kelham-pov-coffee.jpg",
+            "title": "How it fits",
+            "text": "Example text: two or three lines about the size, the free sizer and how it feels after a full day.",
+            "name": "Customer name",
+            "kind": "fit"
+          }
+        },
+        "r7": {
+          "type": "card",
+          "settings": {
+            "ring": "thorne",
+            "photo": "say-thorne-worn.jpg",
+            "title": "At work",
+            "text": "Example text: two or three lines about wearing it with his hands in an engine.",
+            "name": "Customer name",
+            "kind": "day"
+          }
+        },
+        "r8": {
+          "type": "card",
+          "settings": {
+            "ring": "cooper",
+            "photo": "say-cooper-worn.jpg",
+            "title": "A night out",
+            "text": "Example text: two or three lines about the oak, and who asked about it first.",
+            "name": "Customer name",
+            "kind": "day"
+          }
+        },
+        "r9": {
+          "type": "card",
+          "settings": {
+            "ring": "blackwell",
+            "photo": "say-blackwell-worn.jpg",
+            "title": "At the gym",
+            "text": "Example text: two or three lines about the weights, and the silicone ring.",
+            "name": "Customer name",
+            "kind": "day fit"
+          }
+        }
+      },
+      "block_order": [
+        "r1",
+        "r2",
+        "r3",
+        "r4",
+        "r5",
+        "r6",
+        "r7",
+        "r8",
+        "r9"
+      ],
+      "settings": {}
+    }
+  },
+  "order": [
+    "hero",
+    "trust",
+    "rings",
+    "pairs",
+    "types",
+    "set",
+    "reviews",
+    "everyday",
+    "forhim",
+    "questions"
+  ]
+}

@@ -1,0 +1,35 @@
+{%- liquid
+  assign wood = true
+  assign black = true
+  if product != blank
+    if product.metafields.custom.water
+      assign wood = false
+    endif
+    assign low = product.title | downcase
+    unless low contains 'black'
+      assign black = false
+    endunless
+  endif
+-%}
+{%- capture a_size -%}Choose “Send me a free sizer” when you order. The sizer comes first, you email us the size, then we send the ring. You can also measure a ring he already wears with our size finder.{%- endcapture -%}
+{%- capture a_swap -%}No, the metal is too hard. That’s why the sizer is free. If it still doesn’t fit, post it back unworn within {{ settings.swap_days }} days and we send the new size free, once.{%- endcapture -%}
+{%- capture a_break -%}Keys and tools won’t easily mark it. It’s hard rather than bendy, so a heavy knock on stone can crack it. If that happens in the first {{ settings.crack_years }} years, we replace it once, free.{%- endcapture -%}
+{%- capture a_off -%}Yes. It can’t be cut like gold, but a jeweller or a hospital emergency department can crack it off with locking pliers.{%- endcapture -%}
+{%- capture a_time -%}{{ settings.days_min }} to {{ settings.days_max }} working days, tracked and free, in the UK and Australia.{%- endcapture -%}
+{%- capture a_back -%}Yes, unworn, within {{ settings.return_days }} days of delivery. You pay the return postage.{%- endcapture -%}
+<section class="sec"><div class="wrap faqs">
+  <h2>{{ section.settings.heading }}</h2>
+  <div class="faq">
+    {% render 'faq-item', q: 'What if I don’t know the size?', a: a_size %}
+    {% render 'faq-item', q: 'Can a tungsten ring be resized?', a: a_swap %}
+    {% render 'faq-item', q: 'Will it scratch or break?', a: a_break %}
+    {% if black %}{% render 'faq-item', q: 'Does the black wear off?', a: 'The black is a thin coating on the tungsten. It holds up well to daily wear. After some years the edges can show a little grey.' %}{% endif %}
+    {% if wood %}{% render 'faq-item', q: 'Can the wood get wet?', a: 'Washing your hands is fine. Take it off to swim or bathe.' %}{% else %}{% render 'faq-item', q: 'Can it get wet?', a: 'Yes. There’s no wood in this one, so showers and swimming are fine.' %}{% endif %}
+    {% render 'faq-item', q: 'Can it come off in an emergency?', a: a_off %}
+    {% render 'faq-item', q: 'How long is delivery?', a: a_time %}
+    {% render 'faq-item', q: 'Can I send it back?', a: a_back %}
+  </div>
+</div></section>
+{% schema %}
+{ "name": "Questions", "settings": [{ "type": "text", "id": "heading", "label": "Heading", "default": "Questions" }], "presets": [{ "name": "Questions" }] }
+{% endschema %}

@@ -1,0 +1,17 @@
+{%- doc -%}
+  Address of a ring photo with nothing behind it, so it sits straight on the page. The first photo of each ring, and the pair photo, come from the theme files.
+  @param {product} product - the ring
+  @param {image} [image] - another photo of the ring, when it is not the first one
+  @param {number} w - width in pixels
+{%- enddoc -%}
+{%- liquid
+  assign size = w | append: 'x'
+  assign file = image.src | split: '/' | last | split: '?' | first | split: '.' | first
+  if image == blank
+    echo product.handle | append: '-clear.webp' | asset_img_url: size
+  elsif file contains '-pair'
+    echo product.handle | remove: '-pair' | append: '-pair-clear.webp' | asset_img_url: size
+  else
+    echo image | image_url: width: w
+  endif
+-%}

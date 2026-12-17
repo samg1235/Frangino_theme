@@ -1,0 +1,84 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Frangino",
+    "theme_version": "1.0.0",
+    "theme_author": "Frangino",
+    "theme_documentation_url": "https://www.frangino.com",
+    "theme_support_email": "support@frangino.com"
+  },
+  {
+    "name": "Contact details",
+    "settings": [
+      {
+        "type": "text",
+        "id": "email",
+        "label": "Email",
+        "default": "support@frangino.com"
+      },
+      {
+        "type": "text",
+        "id": "phone",
+        "label": "Phone",
+        "default": "+1 (607) 444-8642"
+      },
+      {
+        "type": "text",
+        "id": "address",
+        "label": "Address",
+        "default": "244 Spring St, New York, NY 10013, USA"
+      }
+    ]
+  },
+  {
+    "name": "Promises",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Change a number here and it changes everywhere, except in the policies"
+      },
+      {
+        "type": "number",
+        "id": "days_min",
+        "label": "Delivery from (working days)",
+        "default": 7
+      },
+      {
+        "type": "number",
+        "id": "days_max",
+        "label": "Delivery to (working days)",
+        "default": 14
+      },
+      {
+        "type": "number",
+        "id": "swap_days",
+        "label": "Free size swap (days)",
+        "default": 60
+      },
+      {
+        "type": "number",
+        "id": "return_days",
+        "label": "Returns (days)",
+        "default": 30
+      },
+      {
+        "type": "number",
+        "id": "crack_years",
+        "label": "Crack cover (years)",
+        "default": 2
+      }
+    ]
+  },
+  {
+    "name": "Before launch",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "example_reviews",
+        "label": "Show the example reviews",
+        "info": "For looking at the layout only. Turn this off before the store password comes off.",
+        "default": false
+      }
+    ]
+  }
+]

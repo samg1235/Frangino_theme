@@ -1,0 +1,5 @@
+<section class="dark"><div class="hdr"><h1>All types</h1></div></section>
+<section class="sec"><div class="wrap"><div class="grid">{%- for c in collections -%}{%- if c.featured_image != blank -%}<a class="card" href="{{ c.url }}"><div class="pic"><img src="{% if c.products.first %}{% render 'light-src', product: c.products.first, w: 700 %}{% else %}{{ c.featured_image | image_url: width: 700 }}{% endif %}" alt="" width="700" height="700" loading="lazy"></div><span class="nm">{{ c.title }}</span></a>{%- endif -%}{%- endfor -%}</div></div></section>
+{% schema %}
+{"name": "All types", "settings": [], "enabled_on": {"templates": ["list-collections"]}}
+{% endschema %}

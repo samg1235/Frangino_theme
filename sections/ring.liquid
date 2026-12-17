@@ -1,0 +1,93 @@
+{%- liquid
+  assign m = product.metafields.custom
+  assign name = m.plain_name | default: m.name | default: product.title
+  assign keep = ''
+  for image in product.images
+    assign file = image.src | split: '/' | last | split: '?' | first | split: '.' | first
+    assign end = file | split: '_' | first | slice: -2, 2
+    if file contains '-real-' or end != '-1'
+      assign keep = keep | append: forloop.index0 | append: ','
+    endif
+  endfor
+  assign keep = keep | split: ','
+  assign widths = product.options_by_name['Width'].values
+  assign is_pair = false
+  if product.type == 'Wedding ring pair'
+    assign is_pair = true
+    assign his = m.his_sizes | split: ','
+    assign her = m.her_sizes | split: ','
+  endif
+  assign when = settings.days_min | append: ',' | append: settings.days_max
+-%}
+<section class="ring">
+<div class="stage" style="background-image:url({{ 'stage-wide.jpg' | asset_url }})"></div>
+<div class="ring-top">
+  <div class="gal" aria-label="Photos of the {{ name | escape }}">
+    <div class="view"><ul class="track" tabindex="0">
+      <li data-name="ring"><img class="clear" src="{% render 'light-src', product: product, w: 1000 %}" alt="{{ name | escape }}: {{ m.line | downcase | escape }}" width="1000" height="1250" fetchpriority="high"></li>
+      {%- for k in keep -%}{%- assign n = k | plus: 0 -%}{%- assign image = product.images[n] -%}
+        {%- assign file = image.src | split: '/' | last | split: '?' | first | split: '.' | first -%}
+        <li data-name="{{ file }}"><img src="{% render 'light-src', product: product, image: image, w: 1000 %}" alt="{{ image.alt | escape }}" width="1000" height="1250" loading="lazy"></li>
+      {%- endfor -%}
+    </ul></div>
+    {%- assign total = keep.size | plus: 1 -%}{%- if keep.size > 0 -%}
+      <span class="pos" aria-hidden="true">1 / {{ total }}</span>
+      <div class="thumbs"><button type="button" aria-label="Photo 1" aria-current="true"><img src="{% render 'light-src', product: product, w: 160 %}" alt="" width="58" height="58" loading="lazy"></button>{%- for k in keep -%}{%- assign n = k | plus: 0 -%}<button type="button" aria-label="Photo {{ forloop.index | plus: 1 }}" aria-current="false"><img src="{% render 'light-src', product: product, image: product.images[n], w: 160 %}" alt="" width="58" height="58" loading="lazy"></button>{%- endfor -%}</div>
+    {%- endif -%}
+  </div>
+  <div class="name">
+    <p class="crumb"><a href="/collections/rings">All rings</a></p>
+    <h1>{{ name }}<span>{{ m.line }}</span></h1>
+    {%- if settings.example_reviews -%}<a class="rr" href="#reviews">{% render 'stars' %}<span>4.9</span><span>10,000+ reviews (example)</span></a>{%- endif -%}
+    <div class="story">{{ product.description }}</div>
+  </div>
+  <div class="buyc">
+  {%- form 'product', product, class: 'buy', data-buy: 'true', novalidate: 'novalidate' -%}
+    <p class="price">{{ product.price | money_without_trailing_zeros }}{% if product.compare_at_price > product.price %}<s>{{ product.compare_at_price | money_without_trailing_zeros }}</s><small>for two single rings</small>{% else %}<small>Delivery included</small>{% endif %}</p>
+    {%- if widths.size > 1 -%}
+      <fieldset class="step"><legend class="lb">Width</legend>
+        <div class="widths">
+          {%- for w in widths -%}
+            {%- assign n = w | split: ' ' | first -%}
+            <label><input type="radio" name="width" value="{{ w }}"{% if forloop.last %} checked{% endif %}><span class="w"><img src="{{ 'w' | append: n | append: '.jpg' | asset_url }}" alt="" width="320" height="320">{{ w }}</span></label>
+          {%- endfor -%}
+        </div>
+      </fieldset>
+    {%- elsif is_pair == false -%}
+      <input type="radio" name="width" value="{{ widths.first }}" checked hidden>
+    {%- endif -%}
+    {%- if is_pair -%}
+      <div class="step"><div class="lb"><label for="his">His size, 8 mm</label><button class="link" type="button" data-open="finder" data-for="#his">Find it</button></div>
+        <span class="sel"><select id="his" data-prop="His size (8 mm)"><option value="">Choose a size</option>{% for o in his %}<option value="{{ o }}">{{ o }}</option>{% endfor %}</select></span></div>
+      <div class="step"><div class="lb"><label for="her">Her size, 4 mm</label><button class="link" type="button" data-open="finder" data-for="#her">Find it</button></div>
+        <span class="sel"><select id="her" data-prop="Her size (4 mm)"><option value="">Choose a size</option>{% for o in her %}<option value="{{ o }}">{{ o }}</option>{% endfor %}</select></span></div>
+      <p class="err" role="alert" hidden>Please choose both sizes, or ask for a sizer first.</p>
+    {%- else -%}
+      <div class="step"><div class="lb"><label for="size">Size</label><button class="link" type="button" data-open="finder" data-for="#size">Find his size</button></div>
+        <div class="sizes" role="group" aria-label="Size"></div><span class="sel hide"><select id="size" data-size tabindex="-1" aria-hidden="true"><option value="">Choose a size</option></select></span>
+        <p class="note" hidden>We post a free sizer first. Email us the size, then we send the ring.</p>
+        <p class="err" role="alert" hidden>Please choose a size. Not sure? Pick “Send me a free sizer”.</p></div>
+    {%- endif -%}
+    <button class="btn" type="submit" data-label="Add to basket, {{ product.price | money_without_trailing_zeros }}"{% unless product.available %} disabled{% endunless %}>{% if product.available %}Add to basket{% else %}Sold out{% endif %}</button>
+    <p class="when">{% render 'icon', name: 'truck', class: 'ico' %}<span>Order today and it arrives between <b data-when="{{ when }}">{{ settings.days_min }} and {{ settings.days_max }} working days</b></span></p>
+    <ul class="prom">
+      <li>{% render 'icon', name: 'swap', class: 'ico' %}<span>Free size swap, {{ settings.swap_days }} days</span></li>
+      <li>{% render 'icon', name: 'back', class: 'ico' %}<span>{{ settings.return_days }}-day returns</span></li>
+      <li>{% render 'icon', name: 'shield', class: 'ico' %}<span>{{ settings.crack_years }} years crack cover</span></li>
+    </ul>
+    {%- if product.tags contains 'match-hers' and is_pair == false -%}
+      {%- assign pair_handle = product.handle | append: '-pair' -%}
+      {%- assign pair = all_products[pair_handle] -%}
+      {%- if pair != blank -%}
+        <a class="two" href="{{ pair.url }}"><img src="{% render 'light-src', product: pair, w: 260 %}" alt="" width="104" height="104" loading="lazy"><span><b>Make it a pair, {{ pair.price | money_without_trailing_zeros }}</b>8 mm for him and 4 mm for her, 10% less than two</span></a>
+      {%- endif -%}
+    {%- endif -%}
+    <script type="application/json" data-variants>[{%- for v in product.variants -%}{"id":{{ v.id }},"w":{{ v.option1 | json }},"s":{{ v.option2 | json }},"ok":{{ v.available }}}{% unless forloop.last %},{% endunless %}{%- endfor -%}]</script>
+  {%- endform -%}
+  </div>
+</div>
+</section>
+<div class="stick" aria-hidden="true"><div><b>{{ name }}</b><span>{{ product.price | money_without_trailing_zeros }}</span></div><button class="btn" type="button" tabindex="-1" data-label="Add to basket">Add to basket</button></div>
+{% schema %}
+{ "name": "Ring", "settings": [], "enabled_on": { "templates": ["product"] } }
+{% endschema %}

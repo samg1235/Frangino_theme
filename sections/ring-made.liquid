@@ -1,0 +1,20 @@
+{%- liquid
+  assign m = product.metafields.custom
+  assign name = m.plain_name | default: m.name | default: product.title
+  assign lines = m.points | newline_to_br | split: '<br />'
+-%}
+{%- if m.points != blank -%}
+<section class="made coal">
+  <div class="shot"><img src="{% render 'light-src', product: product, w: 1000 %}" alt="{{ product.featured_image.alt | escape }}" width="1000" height="1000" loading="lazy">
+    {%- for l in lines -%}{%- assign p = l | strip | split: '|' -%}{%- assign xy = p[0] | split: ',' -%}{%- comment -%} the ring is larger in the light photo {%- endcomment -%}{%- assign x = xy[0] | minus: 50 | times: 1.23 | plus: 50 | round -%}{%- assign y = xy[1] | minus: 49 | times: 1.23 | plus: 50.5 | round -%}<span class="dot" style="left:{{ x }}%;top:{{ y }}%" aria-hidden="true">{{ forloop.index }}</span>{%- endfor -%}
+  </div>
+  <div class="in">
+    <h2>About the {{ name }}</h2>
+    <div class="st">{{ product.description }}</div>
+    <ol>{%- for l in lines -%}{%- assign p = l | strip | split: '|' -%}<li><span class="num" aria-hidden="true">{{ forloop.index }}</span><div><b>{{ p[1] }}</b><p>{{ p[2] }}</p></div></li>{%- endfor -%}</ol>
+  </div>
+</section>
+{%- endif -%}
+{% schema %}
+{ "name": "About this ring", "settings": [], "enabled_on": { "templates": ["product"] } }
+{% endschema %}

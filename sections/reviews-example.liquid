@@ -1,0 +1,109 @@
+{%- comment -%} Example reviews, to see the layout. Turned off in Theme settings > Before launch, and replaced by real reviews. {%- endcomment -%}
+{%- if settings.example_reviews -%}
+{%- assign s = section.settings -%}
+<section class="sec rv{% if product %} full{% endif %}" id="reviews">
+  <div class="wrap rt"><h2>{{ s.heading }}</h2></div>
+  <div class="in4">
+    <div class="wrap">
+      <div class="sum"><div class="big"><b>{{ s.score }}</b><span>{% render 'stars' %}<span class="cnt">{{ s.count }} reviews <em>(example)</em></span></span></div></div>
+      <div class="bars">
+        {%- assign bars = s.bars | split: ',' -%}
+        {%- for w in bars -%}<p><span>{{ 6 | minus: forloop.index }} star</span><i style="--w:{{ w | strip }}%"></i><span>{{ w | strip }}%</span></p>{%- endfor -%}
+      </div>
+      <div class="chips">
+        <button type="button" value="" aria-pressed="true" data-pick>All</button><button type="button" value="fit" aria-pressed="false" data-pick>Size and fit</button><button type="button" value="day" aria-pressed="false" data-pick>Everyday wear</button><button type="button" value="gift" aria-pressed="false" data-pick>Bought for him</button>
+      </div>
+    </div>
+    <ul class="rvs">
+      {%- for pass in (1..2) -%}
+        {%- for block in section.blocks -%}
+          {%- assign b = block.settings -%}
+          {%- assign mine = false -%}
+          {%- if product.handle != blank and product.handle contains b.ring -%}{%- assign mine = true -%}{%- endif -%}
+          {%- if pass == 1 and mine == false -%}{%- continue -%}{%- endif -%}
+          {%- if pass == 2 and mine -%}{%- continue -%}{%- endif -%}
+          {%- assign ring = all_products[b.ring] -%}
+          {%- assign ring_name = ring.metafields.custom.plain_name | default: ring.title -%}
+          <li data-k="{{ b.kind }}" {{ block.shopify_attributes }}><img src="{{ b.photo | asset_url }}" alt="Hand wearing the {{ ring_name }} ring" width="900" height="1125" loading="lazy"><div class="tx">{% render 'stars' %}<h3>{{ b.title }}</h3><p>{{ b.text }}</p><p class="who"><span>{{ b.name }}</span><a href="{{ ring.url }}">{{ ring_name }}, 8&nbsp;mm</a></p></div></li>
+        {%- endfor -%}
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+{%- endif -%}
+{% schema %}
+{
+  "name": "Example reviews",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "What customers say"
+    },
+    {
+      "type": "text",
+      "id": "score",
+      "label": "Score",
+      "default": "4.9"
+    },
+    {
+      "type": "text",
+      "id": "count",
+      "label": "Number of reviews",
+      "default": "10,000+"
+    },
+    {
+      "type": "text",
+      "id": "bars",
+      "label": "Percent for 5, 4, 3, 2 and 1 star",
+      "default": "93,5,1,0,1"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "card",
+      "name": "Review",
+      "settings": [
+        {
+          "type": "text",
+          "id": "ring",
+          "label": "Ring (end of its address)",
+          "default": "kelham"
+        },
+        {
+          "type": "text",
+          "id": "photo",
+          "label": "Photo file"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Text"
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Name",
+          "default": "Customer name"
+        },
+        {
+          "type": "text",
+          "id": "kind",
+          "label": "Filter words (fit, day, gift)"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Example reviews"
+    }
+  ]
+}
+{% endschema %}

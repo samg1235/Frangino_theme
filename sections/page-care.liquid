@@ -1,0 +1,13 @@
+<section class="rte">
+  <h1>{{ page.title }}</h1>
+  <p>Tungsten needs almost nothing. Wood needs a little more.</p>
+  <ul class="facts">
+    <li>{% render 'icon', name: 'water', class: 'ico' %}<div><b>Wood rings</b><span>Washing hands is fine. Take the ring off to swim, bathe or wash up, and dry it if it gets soaked.</span></div></li>
+    <li>{% render 'icon', name: 'cloth', class: 'ico' %}<div><b>Cleaning</b><span>Warm water, a drop of washing-up liquid and a soft cloth. No bleach or jewellery dip.</span></div></li>
+    <li>{% render 'icon', name: 'silicone', class: 'ico' %}<div><b>Heavy lifting</b><span>Wear the silicone ring for weights, climbing and work with machines.</span></div></li>
+    <li>{% render 'icon', name: 'shield', class: 'ico' %}<div><b>Hard knocks</b><span>Tungsten doesn’t bend. Dropped on stone, it can crack. In the first {{ settings.crack_years }} years we replace it once, free.</span></div></li>
+  </ul>
+</section>
+{% schema %}
+{ "name": "Ring care", "settings": [], "enabled_on": { "templates": ["page"] } }
+{% endschema %}
