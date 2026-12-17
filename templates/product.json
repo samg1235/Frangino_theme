@@ -1,0 +1,41 @@
+{
+  "sections": {
+    "ring": {
+      "type": "ring",
+      "settings": {}
+    },
+    "set": {
+      "type": "set",
+      "settings": {}
+    },
+    "about": {
+      "type": "ring-made",
+      "settings": {}
+    },
+    "hand": {
+      "type": "ring-hand",
+      "settings": {}
+    },
+    "forhim": {
+      "type": "for-him",
+      "settings": {}
+    },
+    "questions": {
+      "type": "questions",
+      "settings": {}
+    },
+    "more": {
+      "type": "ring-more",
+      "settings": {}
+    }
+  },
+  "order": [
+    "ring",
+    "set",
+    "about",
+    "hand",
+    "forhim",
+    "questions",
+    "more"
+  ]
+}

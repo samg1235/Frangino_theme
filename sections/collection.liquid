@@ -1,0 +1,21 @@
+<section class="dark"><div class="hdr"><h1>{{ collection.title }}</h1>{% if collection.description != blank %}<p class="lead">{{ collection.description | strip_html }}</p>{% endif %}</div></section>
+<nav class="chips" aria-label="Types of ring">
+  {%- assign links = 'All:rings,Wood inside:wood-inside,Wood inlay:wood-inlay,Hammered:hammered,Plain:plain,Matching sets:match-hers' | split: ',' -%}
+  {%- for l in links -%}{%- assign a = l | split: ':' -%}<a href="/collections/{{ a[1] }}"{% if collection.handle == a[1] %} aria-current="page"{% endif %}>{{ a[0] }}</a>{%- endfor -%}
+</nav>
+{%- paginate collection.products by 24 -%}
+<section class="sec" style="padding-top:22px"><div class="wrap">
+  <div class="grid">
+    {%- for product in collection.products -%}{%- liquid
+      assign eager = false
+      if forloop.index < 5
+        assign eager = true
+      endif
+    -%}{% render 'ring-card', product: product, eager: eager %}{%- else -%}<p>No rings here yet. <a href="/collections/rings">See all rings</a></p>{%- endfor -%}
+  </div>
+  {%- if paginate.pages > 1 -%}<p style="margin-top:30px">{{ paginate | default_pagination }}</p>{%- endif -%}
+</div></section>
+{%- endpaginate -%}
+{% schema %}
+{ "name": "List of rings", "settings": [], "enabled_on": { "templates": ["collection"] } }
+{% endschema %}

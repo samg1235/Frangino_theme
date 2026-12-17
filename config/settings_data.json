@@ -1,0 +1,12 @@
+{
+  "current": {
+    "email": "support@frangino.com",
+    "phone": "+1 (607) 444-8642",
+    "address": "244 Spring St, New York, NY 10013, USA",
+    "days_min": 7,
+    "days_max": 14,
+    "swap_days": 60,
+    "return_days": 30,
+    "crack_years": 2
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "sections": {
+    "main": {
+      "type": "collection",
+      "settings": {}
+    },
+    "questions": {
+      "type": "questions",
+      "settings": {}
+    }
+  },
+  "order": [
+    "main",
+    "questions"
+  ]
+}

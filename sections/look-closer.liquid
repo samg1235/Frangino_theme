@@ -1,0 +1,23 @@
+<section class="dark sec">
+  <div class="wrap" style="margin-bottom:22px"><h2>{{ section.settings.heading }}</h2><p class="lead">{{ section.settings.text }}</p></div>
+  <div class="slide" tabindex="0" aria-label="Materials">
+    {%- for block in section.blocks -%}
+      <div class="mat" {{ block.shopify_attributes }}><img src="{{ block.settings.photo | asset_url }}" alt="{{ block.settings.title | escape }}, close up" width="900" height="900" loading="lazy"><div><h3>{{ block.settings.title }}</h3><p>{{ block.settings.text }}</p></div></div>
+    {%- endfor -%}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Look closer",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Look closer" },
+    { "type": "text", "id": "text", "label": "Text", "default": "What the rings are made of." }
+  ],
+  "blocks": [{ "type": "material", "name": "Material", "settings": [
+    { "type": "text", "id": "title", "label": "Name", "default": "Oak" },
+    { "type": "text", "id": "text", "label": "Text", "default": "Cut thin and fitted inside the metal. The grain is different on every ring." },
+    { "type": "text", "id": "photo", "label": "Photo file", "default": "oak.jpg" }
+  ] }],
+  "presets": [{ "name": "Look closer" }]
+}
+{% endschema %}
