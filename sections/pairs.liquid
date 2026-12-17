@@ -3,7 +3,20 @@
 <section class="sec"><div class="wrap">
   <h2>{{ section.settings.heading }}</h2><p class="lead">{{ section.settings.text }}</p>
   <div class="pairs">
-    {%- for product in pairs.products limit: 3 -%}{% render 'ring-card', product: product %}{%- endfor -%}
+    {%- for product in pairs.products limit: 3 -%}{%- liquid
+      assign couple = nil
+      for image in product.images
+        if image.src contains '-worn'
+          assign couple = image
+          break
+        endif
+      endfor
+    -%}
+    {%- if couple -%}<a class="card duo" href="{{ product.url }}">
+      <div class="pic"><img src="{{ couple | image_url: width: 900 }}" alt="{{ couple.alt | default: product.title | escape }}" width="900" height="1125" loading="lazy"><span class="rings"><img src="{% render 'light-src', product: product, w: 300 %}" alt="" width="104" height="104" loading="lazy"></span></div>
+      <span class="nm"><span>{{ product.metafields.custom.plain_name | default: product.title }}</span><span>{{ product.price | money_without_trailing_zeros }}</span></span>
+      <span class="ds">{{ product.metafields.custom.line }}</span>
+    </a>{%- else -%}{% render 'ring-card', product: product %}{%- endif -%}{%- endfor -%}
   </div>
 </div></section>
 {%- endif -%}

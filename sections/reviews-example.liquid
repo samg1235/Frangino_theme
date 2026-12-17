@@ -24,7 +24,7 @@
           {%- if pass == 2 and mine -%}{%- continue -%}{%- endif -%}
           {%- assign ring = all_products[b.ring] -%}
           {%- assign ring_name = ring.metafields.custom.plain_name | default: ring.title -%}
-          <li data-k="{{ b.kind }}" {{ block.shopify_attributes }}><img src="{{ b.photo | asset_url }}" alt="Hand wearing the {{ ring_name }} ring" width="900" height="1125" loading="lazy"><div class="tx">{% render 'stars' %}<h3>{{ b.title }}</h3><p>{{ b.text }}</p><p class="who"><span>{{ b.name }}</span><a href="{{ ring.url }}">{{ ring_name }}, 8&nbsp;mm</a></p></div></li>
+          <li data-k="{{ b.kind }}" {{ block.shopify_attributes }}><img src="{{ b.photo | asset_url }}" alt="Hand wearing the {{ ring_name }} ring" width="900" height="1125" loading="lazy"><div class="tx">{% render 'stars' %}<h3>{{ b.title }}</h3><p>{{ b.text }}</p><p class="who"><span>{{ b.name }}</span><a href="{{ ring.url }}">{{ ring_name }}{% unless ring.type contains 'pair' %}, 8&nbsp;mm{% endunless %}</a></p></div></li>
         {%- endfor -%}
       {%- endfor -%}
     </ul>

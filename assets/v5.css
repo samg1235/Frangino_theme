@@ -150,3 +150,8 @@ h2{font-size:56px;letter-spacing:0}.top .logo svg{width:164px}
 .grid .wide-hand{grid-column:span 2;position:relative;display:block;border-radius:var(--r);overflow:hidden;color:#fff;text-decoration:none;min-height:100%}.wide-hand img{width:100%;height:100%;min-height:230px;max-height:460px;object-fit:cover}.wide-hand span{position:absolute;inset:auto 0 0;padding:60px 16px 14px;background:linear-gradient(rgba(10,10,12,0),rgba(10,10,12,.72));font-weight:600;font-size:18px}
 @media(min-width:1000px){.wide-hand img{position:absolute;inset:0;max-height:none}.wide-hand span{font-size:21px;padding:80px 22px 20px}}
 .rvs .who>span{white-space:normal}
+
+/* couples on the matching sets */
+.card.duo .pic{aspect-ratio:auto;position:relative}.card.duo .pic>img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}.duo .rings{position:absolute;right:10px;bottom:10px;width:84px;height:84px;border-radius:6px;background:var(--paper);display:grid;place-items:center}.duo .rings img{width:76px;height:76px;object-fit:contain}
+.kit .pic.own{background:#F2EEE6}.kit .pic.own img{object-fit:contain;padding:9%}
+@media(min-width:1000px){.duo .rings{width:104px;height:104px;right:14px;bottom:14px}.duo .rings img{width:94px;height:94px}}

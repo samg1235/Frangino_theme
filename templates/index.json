@@ -79,8 +79,8 @@
     "everyday": {
       "type": "everyday",
       "settings": {
-        "photo": "groom.jpg",
-        "alt": "A groom wearing the Dunmore, fixing his cuff",
+        "photo": "baby.jpg",
+        "alt": "A dad wearing the Antler ring, his baby holding on to his finger",
         "heading": "Put it on and get on with your day",
         "one": "Shrugs off keys, tools and gym bars",
         "two": "Rounded inside, so it slides on easily",
@@ -113,9 +113,9 @@
           "type": "card",
           "settings": {
             "ring": "rannoch",
-            "photo": "say-rannoch-worn.jpg",
-            "title": "How it looks in person",
-            "text": "Example text: two or three lines about the antler, the weight and what people say when they notice it.",
+            "photo": "say-rannoch-baby.jpg",
+            "title": "Wore it the day she was born",
+            "text": "Example text: two or three lines about wearing it every day since the baby came.",
             "name": "Callum R., Edinburgh (example)",
             "kind": "day"
           }
@@ -134,37 +134,26 @@
         "r4": {
           "type": "card",
           "settings": {
-            "ring": "kelham",
-            "photo": "say-kelham-pov-garage.jpg",
-            "title": "In the garage",
-            "text": "Example text: two or three lines about spanners, engines and no marks on the ring.",
-            "name": "Danny W., Cardiff (example)",
-            "kind": "day"
-          }
-        },
-        "r5": {
-          "type": "card",
-          "settings": {
-            "ring": "fenwick",
-            "photo": "say-fenwick-worn.jpg",
+            "ring": "rowan-pair",
+            "photo": "say-rowan-wedding.jpg",
             "title": "The day itself",
             "text": "Example text: two or three lines about the wedding, the box and his face.",
             "name": "Hannah P., York (example)",
             "kind": "gift"
           }
         },
-        "r6": {
+        "r5": {
           "type": "card",
           "settings": {
-            "ring": "aldous",
-            "photo": "say-aldous-worn.jpg",
+            "ring": "kelham",
+            "photo": "say-kelham-coffee.jpg",
             "title": "How it fits",
             "text": "Example text: two or three lines about the size, the free sizer and how it feels after a full day.",
             "name": "Tom H., Manchester (example)",
             "kind": "fit"
           }
         },
-        "r7": {
+        "r6": {
           "type": "card",
           "settings": {
             "ring": "thorne",
@@ -175,7 +164,29 @@
             "kind": "day"
           }
         },
+        "r7": {
+          "type": "card",
+          "settings": {
+            "ring": "calder-pair",
+            "photo": "say-calder-train.jpg",
+            "title": "One each",
+            "text": "Example text: two or three lines about picking a set, and getting both sizes right first time.",
+            "name": "Marcus D., Birmingham (example)",
+            "kind": "gift fit"
+          }
+        },
         "r8": {
+          "type": "card",
+          "settings": {
+            "ring": "rannoch",
+            "photo": "say-rannoch-guitar.jpg",
+            "title": "Still like new",
+            "text": "Example text: two or three lines about playing every night, and no marks on the ring.",
+            "name": "Danny W., Cardiff (example)",
+            "kind": "day"
+          }
+        },
+        "r9": {
           "type": "card",
           "settings": {
             "ring": "cooper",
@@ -185,28 +196,17 @@
             "name": "Lewis K., Glasgow (example)",
             "kind": "day"
           }
-        },
-        "r9": {
-          "type": "card",
-          "settings": {
-            "ring": "blackwell",
-            "photo": "say-blackwell-worn.jpg",
-            "title": "At the gym",
-            "text": "Example text: two or three lines about the weights, and the silicone ring.",
-            "name": "Marcus D., Birmingham (example)",
-            "kind": "day fit"
-          }
         }
       },
       "block_order": [
         "r1",
-        "r2",
+        "r8",
         "r3",
         "r4",
         "r5",
         "r6",
         "r7",
-        "r8",
+        "r2",
         "r9"
       ],
       "settings": {}
