@@ -5,6 +5,9 @@
   for image in product.images
     assign file = image.src | split: '/' | last | split: '?' | first | split: '.' | first
     assign end = file | split: '_' | first | slice: -2, 2
+    if product.type == 'Wedding ring pair' and file contains '-pair'
+      continue
+    endif
     if file contains '-real-' or end != '-1'
       assign keep = keep | append: forloop.index0 | append: ','
     endif
