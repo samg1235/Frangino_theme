@@ -39,13 +39,13 @@
   /* ---------- swipe the rings: everything follows the finger ---------- */
   function roll(s) {
     const t = $('.rl-track', s), li = $$('li', t); if (!li.length) return;
-    const tx = $('.rl-txt', s), [h, p, pr] = ['h3', 'p', '.price'].map((q) => $(q, tx)), go = $('.rl-buy .btn', s), peek = $('.rl-peek', s), small = $('img', peek), big = $('.rl-hand img', s), dots = $('.rl-dots', s);
+    const tx = $('.rl-txt', s), h = $('h3', tx), go = $('.rl-buy .btn', s), peek = $('.rl-peek', s), small = $('img', peek), big = $('.rl-hand img', s), dots = $('.rl-dots', s);
     const rgb = li.map((x) => { const c = (x.dataset.glow || '#B0713A').replace('#', ''); return [0, 2, 4].map((i) => parseInt(c.substr(i, 2), 16)); });
     dots.replaceChildren(...li.map(() => el('i'))); const dot = [...dots.children];
     let at = -1, tick = 0, seen = false, rest = 0;
     const hand = (on) => { s.classList.toggle('hand-on', on); peek.setAttribute('aria-pressed', on); $('b', peek).textContent = on ? 'Close' : 'See it on'; if (on && li[at].dataset.hand) big.src = li[at].dataset.hand; };
     const show = (i, first) => {
-      at = i; const d = li[i].dataset; h.textContent = d.name; p.textContent = d.line; pr.textContent = d.price; go.href = d.url; go.textContent = 'See the ' + d.name;
+      at = i; const d = li[i].dataset; h.textContent = d.name; go.href = d.url; go.setAttribute('aria-label', go.textContent + ': ' + d.name);
       peek.hidden = !d.hand; if (d.hand) small.src = d.hand.replace('width=1000', 'width=200');
       li.forEach((x, k) => { x.firstElementChild.tabIndex = k === i ? 0 : -1; });
       if (!first && seen && navigator.vibrate) { try { navigator.vibrate(8); } catch (e) { /* not allowed, fine */ } }
