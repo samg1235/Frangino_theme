@@ -1,0 +1,1 @@
+{ "type": "footer", "name": "Bottom", "sections": { "bottom": { "type": "footer", "settings": {} } }, "order": ["bottom"] }

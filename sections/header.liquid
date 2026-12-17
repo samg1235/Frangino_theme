@@ -1,0 +1,47 @@
+{%- liquid
+  assign s = section.settings
+  assign here = request.path
+-%}
+{% if s.bar != blank %}<p class="bar">{{ s.bar }}</p>{% endif %}
+<header class="top">
+  <div class="row">
+    <button class="ib menu-b" type="button" data-open="menu" aria-label="Open the menu">{% render 'icon', name: 'menu' %}</button>
+    <a class="logo" href="{{ routes.root_url }}" aria-label="{{ shop.name }}, home">{% render 'logo' %}</a>
+    <nav aria-label="Main">
+      {%- for block in section.blocks -%}
+        {%- if block.settings.on_computer -%}<a href="{{ block.settings.link }}"{% if here == block.settings.link %} aria-current="page"{% endif %} {{ block.shopify_attributes }}>{{ block.settings.text }}</a>{%- endif -%}
+      {%- endfor -%}
+    </nav>
+    <div class="r">
+      <button class="fs" type="button" data-open="finder">{% render 'icon', name: 'sizer' %}Find his size</button>
+      <a class="ib" href="{{ routes.cart_url }}" data-open="basket" aria-label="Basket">{% render 'icon', name: 'basket' %}<span class="count" data-count>{% if cart.item_count > 0 %}{{ cart.item_count }}{% endif %}</span></a>
+    </div>
+  </div>
+</header>
+<dialog class="sheet left" id="menu" aria-label="Menu">
+  <div class="sh"><h2>Menu</h2><button class="ib" type="button" data-close aria-label="Close">{% render 'icon', name: 'close' %}</button></div>
+  <nav class="menu" aria-label="Phone menu">
+    {%- for block in section.blocks -%}
+      <a href="{{ block.settings.link }}"{% if block.settings.photo == blank %} class="s"{% endif %}>
+        {%- if block.settings.photo != blank -%}<img src="{{ block.settings.photo | asset_url }}" alt="" width="52" height="52" loading="lazy">{%- endif -%}
+        {{ block.settings.text }}</a>
+    {%- endfor -%}
+  </nav>
+</dialog>
+{% schema %}
+{
+  "name": "Top of page",
+  "settings": [
+    { "type": "text", "id": "bar", "label": "Line at the very top", "default": "Free UK delivery and a free ring sizer" }
+  ],
+  "blocks": [
+    { "type": "link", "name": "Link", "settings": [
+      { "type": "text", "id": "text", "label": "Text", "default": "All rings" },
+      { "type": "text", "id": "link", "label": "Address", "default": "/collections/all" },
+      { "type": "text", "id": "photo", "label": "Photo file (phone menu)" },
+      { "type": "checkbox", "id": "on_computer", "label": "Show on computers", "default": true }
+    ] }
+  ],
+  "enabled_on": { "groups": ["header"] }
+}
+{% endschema %}

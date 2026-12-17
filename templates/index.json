@@ -1,0 +1,135 @@
+{
+  "sections": {
+    "hero": {
+      "type": "home-hero",
+      "settings": {
+        "heading": "Men’s wedding rings, made to be worn every day",
+        "text": "Black tungsten and real oak, from £129.",
+        "button": "Shop the rings",
+        "link": "/collections/rings"
+      }
+    },
+    "trust": {
+      "type": "trust",
+      "settings": {}
+    },
+    "favourites": {
+      "type": "swapper",
+      "settings": {
+        "heading": "Our favourites",
+        "collection": "favourites"
+      }
+    },
+    "types": {
+      "type": "types",
+      "settings": {
+        "heading": "Shop by type"
+      },
+      "blocks": {
+        "b1": {
+          "type": "type",
+          "settings": {
+            "text": "Wood inside",
+            "link": "/collections/wood-inside",
+            "photo": "oak.jpg"
+          }
+        },
+        "b2": {
+          "type": "type",
+          "settings": {
+            "text": "Wood on top",
+            "link": "/collections/wood-inlay",
+            "photo": "antler.jpg"
+          }
+        },
+        "b3": {
+          "type": "type",
+          "settings": {
+            "text": "Hammered",
+            "link": "/collections/hammered",
+            "photo": "marlow-1.jpg"
+          }
+        },
+        "b4": {
+          "type": "type",
+          "settings": {
+            "text": "Plain",
+            "link": "/collections/plain",
+            "photo": "hand-8.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4"
+      ]
+    },
+    "closer": {
+      "type": "look-closer",
+      "settings": {
+        "heading": "Look closer",
+        "text": "What the rings are made of."
+      },
+      "blocks": {
+        "b1": {
+          "type": "material",
+          "settings": {
+            "title": "Oak",
+            "text": "Cut thin and fitted inside the metal. The grain is different on every ring.",
+            "photo": "oak.jpg"
+          }
+        },
+        "b2": {
+          "type": "material",
+          "settings": {
+            "title": "Antler",
+            "text": "A pale strip of deer antler, set between two strips of oak.",
+            "photo": "antler.jpg"
+          }
+        },
+        "b3": {
+          "type": "material",
+          "settings": {
+            "title": "Tungsten carbide",
+            "text": "Far harder than gold, so it keeps its brushed finish.",
+            "photo": "metal.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3"
+      ]
+    },
+    "pairs": {
+      "type": "pairs",
+      "settings": {}
+    },
+    "everyday": {
+      "type": "everyday",
+      "settings": {}
+    },
+    "forhim": {
+      "type": "for-him",
+      "settings": {}
+    },
+    "questions": {
+      "type": "questions",
+      "settings": {}
+    }
+  },
+  "order": [
+    "hero",
+    "trust",
+    "favourites",
+    "types",
+    "closer",
+    "pairs",
+    "everyday",
+    "forhim",
+    "questions"
+  ]
+}

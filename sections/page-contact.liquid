@@ -1,0 +1,17 @@
+<section class="rte">
+  <h1>{{ page.title }}</h1>
+  <p>A person reads every message, and you get an answer within one working day.</p>
+  <p>{{ settings.email }}<br>{{ settings.phone }}<br>{{ settings.address }}</p>
+  {%- form 'contact', class: 'form' -%}
+    {%- if form.posted_successfully? -%}<p role="status"><b>Thank you. We’ll write back within one working day.</b></p>{%- endif -%}
+    {{ form.errors | default_errors }}
+    <label for="c-name">Name<input id="c-name" name="contact[name]" autocomplete="name"></label>
+    <label for="c-email">Email<input id="c-email" type="email" name="contact[email]" autocomplete="email" required></label>
+    <label for="c-order">Order number, if you have one<input id="c-order" name="contact[order]"></label>
+    <label for="c-body">Message<textarea id="c-body" name="contact[body]" required></textarea></label>
+    <button class="btn" type="submit" style="margin:0">Send</button>
+  {%- endform -%}
+</section>
+{% schema %}
+{ "name": "Contact", "settings": [], "enabled_on": { "templates": ["page"] } }
+{% endschema %}

@@ -1,0 +1,19 @@
+<section class="rte">
+  <h1>{{ page.title }}</h1>
+  <p>UK sizes, measured across the inside of the ring. The easiest way is to measure a ring he already wears on the same finger.</p>
+  <button class="btn" type="button" data-open="finder">Find his size on your screen</button>
+  <ul class="facts">
+    <li>{% render 'icon', name: 'sizer', class: 'ico' %}<div><b>Between two sizes?</b><span>Take the bigger one. An 8 mm ring feels tighter than a thin one.</span></div></li>
+    <li>{% render 'icon', name: 'post', class: 'ico' %}<div><b>Still not sure?</b><span>Choose “Post me a sizer first” when you order. It’s free.</span></div></li>
+    <li>{% render 'icon', name: 'swap', class: 'ico' %}<div><b>Got it wrong?</b><span>Your first size swap is free for {{ settings.swap_days }} days. The ring must be unworn.</span></div></li>
+  </ul>
+  <h2>UK ring sizes</h2>
+  {%- assign sizes = 'H½:14.9:4,I½:15.3:4.5,J½:15.7:5,K½:16.1:5.5,L½:16.5:6,M½:16.9:6.5,N½:17.3:7,O½:17.7:7.5,P½:18.1:8,Q½:18.5:8.5,R½:18.9:9,S½:19.4:9.5,T½:19.8:10,U½:20.2:10.5,V½:20.6:11,W½:21.0:11.5,X½:21.4:12,Y½:21.8:12.5,Z½:22.2:13' | split: ',' -%}
+  <table><thead><tr><th>UK</th><th>Across the inside</th><th>US</th></tr></thead><tbody>
+    {%- for s in sizes -%}{%- assign a = s | split: ':' -%}<tr><td>{{ a[0] }}</td><td>{{ a[1] }} mm</td><td>{{ a[2] }}</td></tr>{%- endfor -%}
+  </tbody></table>
+  <p>Our rings come in half sizes. If he’s a full size, such as R, take the half above it, R½.</p>
+</section>
+{% schema %}
+{ "name": "Size guide", "settings": [], "enabled_on": { "templates": ["page"] } }
+{% endschema %}

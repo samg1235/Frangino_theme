@@ -1,0 +1,40 @@
+{%- liquid
+  assign s = section.settings
+  assign group = s.collection
+  if group == blank
+    assign group = collections['favourites']
+  endif
+-%}
+<section class="swap dark" aria-label="{{ s.heading | escape }}">
+  <div class="stage" style="background-image:url({{ 'stage-wide.jpg' | asset_url }})"></div>
+  <div class="hd"><h2>{{ s.heading }}</h2><span class="n" aria-hidden="true">1 of {{ group.products.size }}</span></div>
+  <ul class="track" tabindex="0" aria-label="Swipe through the rings">
+    {%- for product in group.products limit: 8 -%}
+      {%- assign cut = product.handle | append: '-cut.webp' -%}
+      <li><a href="{{ product.url }}" aria-label="{{ product.metafields.custom.name | default: product.title | escape }}"{% unless forloop.first %} tabindex="-1"{% endunless %}><img src="{{ cut | asset_url }}" alt="{{ product.featured_image.alt | escape }}" width="1000" height="1000" draggable="false"></a></li>
+    {%- endfor -%}
+  </ul>
+  <div class="txt">
+    {%- for product in group.products limit: 8 -%}
+      {%- assign name = product.metafields.custom.name | default: product.title -%}
+      <div{% if forloop.first %} class="on"{% endif %}>
+        <h3>{{ name }}</h3>
+        <p>{{ product.metafields.custom.line }}</p>
+        <span class="price">{{ product.price | money_without_trailing_zeros }}</span>
+        <a class="btn" href="{{ product.url }}">See the {{ name }}</a>
+      </div>
+    {%- endfor -%}
+  </div>
+  <div class="ar"><button class="p" type="button" aria-label="Ring before">{% render 'icon', name: 'arrow' %}</button><button type="button" aria-label="Next ring">{% render 'icon', name: 'arrow' %}</button></div>
+  <p class="all"><a class="link" href="/collections/rings">See all {{ collections['rings'].products_count }} rings</a></p>
+</section>
+{% schema %}
+{
+  "name": "One ring at a time",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Our favourites" },
+    { "type": "collection", "id": "collection", "label": "Rings", "info": "Each ring needs a cut-out photo in the theme files, named handle-cut.webp" }
+  ],
+  "presets": [{ "name": "One ring at a time" }]
+}
+{% endschema %}

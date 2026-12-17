@@ -1,0 +1,158 @@
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const root = () => (window.Shopify && Shopify.routes && Shopify.routes.root) || '/';
+  const money = (p) => '£' + (p % 100 ? (p / 100).toFixed(2) : p / 100).toString();
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+
+  /* ---------- delivery dates: working days, UK bank holidays left out ---------- */
+  const OFF = ['2026-12-25', '2026-12-28', '2027-01-01', '2027-03-26', '2027-03-29', '2027-05-03', '2027-05-31', '2027-08-30', '2027-12-27', '2027-12-28', '2028-01-03'];
+  const key = (d) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  const plus = (n) => { const d = new Date(); while (n > 0) { d.setDate(d.getDate() + 1); if (d.getDay() % 6 && !OFF.includes(key(d))) n--; } return d; };
+  const day = (d) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long' });
+  function dates(r) {
+    $$('[data-when]', r).forEach((e) => { const [a, b] = e.dataset.when.split(',').map(Number); e.textContent = day(plus(a)) + ' and ' + day(plus(b)); });
+  }
+
+  /* ---------- one ring at a time ---------- */
+  function swapper(s) {
+    const t = $('.track', s), li = $$('li', t), tx = $$('.txt>div', s), n = $('.n', s);
+    let at = -1, tick = 0;
+    const draw = () => {
+      tick = 0;
+      const mid = t.scrollLeft + t.clientWidth / 2; let best = 0, bd = 9;
+      li.forEach((x, i) => {
+        const d = (x.offsetLeft + x.offsetWidth / 2 - mid) / x.offsetWidth, a = Math.min(Math.abs(d), 1), k = x.firstElementChild;
+        k.style.setProperty('--s', (1 - 0.2 * a).toFixed(3));
+        k.style.setProperty('--o', Math.max(0, 1 - (d < 0 ? 1.35 : 0.68) * a).toFixed(3));
+        if (Math.abs(d) < bd) { bd = Math.abs(d); best = i; }
+      });
+      if (best !== at) { at = best; tx.forEach((x, i) => { x.classList.toggle('on', i === at); }); li.forEach((x, i) => { x.firstElementChild.tabIndex = i === at ? 0 : -1; }); if (n) n.textContent = (at + 1) + ' of ' + li.length; }
+    };
+    const go = (i) => { i = (i + li.length) % li.length; t.scrollTo({ left: li[i].offsetLeft + li[i].offsetWidth / 2 - t.clientWidth / 2, behavior: calm.matches ? 'auto' : 'smooth' }); };
+    t.addEventListener('scroll', () => { tick = tick || requestAnimationFrame(draw); }, { passive: true });
+    t.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') { e.preventDefault(); go(at + 1); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(at - 1); } });
+    $$('.ar button', s).forEach((b) => b.addEventListener('click', () => go(at + (b.classList.contains('p') ? -1 : 1))));
+    addEventListener('resize', draw); draw();
+  }
+
+  /* ---------- ring page photos ---------- */
+  function gallery(g) {
+    const t = $('.track', g), li = $$('li', t), th = $$('.thumbs button', g), pos = $('.pos', g);
+    const mark = () => { const i = Math.round(t.scrollLeft / t.clientWidth) || 0; th.forEach((b, k) => b.setAttribute('aria-current', k === i)); if (pos) pos.textContent = (i + 1) + ' / ' + li.length; };
+    const go = (i) => t.scrollTo({ left: i * t.clientWidth, behavior: calm.matches ? 'auto' : 'smooth' });
+    th.forEach((b, i) => b.addEventListener('click', () => go(i)));
+    t.addEventListener('scroll', () => requestAnimationFrame(mark), { passive: true });
+    t.addEventListener('keydown', (e) => { const i = Math.round(t.scrollLeft / t.clientWidth); if (e.key === 'ArrowRight') { e.preventDefault(); go(Math.min(i + 1, li.length - 1)); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(Math.max(i - 1, 0)); } });
+    g.showPhoto = (name) => { const i = li.findIndex((x) => x.dataset.name === name); if (i > -1) go(i); };
+    mark();
+  }
+
+  /* ---------- buying ---------- */
+  let sizeTarget = null;
+  function buy(f) {
+    const data = JSON.parse($('[data-variants]', f).textContent), size = $('select[data-size]', f), err = $('.err', f), note = $('.note', f), page = f.closest('[data-page]') || document;
+    const width = () => { const w = $('input[name=width]:checked', f); return w ? w.value : data[0].w; };
+    const fill = () => {
+      if (!size) return;
+      const keep = size.value; size.replaceChildren(new Option('Choose a size', ''));
+      data.filter((v) => v.w === width()).forEach((v) => { const o = new Option(v.label + (v.ok ? '' : ', sold out'), v.s); o.disabled = !v.ok; size.add(o); });
+      if ([...size.options].some((o) => o.value === keep && !o.disabled)) size.value = keep;
+    };
+    const say = () => { if (!size) return; const sizer = /sizer/i.test(size.value); if (note) note.hidden = !sizer; err.hidden = true; size.parentElement.classList.remove('bad'); };
+    fill(); say();
+    $$('input[name=width]', f).forEach((r) => r.addEventListener('change', () => { fill(); say(); const n = parseInt(r.value, 10), g = $('.gal', page); if (g && g.showPhoto) g.showPhoto('hand-' + n); pickHand(page, n); }));
+    if (size) size.addEventListener('change', say);
+    $$('select[data-prop]', f).forEach((s) => s.addEventListener('change', () => { err.hidden = true; s.parentElement.classList.remove('bad'); }));
+    f.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const props = {}, miss = [size, ...$$('select[data-prop]', f)].filter((s) => s && !s.value)[0];
+      if (miss) { err.hidden = false; miss.parentElement.classList.add('bad'); miss.focus({ preventScroll: true }); miss.scrollIntoView({ block: 'center', behavior: calm.matches ? 'auto' : 'smooth' }); return; }
+      $$('select[data-prop]', f).forEach((s) => { props[s.dataset.prop] = s.value; });
+      const v = size ? data.find((x) => x.w === width() && x.s === size.value) : data[0], b = $('.btn', f), was = b.textContent;
+      b.disabled = true; b.textContent = 'Adding…';
+      try {
+        const r = await fetch(root() + 'cart/add.js', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ items: [{ id: v.id, quantity: 1, properties: props }] }) });
+        if (!r.ok) throw new Error((await r.json()).description || 'That didn’t go through. Please try again.');
+        await basket(true);
+      } catch (x) { err.textContent = x.message; err.hidden = false; }
+      b.disabled = false; b.textContent = was;
+    });
+    const st = $('.stick', page);
+    if (st) {
+      const b = $('.btn', f);
+      new IntersectionObserver(([x]) => st.classList.toggle('on', !x.isIntersecting && x.boundingClientRect.top < 0)).observe(b);
+      $('.btn', st).addEventListener('click', () => { if (size && size.value) f.requestSubmit(); else { const s = size || $('select[data-prop]', f); s.scrollIntoView({ block: 'center', behavior: calm.matches ? 'auto' : 'smooth' }); s.focus({ preventScroll: true }); } });
+    }
+  }
+
+  /* ---------- same hand, other width ---------- */
+  function pickHand(r, n) {
+    const h = $('.hand', r); if (!h) return;
+    $$('.ph img', h).forEach((i) => i.classList.toggle('on', i.dataset.w === String(n)));
+    $$('.seg button', h).forEach((b) => b.setAttribute('aria-pressed', b.dataset.w === String(n)));
+  }
+
+  /* ---------- basket ---------- */
+  const short = (t) => t.split(/ (?:men’s|men's|matching) /)[0] + (/ matching /.test(t) ? ' pair' : '');
+  function paint(box, c) {
+    const lines = $('.lines', box), foot = $('.cf', box); lines.replaceChildren();
+    if (!c.items.length) { const e = el('div', 'empty'); e.append(el('p', '', 'Your basket is empty.')); const a = el('a', 'btn', 'See all rings'); a.href = root() + 'collections/all'; e.append(a); lines.append(e); foot.hidden = true; return; }
+    c.items.forEach((it, i) => {
+      const r = el('div', 'ln'), g = el('div', 'g'), t = el('div', 't'), im = el('img'); im.src = it.image; im.alt = ''; im.width = 84; im.height = 84;
+      t.append(el('b', '', short(it.product_title)), el('span', '', money(it.final_line_price))); g.append(t);
+      if (it.variant_title) g.append(el('small', '', it.variant_title.replace(' / ', ', size ').replace('size Post me a sizer first', 'sizer first')));
+      Object.entries(it.properties || {}).forEach(([k, v]) => g.append(el('small', '', k + ': ' + v)));
+      const q = el('div', 'qty'), w = el('div', 'q'), m = el('button', '', '−'), p = el('button', '', '+'), x = el('button', 'link', 'Remove');
+      m.type = p.type = x.type = 'button'; m.setAttribute('aria-label', 'One less ' + short(it.product_title)); p.setAttribute('aria-label', 'One more ' + short(it.product_title));
+      const set = (n) => change(i + 1, n); m.onclick = () => set(it.quantity - 1); p.onclick = () => set(it.quantity + 1); x.onclick = () => set(0);
+      w.append(m, el('span', '', it.quantity), p); q.append(w, x); g.append(q); r.append(im, g); lines.append(r);
+    });
+    foot.hidden = false; $('[data-total]', foot).textContent = money(c.total_price);
+  }
+  async function change(line, quantity) { await fetch(root() + 'cart/change.js', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ line, quantity }) }); await basket(); }
+  async function basket(open) {
+    const c = await (await fetch(root() + 'cart.js', { headers: { Accept: 'application/json' } })).json();
+    $$('[data-count]').forEach((e) => { e.textContent = c.item_count || ''; });
+    $$('[data-basket]').forEach((b) => paint(b, c));
+    if (open) { const d = $('#basket'); if (!d.open) d.showModal(); }
+  }
+
+  /* ---------- size finder: match a bank card, then match the ring ---------- */
+  function finder(d) {
+    const UK = JSON.parse($('[data-uk]', d).textContent), a = $('[data-a]', d), b = $('[data-b]', d), card = $('#fz-card', d), ring = $('#fz-ring', d), circ = $('.circ', d), res = $('.res', d), use = $('[data-use]', d);
+    let got = null;
+    const store = (k, v) => { try { if (v == null) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } };
+    if (store('fr-mm')) card.value = store('fr-mm');
+    const draw = () => {
+      d.style.setProperty('--mm', card.value / 100 + 'px'); d.style.setProperty('--d', ring.value / 100); store('fr-mm', card.value);
+      const mm = ring.value / 100; got = UK.reduce((x, y) => (Math.abs(y[1] - mm) < Math.abs(x[1] - mm) ? y : x)); circ.textContent = got[0];
+      res.textContent = 'Size ' + got[0] + ' (' + got[1].toFixed(1) + ' mm across the inside)'; use.textContent = sizeTarget ? 'Use size ' + got[0] : 'Got it, size ' + got[0];
+    };
+    [card, ring].forEach((r) => { r.addEventListener('input', draw); const [m, p] = $$('button', r.parentElement), step = (k) => { r.value = +r.value + k * +r.dataset.step; draw(); }; m.onclick = () => step(-1); p.onclick = () => step(1); });
+    const show = (two) => { a.hidden = two; b.hidden = !two; d.scrollTop = 0; };
+    $('[data-next]', d).onclick = () => show(true); $('[data-back]', d).onclick = () => show(false);
+    use.onclick = () => {
+      if (sizeTarget) { const o = [...sizeTarget.options].find((x) => x.value === got[0] && !x.disabled); if (o) { sizeTarget.value = o.value; sizeTarget.dispatchEvent(new Event('change', { bubbles: true })); } else { res.textContent = 'This ring doesn’t come in ' + got[0] + '. Try another width or ring.'; return; } }
+      d.close();
+    };
+    d.openFor = (t) => { sizeTarget = t; show(false); draw(); d.showModal(); };
+  }
+
+  /* ---------- start ---------- */
+  function page(r) {
+    $$('.chips', r).forEach((c) => { const on = $('[aria-current]', c); if (on) c.scrollLeft = on.offsetLeft - c.clientWidth / 2 + on.offsetWidth / 2; });
+    dates(r); $$('.swap', r).forEach(swapper); $$('.gal', r).forEach(gallery); $$('form[data-buy]', r).forEach(buy);
+    $$('.seg button', r).forEach((b) => b.addEventListener('click', () => pickHand(b.closest('[data-page]') || r, b.dataset.w)));
+  }
+  document.addEventListener('click', (e) => {
+    const o = e.target.closest('[data-open]');
+    if (o) { e.preventDefault(); const id = o.dataset.open; $$('dialog[open]').forEach((d) => d.close()); if (id === 'finder') { const f = o.closest('form'), s = o.dataset.for && f ? f.querySelector(o.dataset.for) : null; $('#finder').openFor(s); } else if (id === 'basket') basket(true); else $('#' + id).showModal(); }
+    const c = e.target.closest('[data-close]'); if (c) c.closest('dialog').close();
+    if (e.target.tagName === 'DIALOG') { const q = e.target.getBoundingClientRect(); if (e.clientX < q.left || e.clientX > q.right || e.clientY < q.top || e.clientY > q.bottom) e.target.close(); }
+  });
+  const start = () => { $$('#finder').forEach(finder); page(document); basket(); };
+  window.Frangino = { page, basket, start };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+  document.addEventListener('shopify:section:load', (e) => page(e.target));
+})();

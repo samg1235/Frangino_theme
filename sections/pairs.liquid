@@ -1,0 +1,19 @@
+{%- assign pairs = collections['pairs'] -%}
+{%- if pairs.products.size > 0 -%}
+<section class="sec"><div class="wrap">
+  <h2>{{ section.settings.heading }}</h2><p class="lead">{{ section.settings.text }}</p>
+  <div class="pairs">
+    {%- for product in pairs.products limit: 3 -%}{% render 'ring-card', product: product %}{%- endfor -%}
+  </div>
+</div></section>
+{%- endif -%}
+{% schema %}
+{
+  "name": "Matching pairs",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "The same ring for both of you" },
+    { "type": "text", "id": "text", "label": "Text", "default": "8 mm for him, 4 mm for her. Together they cost 10% less." }
+  ],
+  "presets": [{ "name": "Matching pairs" }]
+}
+{% endschema %}
