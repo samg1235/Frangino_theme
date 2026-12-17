@@ -73,7 +73,8 @@
         <p class="err" role="alert" hidden>Please choose a size. Not sure? Pick “Send me a free sizer”.</p></div>
     {%- endif -%}
     {%- assign eng = all_products['engraving'] -%}{%- assign can = 'harris,marlow,cooper,thorne,weaver,calder,blackwell' | split: ',' -%}
-    {%- if can contains product.handle and eng.available -%}
+    {%- assign eng_price = eng.price | plus: 0 -%}
+    {%- if can contains product.handle and eng_price > 0 and eng.available -%}
       <div class="eng"><label><input type="checkbox" data-engrave value="{{ eng.variants.first.id }}"><i aria-hidden="true"></i><span>Add engraving</span><b>+ {{ eng.price | money_without_trailing_zeros }}</b></label>
         <div hidden><input type="text" maxlength="20" autocomplete="off" aria-label="Words to engrave" placeholder="14.06.2027"><small>Up to 20 letters, inside the ring. An engraved ring can’t be swapped or sent back unless it’s faulty, so check his size first.</small></div></div>
     {%- endif -%}
