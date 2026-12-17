@@ -1,10 +1,9 @@
 <section class="set">
   <div class="in"><h2>{{ section.settings.heading }}</h2><p>{{ section.settings.text }}</p>
-    <ul class="kit">
+    <ul class="kit three">
       <li><div class="pic ph own"><img src="{% if product %}{% render 'light-src', product: product, w: 600 %}{% else %}{{ 'kelham-clear.webp' | asset_url }}{% endif %}" alt="" width="600" height="600" loading="lazy"></div>Your ring</li>
       <li>{% if section.settings.photo_silicone != blank %}<div class="pic ph"><img src="{{ section.settings.photo_silicone | asset_url }}" alt="" width="600" height="600" loading="lazy"></div>{% else %}<div class="pic">{% render 'icon', name: 'silicone' %}</div>{% endif %}Silicone ring</li>
       <li>{% if section.settings.photo_box != blank %}<div class="pic ph"><img src="{{ section.settings.photo_box | asset_url }}" alt="" width="600" height="600" loading="lazy"></div>{% else %}<div class="pic">{% render 'icon', name: 'box' %}</div>{% endif %}Wooden box</li>
-      <li>{% if section.settings.photo_sizer != blank %}<div class="pic ph"><img src="{{ section.settings.photo_sizer | asset_url }}" alt="" width="600" height="600" loading="lazy"></div>{% else %}<div class="pic">{% render 'icon', name: 'gauge' %}</div>{% endif %}Free ring sizer</li>
     </ul>
   </div>
 </section>
@@ -22,7 +21,7 @@
       "type": "text",
       "id": "text",
       "label": "Text",
-      "default": "His ring, a silicone one for the gym, a wooden box to hand it over in, and a free sizer if you need it."
+      "default": "His ring, a silicone one for the gym, and a wooden box to hand it over in."
     },
     {
       "type": "text",
@@ -35,12 +34,6 @@
       "id": "photo_box",
       "label": "Photo file, box",
       "default": "kit-box.jpg"
-    },
-    {
-      "type": "text",
-      "id": "photo_sizer",
-      "label": "Photo file, sizer",
-      "default": "kit-sizer.jpg"
     }
   ],
   "presets": [

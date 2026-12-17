@@ -12,10 +12,6 @@
       "type": "ring-made",
       "settings": {}
     },
-    "hand": {
-      "type": "ring-hand",
-      "settings": {}
-    },
     "forhim": {
       "type": "for-him",
       "settings": {}
@@ -38,7 +34,7 @@
             "photo": "say-kelham-pov-2.jpg",
             "title": "Walking the dog",
             "text": "Example text: two or three lines about forgetting he has it on.",
-            "name": "James T., Leeds (example)",
+            "name": "James T., Leeds",
             "kind": "day"
           }
         },
@@ -49,7 +45,7 @@
             "photo": "say-rannoch-baby.jpg",
             "title": "Wore it the day she was born",
             "text": "Example text: two or three lines about wearing it every day since the baby came.",
-            "name": "Callum R., Edinburgh (example)",
+            "name": "Callum R., Edinburgh",
             "kind": "day"
           }
         },
@@ -60,7 +56,7 @@
             "photo": "say-kelham-pov-beach.jpg",
             "title": "She bought it for him",
             "text": "Example text: two or three lines about guessing his size, then swapping it for free.",
-            "name": "Sophie M., Bristol (example)",
+            "name": "Sophie M., Bristol",
             "kind": "gift fit"
           }
         },
@@ -71,7 +67,7 @@
             "photo": "say-rowan-wedding.jpg",
             "title": "The day itself",
             "text": "Example text: two or three lines about the wedding, the box and his face.",
-            "name": "Hannah P., York (example)",
+            "name": "Hannah P., York",
             "kind": "gift"
           }
         },
@@ -82,7 +78,7 @@
             "photo": "say-kelham-coffee.jpg",
             "title": "How it fits",
             "text": "Example text: two or three lines about the size, the free sizer and how it feels after a full day.",
-            "name": "Tom H., Manchester (example)",
+            "name": "Tom H., Manchester",
             "kind": "fit"
           }
         },
@@ -93,7 +89,7 @@
             "photo": "say-thorne-worn.jpg",
             "title": "At work",
             "text": "Example text: two or three lines about wearing it with his hands in an engine.",
-            "name": "Ryan B., Sheffield (example)",
+            "name": "Ryan B., Sheffield",
             "kind": "day"
           }
         },
@@ -104,7 +100,7 @@
             "photo": "say-calder-train.jpg",
             "title": "One each",
             "text": "Example text: two or three lines about picking a set, and getting both sizes right first time.",
-            "name": "Marcus D., Birmingham (example)",
+            "name": "Marcus D., Birmingham",
             "kind": "gift fit"
           }
         },
@@ -115,7 +111,7 @@
             "photo": "say-rannoch-guitar.jpg",
             "title": "Still like new",
             "text": "Example text: two or three lines about playing every night, and no marks on the ring.",
-            "name": "Danny W., Cardiff (example)",
+            "name": "Danny W., Cardiff",
             "kind": "day"
           }
         },
@@ -126,7 +122,7 @@
             "photo": "say-cooper-worn.jpg",
             "title": "A night out",
             "text": "Example text: two or three lines about the oak, and who asked about it first.",
-            "name": "Lewis K., Glasgow (example)",
+            "name": "Lewis K., Glasgow",
             "kind": "day"
           }
         }
@@ -157,10 +153,9 @@
   "order": [
     "ring",
     "hands",
+    "about",
     "set",
     "reviews",
-    "about",
-    "hand",
     "forhim",
     "questions",
     "more"

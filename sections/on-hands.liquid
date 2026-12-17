@@ -7,7 +7,7 @@
 -%}
 {%- if page == blank or page.handle == 'about' -%}
 <section class="sec oh" id="on-hands">
-  <div class="wrap rt"><h2>{% if product and product.type == 'Wedding ring' %}{{ s.heading_ring }}{% else %}{{ s.heading }}{% endif %}</h2></div>
+  <div class="wrap rt"><h2>{% if product and product.type == 'Wedding ring' %}{{ s.heading_ring }}{% else %}{{ s.heading }}{% endif %}</h2><div class="go"><button type="button" data-slide="-1" aria-label="Photos before">{% render 'icon', name: 'arrow' %}</button><button type="button" data-slide="1" aria-label="More photos">{% render 'icon', name: 'arrow' %}</button></div></div>
   <ul class="ohs">
     {%- if product -%}{%- for image in product.images -%}
       {%- if image.src contains '-worn' or image.src contains '-hand-' -%}{%- assign n = n | plus: 1 -%}

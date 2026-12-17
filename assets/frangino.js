@@ -218,3 +218,10 @@ document.addEventListener('click', (e) => {
   [...list.children].forEach((li) => { li.hidden = !!b.value && !li.dataset.k.split(' ').includes(b.value); });
   list.scrollTo(0, 0);
 });
+
+// arrows beside a row of photos or reviews
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-slide]'); if (!b) return;
+  const list = b.closest('section').querySelector('.rvs, .ohs'), one = [...list.children].find((x) => !x.hidden);
+  list.scrollBy({ left: Number(b.dataset.slide) * one.offsetWidth * 3, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+});

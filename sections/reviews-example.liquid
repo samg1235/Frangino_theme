@@ -2,10 +2,10 @@
 {%- if settings.example_reviews -%}
 {%- assign s = section.settings -%}
 <section class="sec rv{% if product %} full{% endif %}" id="reviews">
-  <div class="wrap rt"><h2>{{ s.heading }}</h2></div>
+  <div class="wrap rt"><h2>{{ s.heading }}</h2><div class="go"><button type="button" data-slide="-1" aria-label="Reviews before">{% render 'icon', name: 'arrow' %}</button><button type="button" data-slide="1" aria-label="More reviews">{% render 'icon', name: 'arrow' %}</button></div></div>
   <div class="in4">
     <div class="wrap">
-      <div class="sum"><div class="big"><b>{{ s.score }}</b><span>{% render 'stars' %}<span class="cnt">{{ s.count }} reviews <em>(example)</em></span></span></div></div>
+      <div class="sum"><div class="big"><b>{{ s.score }}</b><span>{% render 'stars' %}<span class="cnt">{{ s.count }}</span></span></div></div>
       <div class="bars">
         {%- assign bars = s.bars | split: ',' -%}
         {%- for w in bars -%}<p><span>{{ 6 | minus: forloop.index }} star</span><i style="--w:{{ w | strip }}%"></i><span>{{ w | strip }}%</span></p>{%- endfor -%}
@@ -50,8 +50,8 @@
     {
       "type": "text",
       "id": "count",
-      "label": "Number of reviews",
-      "default": "10,000+"
+      "label": "Words under the stars",
+      "default": "Sample reviews"
     },
     {
       "type": "text",

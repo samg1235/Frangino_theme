@@ -1,6 +1,6 @@
 {%- comment -%} Swipe through the rings: the ring rolls with your finger, the light follows it, and a tap shows it on a hand. {%- endcomment -%}
 {%- assign s = section.settings -%}
-<section class="roll" data-roll aria-label="{{ s.heading | escape }}">
+<section class="roll{% unless s.computer %} phone{% endunless %}" data-roll aria-label="{{ s.heading | escape }}">
   <div class="rl-bg" aria-hidden="true" style="background-image:url({{ 'stage-wide.jpg' | asset_url }})"></div><div class="rl-glow" aria-hidden="true"></div>
   <div class="rl-hd"><h2>{{ s.heading }}</h2></div>
   <div class="rl-stage">
@@ -38,7 +38,7 @@
 {% schema %}
 {
   "name": "Swipe the rings",
-  "settings": [{ "type": "text", "id": "heading", "label": "Heading", "default": "Which one’s yours?" }],
+  "settings": [{ "type": "text", "id": "heading", "label": "Heading", "default": "Which one’s yours?" }, { "type": "checkbox", "id": "computer", "label": "Show on computers too", "default": false }],
   "blocks": [{ "type": "ring", "name": "Ring", "limit": 12, "settings": [
     { "type": "text", "id": "ring", "label": "Ring (end of its address)", "default": "kelham" },
     { "type": "color", "id": "glow", "label": "Light behind the ring", "default": "#B0713A" }
