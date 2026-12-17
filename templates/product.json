@@ -156,16 +156,58 @@
     "craft": {
       "type": "ring-craft",
       "settings": {}
+    },
+    "why": {
+      "type": "why-us",
+      "blocks": {
+        "r1": {
+          "type": "reason",
+          "settings": {
+            "photo": "day-harris.jpg",
+            "alt": "He holds her by the harbour wall, ring on",
+            "title": "Wedding rings. That’s all.",
+            "text": "No watches, no earrings, no necklaces. Fourteen rings, each one picked because a man would actually wear it."
+          }
+        },
+        "r2": {
+          "type": "reason",
+          "settings": {
+            "photo": "day-kelham.jpg",
+            "alt": "Foreheads together after the ceremony",
+            "title": "We tell you what it isn’t",
+            "text": "It isn’t gold. It can crack on a stone floor. Oak doesn’t like baths. Now you know, and you can still like it."
+          }
+        },
+        "r3": {
+          "type": "reason",
+          "settings": {
+            "photo": "day-rannoch.jpg",
+            "alt": "Under one umbrella in the rain",
+            "title": "We’re here after the day, too",
+            "text": "Wrong size, we swap it. Cracked in the first two years, we replace it once. Write to us and a person answers."
+          }
+        }
+      },
+      "block_order": [
+        "r1",
+        "r2",
+        "r3"
+      ],
+      "settings": {
+        "heading": "Why Frangino?",
+        "text": "Your wedding isn’t like anyone else’s. His ring doesn’t have to be either."
+      }
     }
   },
   "order": [
     "ring",
     "life",
-    "about",
     "craft",
+    "about",
     "hands",
     "set",
     "reviews",
+    "why",
     "forhim",
     "questions",
     "more"
