@@ -78,6 +78,13 @@
         "label": "Show the example reviews",
         "info": "For looking at the layout only. Turn this off before the store password comes off.",
         "default": false
+      },
+      {
+        "type": "checkbox",
+        "id": "engraving",
+        "label": "Offer engraving",
+        "info": "Turn on only once a product called Engraving exists in Shopify. It sets the price.",
+        "default": false
       }
     ]
   }
