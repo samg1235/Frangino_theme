@@ -2,7 +2,7 @@
   <div class="in">
     <div>
       <a class="logo" href="{{ routes.root_url }}" aria-label="{{ shop.name }}, home">{% render 'logo' %}</a>
-      <address>{{ settings.email }}<br>{{ settings.phone }}<br>{{ settings.address }}</address>
+      <address><a href="mailto:{{ settings.email }}">{{ settings.email }}</a>{% if settings.phone != blank %}<br><a href="tel:{{ settings.phone | remove: ' ' | remove: '(' | remove: ')' | remove: '-' }}">{{ settings.phone }}</a>{% endif %}{% if settings.address != blank %}<br><a href="https://www.google.com/maps/search/?api=1&amp;query={{ settings.address | url_encode }}" target="_blank" rel="noopener">{{ settings.address }}</a>{% endif %}</address>
     </div>
     <nav aria-label="Footer">
       <div><h3>Rings</h3><a href="/collections/rings">All rings</a><a href="/collections/wood-inside">Wood inside</a><a href="/collections/hammered">Hammered</a><a href="/collections/match-hers">Matching sets</a></div>

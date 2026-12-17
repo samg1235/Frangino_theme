@@ -1,7 +1,7 @@
 <section class="rte">
   <h1>{{ page.title }}</h1>
   <p>A person reads every message, and you get an answer within one working day.</p>
-  <p>{{ settings.email }}<br>{{ settings.phone }}<br>{{ settings.address }}</p>
+  <p class="reach"><a href="mailto:{{ settings.email }}">{{ settings.email }}</a>{% if settings.phone != blank %}<br><a href="tel:{{ settings.phone | remove: ' ' | remove: '(' | remove: ')' | remove: '-' }}">{{ settings.phone }}</a>{% endif %}{% if settings.address != blank %}<br><a href="https://www.google.com/maps/search/?api=1&amp;query={{ settings.address | url_encode }}" target="_blank" rel="noopener">{{ settings.address }}</a>{% endif %}</p>
   {%- form 'contact', class: 'form' -%}
     {%- if form.posted_successfully? -%}<p role="status"><b>Thank you. We’ll write back within one working day.</b></p>{%- endif -%}
     {{ form.errors | default_errors }}
