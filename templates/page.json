@@ -4,17 +4,13 @@
       "type": "page",
       "settings": {}
     },
-    "hands": {
-      "type": "on-hands",
-      "settings": {
-        "heading": "See them on",
-        "max": 10,
-        "skip": 2
-      }
+    "story": {
+      "type": "about-story",
+      "settings": {}
     }
   },
   "order": [
     "main",
-    "hands"
+    "story"
   ]
 }

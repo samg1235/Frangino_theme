@@ -85,6 +85,15 @@
             "photo": "",
             "on_computer": false
           }
+        },
+        "story": {
+          "type": "link",
+          "settings": {
+            "text": "Our story",
+            "link": "/pages/about",
+            "photo": "",
+            "on_computer": true
+          }
         }
       },
       "block_order": [
@@ -95,6 +104,7 @@
         "inlay",
         "hammered",
         "plain",
+        "story",
         "size",
         "contact"
       ],
