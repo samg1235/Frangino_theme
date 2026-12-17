@@ -105,7 +105,7 @@
             "photo": "say-kelham-pov-2.jpg",
             "title": "Walking the dog",
             "text": "Example text: two or three lines about forgetting he has it on.",
-            "name": "Customer name",
+            "name": "James T., Leeds (example)",
             "kind": "day"
           }
         },
@@ -116,7 +116,7 @@
             "photo": "say-rannoch-worn.jpg",
             "title": "How it looks in person",
             "text": "Example text: two or three lines about the antler, the weight and what people say when they notice it.",
-            "name": "Customer name",
+            "name": "Callum R., Edinburgh (example)",
             "kind": "day"
           }
         },
@@ -127,7 +127,7 @@
             "photo": "say-kelham-pov-beach.jpg",
             "title": "She bought it for him",
             "text": "Example text: two or three lines about guessing his size, then swapping it for free.",
-            "name": "Customer name",
+            "name": "Sophie M., Bristol (example)",
             "kind": "gift fit"
           }
         },
@@ -138,7 +138,7 @@
             "photo": "say-kelham-pov-garage.jpg",
             "title": "In the garage",
             "text": "Example text: two or three lines about spanners, engines and no marks on the ring.",
-            "name": "Customer name",
+            "name": "Danny W., Cardiff (example)",
             "kind": "day"
           }
         },
@@ -149,18 +149,18 @@
             "photo": "say-fenwick-worn.jpg",
             "title": "The day itself",
             "text": "Example text: two or three lines about the wedding, the box and his face.",
-            "name": "Customer name",
+            "name": "Hannah P., York (example)",
             "kind": "gift"
           }
         },
         "r6": {
           "type": "card",
           "settings": {
-            "ring": "kelham",
-            "photo": "say-kelham-pov-coffee.jpg",
+            "ring": "aldous",
+            "photo": "say-aldous-worn.jpg",
             "title": "How it fits",
             "text": "Example text: two or three lines about the size, the free sizer and how it feels after a full day.",
-            "name": "Customer name",
+            "name": "Tom H., Manchester (example)",
             "kind": "fit"
           }
         },
@@ -171,7 +171,7 @@
             "photo": "say-thorne-worn.jpg",
             "title": "At work",
             "text": "Example text: two or three lines about wearing it with his hands in an engine.",
-            "name": "Customer name",
+            "name": "Ryan B., Sheffield (example)",
             "kind": "day"
           }
         },
@@ -182,7 +182,7 @@
             "photo": "say-cooper-worn.jpg",
             "title": "A night out",
             "text": "Example text: two or three lines about the oak, and who asked about it first.",
-            "name": "Customer name",
+            "name": "Lewis K., Glasgow (example)",
             "kind": "day"
           }
         },
@@ -193,7 +193,7 @@
             "photo": "say-blackwell-worn.jpg",
             "title": "At the gym",
             "text": "Example text: two or three lines about the weights, and the silicone ring.",
-            "name": "Customer name",
+            "name": "Marcus D., Birmingham (example)",
             "kind": "day fit"
           }
         }
@@ -210,15 +210,99 @@
         "r9"
       ],
       "settings": {}
+    },
+    "roll": {
+      "type": "roll",
+      "blocks": {
+        "g1": {
+          "type": "ring",
+          "settings": {
+            "ring": "kelham",
+            "glow": "#B8743C"
+          }
+        },
+        "g2": {
+          "type": "ring",
+          "settings": {
+            "ring": "fenwick",
+            "glow": "#1F7A52"
+          }
+        },
+        "g3": {
+          "type": "ring",
+          "settings": {
+            "ring": "rannoch",
+            "glow": "#A9814E"
+          }
+        },
+        "g4": {
+          "type": "ring",
+          "settings": {
+            "ring": "marlow",
+            "glow": "#C77B5C"
+          }
+        },
+        "g5": {
+          "type": "ring",
+          "settings": {
+            "ring": "harris",
+            "glow": "#2F7F9E"
+          }
+        },
+        "g6": {
+          "type": "ring",
+          "settings": {
+            "ring": "dunmore",
+            "glow": "#A86A35"
+          }
+        },
+        "g7": {
+          "type": "ring",
+          "settings": {
+            "ring": "tenor",
+            "glow": "#C98A3E"
+          }
+        },
+        "g8": {
+          "type": "ring",
+          "settings": {
+            "ring": "blackwell",
+            "glow": "#6E7786"
+          }
+        }
+      },
+      "block_order": [
+        "g1",
+        "g2",
+        "g3",
+        "g4",
+        "g5",
+        "g6",
+        "g7",
+        "g8"
+      ],
+      "settings": {
+        "heading": "Which one’s yours?"
+      }
+    },
+    "hands": {
+      "type": "on-hands",
+      "settings": {
+        "heading": "See them on",
+        "max": 10,
+        "skip": 4
+      }
     }
   },
   "order": [
     "hero",
     "trust",
     "rings",
+    "hands",
     "pairs",
     "types",
     "set",
+    "roll",
     "reviews",
     "everyday",
     "forhim",

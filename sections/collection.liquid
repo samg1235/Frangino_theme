@@ -3,15 +3,26 @@
   {%- assign links = 'All:rings,Wood inside:wood-inside,Wood inlay:wood-inlay,Hammered:hammered,Plain:plain,Matching sets:match-hers' | split: ',' -%}
   {%- for l in links -%}{%- assign a = l | split: ':' -%}<a href="/collections/{{ a[1] }}"{% if collection.handle == a[1] %} aria-current="page"{% endif %}>{{ a[0] }}</a>{%- endfor -%}
 </nav>
+{%- assign extra = ',4,8,12,' -%}
 {%- paginate collection.products by 24 -%}
 <section class="sec" style="padding-top:22px"><div class="wrap">
   <div class="grid">
     {%- for product in collection.products -%}{%- liquid
+      assign at = forloop.index | prepend: ',' | append: ','
       assign eager = false
       if forloop.index < 5
         assign eager = true
       endif
-    -%}{% render 'ring-card', product: product, eager: eager %}{%- else -%}<p>No rings here yet. <a href="/collections/rings">See all rings</a></p>{%- endfor -%}
+    -%}{% render 'ring-card', product: product, eager: eager %}{%- if collection.products_count > 9 and extra contains at -%}{%- liquid
+      assign next = collection.products[forloop.index]
+      assign pic = nil
+      for image in next.images
+        if image.src contains '-worn'
+          assign pic = image
+          break
+        endif
+      endfor
+    -%}{%- if pic -%}<a class="wide-hand" href="{{ next.url }}"><img src="{{ pic | image_url: width: 1200 }}" alt="{{ pic.alt | escape }}" width="1200" height="1500" loading="lazy"><span>{{ next.metafields.custom.plain_name | default: next.title }}, on the hand</span></a>{%- endif -%}{%- endif -%}{%- else -%}<p>No rings here yet. <a href="/collections/rings">See all rings</a></p>{%- endfor -%}
   </div>
   {%- if paginate.pages > 1 -%}<p style="margin-top:30px">{{ paginate | default_pagination }}</p>{%- endif -%}
 </div></section>

@@ -1,0 +1,36 @@
+{%- comment -%} The rings on real-size hands. On a ring page its own photos come first. {%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign group = collections['rings'].products
+  assign max = s.max
+  assign n = 0
+-%}
+<section class="sec oh" id="on-hands">
+  <div class="wrap rt"><h2>{% if product and product.type == 'Wedding ring' %}{{ s.heading_ring }}{% else %}{{ s.heading }}{% endif %}</h2></div>
+  <ul class="ohs">
+    {%- if product -%}{%- for image in product.images -%}
+      {%- if image.src contains '-worn' or image.src contains '-hand-' -%}{%- assign n = n | plus: 1 -%}
+      <li><figure><img src="{{ image | image_url: width: 800 }}" alt="{{ image.alt | escape }}" width="800" height="1000" loading="lazy"><figcaption><b>{{ product.metafields.custom.plain_name | default: product.title }}</b></figcaption></figure></li>
+      {%- endif -%}
+    {%- endfor -%}{%- endif -%}
+    {%- for ring in group offset: s.skip -%}
+      {%- if n >= max -%}{%- break -%}{%- endif -%}
+      {%- if product.handle == ring.handle -%}{%- continue -%}{%- endif -%}
+      {%- for image in ring.images -%}{%- if image.src contains '-worn' -%}{%- assign n = n | plus: 1 -%}
+      <li><a href="{{ ring.url }}"><img src="{{ image | image_url: width: 800 }}" alt="{{ image.alt | escape }}" width="800" height="1000" loading="lazy"><span><b>{{ ring.metafields.custom.plain_name | default: ring.title }}</b><em>{{ ring.price | money_without_trailing_zeros }}</em></span></a></li>
+      {%- break -%}{%- endif -%}{%- endfor -%}
+    {%- endfor -%}
+  </ul>
+</section>
+{% schema %}
+{
+  "name": "On the hand",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "See them on" },
+    { "type": "text", "id": "heading_ring", "label": "Heading on a ring page", "default": "See it on" },
+    { "type": "range", "id": "max", "label": "Photos", "min": 4, "max": 14, "step": 1, "default": 10 },
+    { "type": "range", "id": "skip", "label": "Start after ring", "min": 0, "max": 10, "step": 1, "default": 0 }
+  ],
+  "presets": [{ "name": "On the hand" }]
+}
+{% endschema %}

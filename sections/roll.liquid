@@ -1,0 +1,48 @@
+{%- comment -%} Swipe through the rings: the ring rolls with your finger, the light follows it, and a tap shows it on a hand. {%- endcomment -%}
+{%- assign s = section.settings -%}
+<section class="roll" data-roll aria-label="{{ s.heading | escape }}">
+  <div class="rl-bg" aria-hidden="true" style="background-image:url({{ 'stage-wide.jpg' | asset_url }})"></div><div class="rl-glow" aria-hidden="true"></div>
+  <div class="rl-hd"><h2>{{ s.heading }}</h2></div>
+  <div class="rl-stage">
+    <ul class="rl-track" tabindex="0" aria-label="Swipe through the rings">
+      {%- for block in section.blocks -%}{%- liquid
+        assign ring = all_products[block.settings.ring]
+        if ring.title == blank
+          continue
+        endif
+        assign name = ring.metafields.custom.plain_name | default: ring.title
+        assign hand = nil
+        for image in ring.images
+          if image.src contains '-worn'
+            assign hand = image
+            break
+          endif
+        endfor
+        assign pic = ring.handle | append: '-clear.webp' | asset_img_url: '1000x'
+      -%}
+      <li data-glow="{{ block.settings.glow }}" data-name="{{ name | escape }}" data-line="{{ ring.metafields.custom.line | escape }}" data-price="{{ ring.price | money_without_trailing_zeros | escape }}" data-url="{{ ring.url }}"{% if hand %} data-hand="{{ hand | image_url: width: 1000 }}"{% endif %} {{ block.shopify_attributes }}>
+        <a href="{{ ring.url }}" aria-label="{{ name | escape }}"{% unless forloop.first %} tabindex="-1"{% endunless %}>
+          <span class="rl-ring"><img src="{{ pic }}" alt="{{ name | escape }} ring" width="1000" height="1000" loading="lazy" draggable="false"><i style="-webkit-mask-image:url({{ pic }});mask-image:url({{ pic }})"></i></span>
+          <img class="rl-ref" src="{{ pic }}" alt="" width="1000" height="1000" loading="lazy" draggable="false">
+        </a>
+      </li>
+      {%- endfor -%}
+    </ul>
+    <div class="rl-hand" aria-hidden="true"><img alt="" width="1000" height="1250"></div>
+    <button class="rl-peek" type="button" aria-pressed="false"><span><img alt="" width="64" height="64"></span><b>See it on</b></button>
+  </div>
+  <div class="rl-dots" aria-hidden="true"></div>
+  <div class="rl-txt" aria-live="polite"><h3></h3><p></p><span class="price"></span></div>
+  <div class="rl-buy"><button class="rl-go p" type="button" aria-label="Ring before">{% render 'icon', name: 'arrow' %}</button><a class="btn" href="/collections/rings">See this ring</a><button class="rl-go" type="button" aria-label="Next ring">{% render 'icon', name: 'arrow' %}</button></div>
+</section>
+{% schema %}
+{
+  "name": "Swipe the rings",
+  "settings": [{ "type": "text", "id": "heading", "label": "Heading", "default": "Which one’s yours?" }],
+  "blocks": [{ "type": "ring", "name": "Ring", "limit": 12, "settings": [
+    { "type": "text", "id": "ring", "label": "Ring (end of its address)", "default": "kelham" },
+    { "type": "color", "id": "glow", "label": "Light behind the ring", "default": "#B0713A" }
+  ] }],
+  "presets": [{ "name": "Swipe the rings" }]
+}
+{% endschema %}

@@ -36,6 +36,44 @@
     addEventListener('resize', draw); draw();
   }
 
+  /* ---------- swipe the rings: everything follows the finger ---------- */
+  function roll(s) {
+    const t = $('.rl-track', s), li = $$('li', t); if (!li.length) return;
+    const tx = $('.rl-txt', s), [h, p, pr] = ['h3', 'p', '.price'].map((q) => $(q, tx)), go = $('.rl-buy .btn', s), peek = $('.rl-peek', s), small = $('img', peek), big = $('.rl-hand img', s), dots = $('.rl-dots', s);
+    const rgb = li.map((x) => { const c = (x.dataset.glow || '#B0713A').replace('#', ''); return [0, 2, 4].map((i) => parseInt(c.substr(i, 2), 16)); });
+    dots.replaceChildren(...li.map(() => el('i'))); const dot = [...dots.children];
+    let at = -1, tick = 0, seen = false, rest = 0;
+    const hand = (on) => { s.classList.toggle('hand-on', on); peek.setAttribute('aria-pressed', on); $('b', peek).textContent = on ? 'Close' : 'See it on'; if (on && li[at].dataset.hand) big.src = li[at].dataset.hand; };
+    const show = (i, first) => {
+      at = i; const d = li[i].dataset; h.textContent = d.name; p.textContent = d.line; pr.textContent = d.price; go.href = d.url; go.textContent = 'See the ' + d.name;
+      peek.hidden = !d.hand; if (d.hand) small.src = d.hand.replace('width=1000', 'width=200');
+      li.forEach((x, k) => { x.firstElementChild.tabIndex = k === i ? 0 : -1; });
+      if (!first && seen && navigator.vibrate) { try { navigator.vibrate(8); } catch (e) { /* not allowed, fine */ } }
+    };
+    const draw = () => {
+      tick = 0; const step = li[0].offsetWidth; if (!step) return; const x = Math.max(0, Math.min(li.length - 1, t.scrollLeft / step)), a = Math.floor(x), f = x - a, near = Math.round(x), off = x - near, turn = calm.matches ? 0 : 1;
+      li.forEach((e, i) => {
+        const d = i - x, m = Math.min(Math.abs(d), 1.4), st = e.style;
+        st.setProperty('--r', (d * 38 * turn).toFixed(2) + 'deg'); st.setProperty('--s', (1 - 0.36 * Math.min(m, 1)).toFixed(3));
+        st.setProperty('--x', (-d * 5).toFixed(2) + '%'); st.setProperty('--y', (m * 9).toFixed(2) + '%'); st.setProperty('--o', Math.max(0.12, 1 - 0.72 * m).toFixed(3));
+        dot[i].style.setProperty('--k', Math.max(0, 1 - Math.abs(d)).toFixed(3));
+      });
+      const c = rgb[a].map((v, k) => Math.round(v + ((rgb[a + 1] || rgb[a])[k] - v) * f)); s.style.setProperty('--g', c.join(','));
+      if (near !== at) show(near, at < 0);
+      tx.style.setProperty('--to', Math.max(0, 1 - Math.abs(off) * 2.1).toFixed(3)); tx.style.setProperty('--tx', (-off * 90).toFixed(1) + 'px');
+    };
+    const settle = () => { li.forEach((e, i) => e.classList.toggle('on', i === at)); const u = at > -1 && li[at].dataset.hand; if (u && !s.classList.contains('hand-on')) big.src = u; };
+    const to = (i) => { i = Math.max(0, Math.min(li.length - 1, i)); t.scrollTo({ left: i * li[0].offsetWidth, behavior: calm.matches ? 'auto' : 'smooth' }); };
+    t.addEventListener('scroll', () => { seen = true; if (s.classList.contains('hand-on')) hand(false); li.forEach((e) => e.classList.remove('on')); tick = tick || requestAnimationFrame(draw); clearTimeout(rest); rest = setTimeout(settle, 110); }, { passive: true });
+    t.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') { e.preventDefault(); to(at + 1); } if (e.key === 'ArrowLeft') { e.preventDefault(); to(at - 1); } });
+    t.addEventListener('click', (e) => { const i = li.indexOf(e.target.closest('li')); if (i > -1 && i !== at) { e.preventDefault(); to(i); } });
+    $$('.rl-go', s).forEach((b) => b.addEventListener('click', () => to(at + (b.classList.contains('p') ? -1 : 1))));
+    peek.addEventListener('click', () => hand(!s.classList.contains('hand-on')));
+    addEventListener('resize', draw); draw();
+    /* a small pull the first time it is on screen, so people know it moves */
+    if ('IntersectionObserver' in window) new IntersectionObserver((en, ob) => { if (!en[0].isIntersecting) return; ob.disconnect(); settle(); if (!seen && !calm.matches && t.animate) t.animate([{ transform: 'none' }, { transform: 'translateX(-46px)', easing: 'cubic-bezier(.3,0,.2,1)' }, { transform: 'translateX(9px)' }, { transform: 'none' }], { duration: 1050, delay: 350, easing: 'ease-out' }); }, { threshold: 0.6 }).observe(t);
+  }
+
   /* ---------- ring page photos ---------- */
   function gallery(g) {
     const t = $('.track', g), li = $$('li', t), th = $$('.thumbs button', g), pos = $('.pos', g);
@@ -157,7 +195,7 @@
   /* ---------- start ---------- */
   function page(r) {
     $$('.chips', r).forEach((c) => { const on = $('[aria-current]', c); if (on) c.scrollLeft = on.offsetLeft - c.clientWidth / 2 + on.offsetWidth / 2; });
-    dates(r); $$('.swap', r).forEach(swapper); $$('.gal', r).forEach(gallery); $$('form[data-buy]', r).forEach(buy);
+    dates(r); $$('.swap', r).forEach(swapper); $$('[data-roll]', r).forEach(roll); $$('.gal', r).forEach(gallery); $$('form[data-buy]', r).forEach(buy);
     $$('.seg button', r).forEach((b) => b.addEventListener('click', () => pickHand(b.closest('[data-page]') || r, b.dataset.w)));
   }
   document.addEventListener('click', (e) => {
