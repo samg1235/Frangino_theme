@@ -1,0 +1,7 @@
+<section class="rte" style="padding-bottom:0"><h1>Search</h1>
+<form class="form" action="{{ routes.search_url }}" role="search"><label for="q">What are you looking for?<input id="q" type="search" name="q" value="{{ search.terms | escape }}"></label><input type="hidden" name="type" value="product"><button class="btn" type="submit" style="margin:0">Search</button></form>
+{%- if search.performed -%}<p>{{ search.results_count }} found</p>{%- endif -%}</section>
+<section class="sec" style="padding-top:10px"><div class="wrap"><div class="grid">{%- for item in search.results -%}{%- if item.object_type == 'product' -%}{% render 'ring-card', product: item %}{%- endif -%}{%- endfor -%}</div></div></section>
+{% schema %}
+{"name": "Search", "settings": [], "enabled_on": {"templates": ["search"]}}
+{% endschema %}

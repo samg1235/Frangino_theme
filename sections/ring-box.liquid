@@ -1,0 +1,19 @@
+{%- liquid
+  assign is_pair = false
+  if product.type == 'Wedding ring pair'
+    assign is_pair = true
+  endif
+  assign cut = product.handle | append: '-cut.webp'
+-%}
+<section class="dark sec"><div class="wrap">
+  <h2>{{ section.settings.heading }}</h2>
+  <ul class="box">
+    <li><div class="pic"><img src="{{ cut | asset_url }}" alt="" width="500" height="500" loading="lazy"></div><p><b>{% if is_pair %}Both rings{% else %}The ring{% endif %}</b>In the size you chose.</p></li>
+    <li><div class="pic">{% render 'icon', name: 'box' %}</div><p><b>A ring box</b>So it’s ready to hand over.</p></li>
+    <li><div class="pic">{% render 'icon', name: 'silicone' %}</div><p><b>A silicone ring</b>For the gym, the garage and the beach.</p></li>
+    <li><div class="pic">{% render 'icon', name: 'gauge' %}</div><p><b>A ring sizer</b>Free, and sent first if you ask for it.</p></li>
+  </ul>
+</div></section>
+{% schema %}
+{ "name": "In every order", "settings": [{ "type": "text", "id": "heading", "label": "Heading", "default": "What you get" }], "enabled_on": { "templates": ["product"] } }
+{% endschema %}

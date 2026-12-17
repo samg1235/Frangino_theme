@@ -1,0 +1,119 @@
+{
+  "sections": {
+    "hero": {
+      "type": "home-hero",
+      "settings": {
+        "photo": "pub-tall.jpg",
+        "wide": "pub.jpg",
+        "alt": "A man laughing with friends in a pub, his black ring on the hand around his pint",
+        "heading": "Rings made for everyday wear",
+        "text": "",
+        "button": "Shop the rings",
+        "link": "/collections/rings"
+      }
+    },
+    "trust": {
+      "type": "trust",
+      "settings": {}
+    },
+    "rings": {
+      "type": "rings-grid",
+      "settings": {
+        "heading": "Signature rings"
+      }
+    },
+    "types": {
+      "type": "types",
+      "settings": {
+        "heading": "Shop by style"
+      },
+      "blocks": {
+        "b1": {
+          "type": "type",
+          "settings": {
+            "text": "Wood inside",
+            "link": "/collections/wood-inside",
+            "photo": "oak.jpg"
+          }
+        },
+        "b2": {
+          "type": "type",
+          "settings": {
+            "text": "Wood inlay",
+            "link": "/collections/wood-inlay",
+            "photo": "antler.jpg"
+          }
+        },
+        "b3": {
+          "type": "type",
+          "settings": {
+            "text": "Hammered",
+            "link": "/collections/hammered",
+            "photo": "marlow-1.jpg"
+          }
+        },
+        "b4": {
+          "type": "type",
+          "settings": {
+            "text": "Plain",
+            "link": "/collections/plain",
+            "photo": "hand-8.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4"
+      ]
+    },
+    "say": {
+      "type": "say",
+      "settings": {}
+    },
+    "swipe": {
+      "type": "swapper",
+      "settings": {
+        "heading": "See them up close",
+        "collection": "favourites"
+      }
+    },
+    "set": {
+      "type": "set",
+      "settings": {}
+    },
+    "pairs": {
+      "type": "pairs",
+      "settings": {}
+    },
+    "everyday": {
+      "type": "everyday",
+      "settings": {
+        "photo": "cafe.jpg",
+        "alt": "A man at a café table, wearing the Kelham"
+      }
+    },
+    "forhim": {
+      "type": "for-him",
+      "settings": {}
+    },
+    "questions": {
+      "type": "questions",
+      "settings": {}
+    }
+  },
+  "order": [
+    "hero",
+    "trust",
+    "rings",
+    "types",
+    "say",
+    "swipe",
+    "set",
+    "pairs",
+    "everyday",
+    "forhim",
+    "questions"
+  ]
+}

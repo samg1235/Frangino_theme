@@ -1,0 +1,26 @@
+{%- assign s = section.settings -%}
+<section class="split coal">
+  <img src="{{ s.photo | asset_url }}" alt="{{ s.alt | escape }}" width="1000" height="1250" loading="lazy">
+  <div class="in">
+    <h2>{{ s.heading }}</h2>
+    <ul class="ticks">
+      <li>{% render 'icon', name: 'check' %}<span>{{ s.one }}</span></li>
+      <li>{% render 'icon', name: 'check' %}<span>{{ s.two }}</span></li>
+      <li>{% render 'icon', name: 'check' %}<span>{{ s.three }}</span></li>
+    </ul>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Every day",
+  "settings": [
+    { "type": "text", "id": "photo", "label": "Photo file", "default": "groom.jpg" },
+    { "type": "text", "id": "alt", "label": "What the photo shows", "default": "A groom wearing the Dunmore, fixing his cuff" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Put it on. Forget it’s there." },
+    { "type": "text", "id": "one", "label": "Line 1", "default": "Far harder than gold, so keys and tools don’t easily mark it" },
+    { "type": "text", "id": "two", "label": "Line 2", "default": "Rounded inside for a comfortable fit" },
+    { "type": "text", "id": "three", "label": "Line 3", "default": "Cracked in the first 2 years? We replace it once, free" }
+  ],
+  "presets": [{ "name": "Every day" }]
+}
+{% endschema %}

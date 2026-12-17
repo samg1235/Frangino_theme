@@ -1,0 +1,23 @@
+{
+  "type": "header",
+  "name": "Top",
+  "sections": {
+    "top": {
+      "type": "header",
+      "blocks": {
+        "all": { "type": "link", "settings": { "text": "All rings", "link": "/collections/rings", "photo": "kelham-clear.webp", "on_computer": true } },
+        "inside": { "type": "link", "settings": { "text": "Wood inside", "link": "/collections/wood-inside", "photo": "dunmore-clear.webp", "on_computer": true } },
+        "inlay": { "type": "link", "settings": { "text": "Wood inlay", "link": "/collections/wood-inlay", "photo": "rannoch-clear.webp", "on_computer": true } },
+        "hammered": { "type": "link", "settings": { "text": "Hammered", "link": "/collections/hammered", "photo": "marlow-clear.webp", "on_computer": true } },
+        "plain": { "type": "link", "settings": { "text": "Plain", "link": "/collections/plain", "photo": "blackwell-clear.webp", "on_computer": true } },
+        "hers": { "type": "link", "settings": { "text": "Matching sets", "link": "/collections/match-hers", "photo": "marlow-pair-clear.webp", "on_computer": true } },
+        "size": { "type": "link", "settings": { "text": "Size guide", "link": "/pages/size-guide", "photo": "", "on_computer": false } },
+        "care": { "type": "link", "settings": { "text": "Ring care", "link": "/pages/ring-care", "photo": "", "on_computer": false } },
+        "contact": { "type": "link", "settings": { "text": "Contact", "link": "/pages/contact", "photo": "", "on_computer": false } }
+      },
+      "block_order": ["all", "inside", "inlay", "hammered", "plain", "hers", "size", "care", "contact"],
+      "settings": { "bar": "Free delivery and a free ring sizer" }
+    }
+  },
+  "order": ["top"]
+}
