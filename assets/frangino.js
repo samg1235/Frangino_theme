@@ -105,22 +105,25 @@
     const ready = () => {
       const v = size ? data.find((x) => x.w === width() && x.s === size.value) : data[0], ok = !!v && v.ok && $$('select[data-prop]', f).every((s) => s.value);
       if (idf) { idf.disabled = !v; if (v && idf.value !== String(v.id)) { idf.value = v.id; idf.dispatchEvent(new Event('change', { bubbles: true })); } }
-      if (fast) fast.hidden = !ok;
+      if (fast) fast.hidden = !ok || !!$('[data-engrave]:checked', f);
     };
     fill(); say(); tiles(); face(); ready();
     f.addEventListener('change', ready);
     $$('input[name=width]', f).forEach((r) => r.addEventListener('change', () => { fill(); say(); tiles(); face(); const n = parseInt(r.value, 10), g = $('.gal', page); if (g && g.showPhoto) g.showPhoto('hand-' + n); pickHand(page, n); }));
     if (size) size.addEventListener('change', () => { say(); face(); });
     $$('select[data-prop]', f).forEach((s) => s.addEventListener('change', () => { err.hidden = true; s.parentElement.classList.remove('bad'); }));
+    const eng = $('[data-engrave]', f), words = eng && $('input[type=text]', eng.closest('.eng'));
+    if (eng) eng.addEventListener('change', () => { words.parentElement.hidden = !eng.checked; if (eng.checked) words.focus(); if (fast && eng.checked) fast.hidden = true; else ready(); });
     f.addEventListener('submit', async (e) => {
       e.preventDefault();
+      if (eng && eng.checked && !words.value.trim()) { words.focus(); words.classList.add('bad'); return; }
       const props = {}, miss = [size, ...$$('select[data-prop]', f)].filter((s) => s && !s.value)[0];
       if (miss) { err.hidden = false; miss.parentElement.classList.add('bad'); miss.focus({ preventScroll: true }); (grid || miss).scrollIntoView({ block: 'center', behavior: calm.matches ? 'auto' : 'smooth' }); return; }
       $$('select[data-prop]', f).forEach((s) => { props[s.dataset.prop] = s.value; });
       const v = size ? data.find((x) => x.w === width() && x.s === size.value) : data[0], b = $('.btn', f), was = b.textContent;
       b.disabled = true; b.textContent = 'Adding…';
       try {
-        const r = await fetch(root() + 'cart/add.js', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ items: [{ id: v.id, quantity: 1, properties: props }] }) });
+        const r = await fetch(root() + 'cart/add.js', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ items: eng && eng.checked ? [{ id: v.id, quantity: 1, properties: { ...props, Engraving: words.value.trim() } }, { id: Number(eng.value), quantity: 1, properties: { Words: words.value.trim() } }] : [{ id: v.id, quantity: 1, properties: props }] }) });
         if (!r.ok) throw new Error((await r.json()).description || 'That didn’t go through. Please try again.');
         await basket(true);
       } catch (x) { err.textContent = x.message; err.hidden = false; }

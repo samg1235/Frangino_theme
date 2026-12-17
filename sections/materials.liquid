@@ -1,0 +1,25 @@
+{%- comment -%} What his ring is made of. "Slider" = big cards you swipe on a phone. "Small" = three and three, all visible at once. {%- endcomment -%}
+{%- assign s = section.settings -%}
+{%- if s.layout == 'small' -%}
+<section class="mg"><div class="wrap">
+  <div class="hd"><h2>{{ s.heading }}</h2>{% if s.text != blank %}<p>{{ s.text }}</p>{% endif %}<a class="btn" href="/collections/rings">See all rings</a></div>
+  <ul>{%- for block in section.blocks -%}{%- assign b = block.settings -%}{%- assign ring = all_products[b.ring] -%}
+    <li {{ block.shopify_attributes }}><a href="{{ ring.url | default: '/collections/rings' }}"><img src="{{ b.photo | asset_url }}" alt="{{ b.name | escape }}, close up on the ring" width="900" height="1080" loading="lazy"><h3>{{ b.name }}</h3><p>{{ b.short }}</p></a></li>
+  {%- endfor -%}</ul>
+</div></section>
+{%- else -%}
+<section class="mt"><div class="wrap hd"><h2>{{ s.heading }}</h2></div>
+  <ul>{%- for block in section.blocks -%}{%- assign b = block.settings -%}{%- assign ring = all_products[b.ring] -%}
+    <li {{ block.shopify_attributes }}><a href="{{ ring.url | default: '/collections/rings' }}"><img src="{{ b.photo | asset_url }}" alt="{{ b.name | escape }}, close up on the ring" width="900" height="1080" loading="lazy"><div><h3>{{ b.name }}</h3><p>{{ b.line }}</p><span>See the {{ ring.metafields.custom.plain_name | default: ring.title }} ring</span></div></a></li>
+  {%- endfor -%}</ul>
+</section>
+{%- endif -%}
+{% schema %}
+{ "name": "Materials", "settings": [
+    { "type": "select", "id": "layout", "label": "Layout", "default": "slider", "options": [{ "value": "slider", "label": "Big cards (swipe on phones)" }, { "value": "small", "label": "Small, three and three" }] },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "What’s his made of?" }, { "type": "text", "id": "text", "label": "Text (small layout)" }],
+  "blocks": [{ "type": "material", "name": "Material", "settings": [
+    { "type": "text", "id": "name", "label": "Material" }, { "type": "text", "id": "line", "label": "Line" }, { "type": "text", "id": "short", "label": "Short line (small layout)" },
+    { "type": "text", "id": "photo", "label": "Photo file" }, { "type": "text", "id": "ring", "label": "Ring (end of its address)" }] }],
+  "presets": [{ "name": "Materials" }] }
+{% endschema %}

@@ -71,7 +71,7 @@
           "type": "line",
           "settings": {
             "title": "The ring",
-            "text": "Tungsten and real oak. Far harder than gold."
+            "text": "Tungsten outside, real oak inside."
           }
         },
         "line2": {
@@ -101,6 +101,30 @@
             "title": "Two years of cover",
             "text": "It cracks, we send a new one, once."
           }
+        },
+        "row1": {
+          "type": "row",
+          "settings": {
+            "title": "Price",
+            "ours": "A fair bit less",
+            "gold": "You pay for the gold too"
+          }
+        },
+        "row2": {
+          "type": "row",
+          "settings": {
+            "title": "Scratches",
+            "ours": "Very hard to scratch",
+            "gold": "Soft, marks over time"
+          }
+        },
+        "row3": {
+          "type": "row",
+          "settings": {
+            "title": "Wrong size",
+            "ours": "We swap it, once free",
+            "gold": "A jeweller resizes it"
+          }
         }
       },
       "block_order": [
@@ -108,7 +132,10 @@
         "line2",
         "line3",
         "line4",
-        "line5"
+        "line5",
+        "row1",
+        "row2",
+        "row3"
       ],
       "settings": {}
     },
@@ -153,9 +180,164 @@
       "settings": {
         "text": "From powder to his hand."
       }
+    },
+    "materials": {
+      "type": "materials",
+      "blocks": {
+        "m1": {
+          "type": "material",
+          "settings": {
+            "name": "Oak",
+            "line": "They built ships out of it. His is on the inside, where only he knows.",
+            "photo": "mat-oak.jpg",
+            "ring": "kelham",
+            "short": "Ships were built from it"
+          }
+        },
+        "m2": {
+          "type": "material",
+          "settings": {
+            "name": "Antler",
+            "line": "Grown in a single summer. No two pieces look the same.",
+            "photo": "mat-antler.jpg",
+            "ring": "rannoch",
+            "short": "No two look the same"
+          }
+        },
+        "m3": {
+          "type": "material",
+          "settings": {
+            "name": "Shell",
+            "line": "Blue, green or pink, depending on how he holds his pint.",
+            "photo": "mat-shell.jpg",
+            "ring": "harris",
+            "short": "Changes with the light"
+          }
+        },
+        "m4": {
+          "type": "material",
+          "settings": {
+            "name": "Guitar string",
+            "line": "Wound all the way round. For the man with three good songs.",
+            "photo": "mat-string.jpg",
+            "ring": "tenor",
+            "short": "He knows three songs"
+          }
+        },
+        "m5": {
+          "type": "material",
+          "settings": {
+            "name": "Carbon fibre",
+            "line": "Race cars are made of it. So is the bike he wants.",
+            "photo": "mat-carbon.jpg",
+            "ring": "weaver",
+            "short": "What race cars are made of"
+          }
+        },
+        "m6": {
+          "type": "material",
+          "settings": {
+            "name": "Tungsten",
+            "line": "Far harder than gold. Every ring we sell starts here.",
+            "photo": "mat-tungsten.jpg",
+            "ring": "thorne",
+            "short": "Far harder than gold"
+          }
+        }
+      },
+      "block_order": [
+        "m1",
+        "m2",
+        "m3",
+        "m4",
+        "m5",
+        "m6"
+      ],
+      "settings": {
+        "layout": "slider"
+      }
+    },
+    "materials_small": {
+      "type": "materials",
+      "blocks": {
+        "m1": {
+          "type": "material",
+          "settings": {
+            "name": "Oak",
+            "line": "They built ships out of it. His is on the inside, where only he knows.",
+            "photo": "mat-oak.jpg",
+            "ring": "kelham",
+            "short": "Ships were built from it"
+          }
+        },
+        "m2": {
+          "type": "material",
+          "settings": {
+            "name": "Antler",
+            "line": "Grown in a single summer. No two pieces look the same.",
+            "photo": "mat-antler.jpg",
+            "ring": "rannoch",
+            "short": "No two look the same"
+          }
+        },
+        "m3": {
+          "type": "material",
+          "settings": {
+            "name": "Shell",
+            "line": "Blue, green or pink, depending on how he holds his pint.",
+            "photo": "mat-shell.jpg",
+            "ring": "harris",
+            "short": "Changes with the light"
+          }
+        },
+        "m4": {
+          "type": "material",
+          "settings": {
+            "name": "Guitar string",
+            "line": "Wound all the way round. For the man with three good songs.",
+            "photo": "mat-string.jpg",
+            "ring": "tenor",
+            "short": "He knows three songs"
+          }
+        },
+        "m5": {
+          "type": "material",
+          "settings": {
+            "name": "Carbon fibre",
+            "line": "Race cars are made of it. So is the bike he wants.",
+            "photo": "mat-carbon.jpg",
+            "ring": "weaver",
+            "short": "What race cars are made of"
+          }
+        },
+        "m6": {
+          "type": "material",
+          "settings": {
+            "name": "Tungsten",
+            "line": "Far harder than gold. Every ring we sell starts here.",
+            "photo": "mat-tungsten.jpg",
+            "ring": "thorne",
+            "short": "Far harder than gold"
+          }
+        }
+      },
+      "block_order": [
+        "m1",
+        "m2",
+        "m3",
+        "m4",
+        "m5",
+        "m6"
+      ],
+      "settings": {
+        "layout": "small",
+        "text": "Pick the material. We’ll show you the ring."
+      }
     }
   },
   "order": [
+    "materials_small",
+    "materials",
     "days",
     "inside",
     "first",

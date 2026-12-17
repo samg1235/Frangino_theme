@@ -7,14 +7,19 @@
 -%}
 <section class="sp"><div class="wrap">
   <div><h2>What {{ price | money_without_trailing_zeros }} gets him</h2>
-    <ul>{%- for block in section.blocks -%}<li {{ block.shopify_attributes }}>{% render 'icon', name: 'check' %}<span><b>{{ block.settings.title }}</b>{{ block.settings.text }}</span></li>{%- endfor -%}</ul></div>
-  <aside><p>{{ s.lead }}</p><strong>{{ s.number }}</strong><p>{{ s.after }}</p><small>{{ s.source }}</small></aside>
+    <ul>{%- for block in section.blocks -%}{%- if block.type == 'line' -%}<li {{ block.shopify_attributes }}>{% render 'icon', name: 'check' %}<span><b>{{ block.settings.title }}</b>{{ block.settings.text }}</span></li>{%- endif -%}{%- endfor -%}</ul></div>
+  <aside><h3>{{ s.heading }}</h3>
+    <table><thead><tr><td></td><th scope="col">{{ s.ours }}</th><th scope="col">{{ s.theirs }}</th></tr></thead>
+      <tbody>{%- for block in section.blocks -%}{%- if block.type == 'row' -%}<tr {{ block.shopify_attributes }}><th scope="row">{{ block.settings.title }}</th><td>{{ block.settings.ours }}</td><td>{{ block.settings.gold }}</td></tr>{%- endif -%}{%- endfor -%}</tbody></table>
+    <p>{{ s.after }}</p></aside>
 </div></section>
 {% schema %}
 { "name": "Story: what the price gets him", "settings": [
   { "type": "text", "id": "ring", "label": "Ring for the price (end of its address)", "default": "kelham" },
-  { "type": "text", "id": "lead", "label": "Words above the number", "default": "A man’s wedding ring in the UK costs, on average," }, { "type": "text", "id": "number", "label": "Number", "default": "£1,230" },
-  { "type": "text", "id": "after", "label": "Words below the number", "default": "Usually in gold, which scratches sooner and is a lot more to lose." }, { "type": "text", "id": "source", "label": "Source", "default": "Queensmith, 2024" }],
-  "blocks": [{ "type": "line", "name": "Line", "settings": [{ "type": "text", "id": "title", "label": "Title" }, { "type": "text", "id": "text", "label": "Text" }] }],
+  { "type": "text", "id": "heading", "label": "Heading of the dark box", "default": "And no, it isn’t gold" },
+  { "type": "text", "id": "ours", "label": "First column", "default": "This ring" }, { "type": "text", "id": "theirs", "label": "Second column", "default": "A gold ring" },
+  { "type": "text", "id": "after", "label": "Last line", "default": "Want one to sell some day? Buy gold. Want a tough one for every day? Buy this." }],
+  "blocks": [{ "type": "line", "name": "What he gets", "settings": [{ "type": "text", "id": "title", "label": "Title" }, { "type": "text", "id": "text", "label": "Text" }] },
+    { "type": "row", "name": "Ours or gold", "settings": [{ "type": "text", "id": "title", "label": "What" }, { "type": "text", "id": "ours", "label": "Ours" }, { "type": "text", "id": "gold", "label": "Gold" }] }],
   "presets": [{ "name": "Story: what the price gets him" }] }
 {% endschema %}

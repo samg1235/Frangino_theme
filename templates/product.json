@@ -148,12 +148,22 @@
         "max": 10,
         "skip": 0
       }
+    },
+    "life": {
+      "type": "ring-life",
+      "settings": {}
+    },
+    "craft": {
+      "type": "ring-craft",
+      "settings": {}
     }
   },
   "order": [
     "ring",
-    "hands",
+    "life",
     "about",
+    "craft",
+    "hands",
     "set",
     "reviews",
     "forhim",

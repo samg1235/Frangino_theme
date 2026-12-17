@@ -1,0 +1,49 @@
+{%- doc -%}
+  What each ring is made of, and the last step of how it is made.
+  @param {product} product - the ring
+  @param {string} part - outside, inside, title or text
+{%- enddoc -%}
+{%- liquid
+  assign h = product.handle | remove: '-pair'
+  case h
+    when 'kelham'
+      assign f = "Brushed black coating, polished edges|Real oak|The oak goes in last|A thin ring of real oak is fitted inside the metal. The grain is different every time."
+    when 'dunmore'
+      assign f = "Black coating, hammered look|Real oak|The oak goes in last|A thin ring of real oak is fitted inside the metal. The grain is different every time."
+    when 'aldous'
+      assign f = "Bare brushed grey, one black groove|Real oak|The oak goes in last|A thin ring of real oak is fitted inside the metal. The grain is different every time."
+    when 'rannoch'
+      assign f = "Black coating, hammered look, with oak and antler|Polished black|Then the oak and antler|Two strips of oak and one of antler are set into a groove, level with the metal. No two come out the same."
+    when 'fenwick'
+      assign f = "Dark wood, two rose gold tone lines, crushed green|Polished black|Then the wood and the green|Dark wood and crushed green are set into the groove, with a clear coat on top to keep dust and water out."
+    when 'harris'
+      assign f = "Polished metal, wood and abalone shell|Polished metal|Then the shell|Thin pieces of shell are laid between two strips of wood. That’s why the colours never repeat."
+    when 'marlow'
+      assign f = "Black coating, hammered look, rose gold tone line|Rose gold tone|Then the line|One thin groove is cut all the way round and finished in a rose gold tone, like the inside."
+    when 'cooper'
+      assign f = "Real oak with a clear finish, polished edges|Polished metal|The oak goes on top|A wide strip of real oak is set into the ring, under a clear finish that feels as smooth as the metal."
+    when 'tenor'
+      assign f = "Rose gold tone, dark wood, guitar string|Polished rose gold tone|Then the guitar string|A wound guitar string is laid right round the ring, between two strips of dark wood."
+    when 'thorne'
+      assign f = "Black coating, hammered look|Polished black|Cut, not hammered|Tungsten would crack under a hammer. So each flat is ground into it instead."
+    when 'weaver'
+      assign f = "Polished metal, woven carbon fibre|Polished metal|Then the carbon fibre|A strip of woven carbon fibre is set into the groove, level with the metal."
+    when 'rowan'
+      assign f = "Rose gold tone, hammered look|Polished rose gold tone|Cut, not hammered|Tungsten would crack under a hammer. So each flat is ground into it instead."
+    when 'calder'
+      assign f = "Bare brushed grey|Black coating, polished|Then it’s brushed|Fine lines, all in one direction. The grey is the metal’s own colour, so it can’t wear off."
+    when 'blackwell'
+      assign f = "Brushed black coating, polished edges|Polished black|The black goes on last|A thin black coating over the grey metal, with a brushed grain that hides daily marks."
+  endcase
+  assign f = f | split: '|'
+  case part
+    when 'outside'
+      echo f[0]
+    when 'inside'
+      echo f[1]
+    when 'title'
+      echo f[2]
+    when 'text'
+      echo f[3]
+  endcase
+-%}

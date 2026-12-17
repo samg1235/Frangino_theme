@@ -1,0 +1,38 @@
+{%- comment -%} How a ring like this is made, and what it is made of. The last step changes with the ring. {%- endcomment -%}
+{%- liquid
+  assign m = product.metafields.custom
+  assign name = m.plain_name | default: product.title
+  assign h = product.handle | remove: '-pair'
+  assign widths = product.options_by_name['Width'].values
+  capture made
+    render 'ring-facts', product: product, part: 'title'
+  endcapture
+  assign made = made | strip
+-%}
+{%- if made != blank -%}
+<section class="cr"><div class="wrap">
+  <h2>{{ section.settings.heading }}</h2>
+  <ol>
+    <li><img src="{{ 'craft-powder.jpg' | asset_url }}" alt="A heap of fine grey tungsten powder" width="900" height="900" loading="lazy"><div><h3>It starts as powder</h3><p>Tungsten carbide begins as a fine grey powder, pressed into the shape of a ring.</p></div></li>
+    <li><img src="{{ 'craft-blank.jpg' | asset_url }}" alt="A rough grey ring before it is polished" width="900" height="900" loading="lazy"><div><h3>Then it’s baked</h3><p>At well over 1,000 °C it becomes one solid piece, far harder than steel.</p></div></li>
+    <li><img src="{{ 'craft-wheel.jpg' | asset_url }}" alt="A diamond wheel grinding a raw ring" width="900" height="900" loading="lazy"><div><h3>Only diamond can shape it</h3><p>Steel tools can’t cut it. Diamond wheels grind it to size, then polish it.</p></div></li>
+    <li><img src="{{ 'craft-' | append: h | append: '.jpg' | asset_url }}" alt="{{ name | escape }}, close up" width="900" height="900" loading="lazy"><div><h3>{{ made }}</h3><p>{% render 'ring-facts', product: product, part: 'text' %}</p></div></li>
+  </ol>
+  <div class="spec"><h3>What it’s made of</h3>
+    <dl>
+      <div><dt>Metal</dt><dd>Tungsten carbide</dd></div>
+      <div><dt>Outside</dt><dd>{% render 'ring-facts', product: product, part: 'outside' %}</dd></div>
+      <div><dt>Inside</dt><dd>{% render 'ring-facts', product: product, part: 'inside' %}, rounded for comfort</dd></div>
+      <div><dt>Width</dt><dd>{% if product.type == 'Wedding ring pair' %}8 mm for him, 4 mm for her{% else %}{% for w in widths %}{{ w | remove: ' mm' }}{% if forloop.rindex == 2 %} or {% elsif forloop.last == false %}, {% endif %}{% endfor %} mm{% endif %}</dd></div>
+      <div><dt>Water</dt><dd>{% if m.water %}Fine. Showers, swims, washing up{% else %}Washing hands is fine. Take it off to swim or bathe{% endif %}</dd></div>
+    </dl>
+    <p>{{ section.settings.text }} <a href="/pages/about">Our story</a></p>
+  </div>
+</div></section>
+{%- endif -%}
+{% schema %}
+{ "name": "How it’s made", "settings": [
+  { "type": "text", "id": "heading", "label": "Heading", "default": "How a ring like this is made" },
+  { "type": "textarea", "id": "text", "label": "Last line", "default": "We pick our rings from makers who work in tungsten every day. Then we look after the part that usually goes wrong: the size." }],
+  "enabled_on": { "templates": ["product"] } }
+{% endschema %}
