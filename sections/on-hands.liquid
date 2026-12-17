@@ -5,6 +5,7 @@
   assign max = s.max
   assign n = 0
 -%}
+{%- if page == blank or page.handle == 'about' -%}
 <section class="sec oh" id="on-hands">
   <div class="wrap rt"><h2>{% if product and product.type == 'Wedding ring' %}{{ s.heading_ring }}{% else %}{{ s.heading }}{% endif %}</h2></div>
   <ul class="ohs">
@@ -22,6 +23,7 @@
     {%- endfor -%}
   </ul>
 </section>
+{%- endif -%}
 {% schema %}
 {
   "name": "On the hand",

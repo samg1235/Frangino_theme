@@ -18,7 +18,7 @@
             break
           endif
         endfor
-        assign pic = ring.handle | append: '-clear.webp' | asset_img_url: '1000x'
+        assign pic = ring.handle | append: '-clear.webp' | asset_url
       -%}
       <li data-glow="{{ block.settings.glow }}" data-name="{{ name | escape }}" data-line="{{ ring.metafields.custom.line | escape }}" data-price="{{ ring.price | money_without_trailing_zeros | escape }}" data-url="{{ ring.url }}"{% if hand %} data-hand="{{ hand | image_url: width: 1000 }}"{% endif %} {{ block.shopify_attributes }}>
         <a href="{{ ring.url }}" aria-label="{{ name | escape }}"{% unless forloop.first %} tabindex="-1"{% endunless %}>

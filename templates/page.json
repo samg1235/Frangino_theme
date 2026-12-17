@@ -3,9 +3,18 @@
     "main": {
       "type": "page",
       "settings": {}
+    },
+    "hands": {
+      "type": "on-hands",
+      "settings": {
+        "heading": "See them on",
+        "max": 10,
+        "skip": 2
+      }
     }
   },
   "order": [
-    "main"
+    "main",
+    "hands"
   ]
 }

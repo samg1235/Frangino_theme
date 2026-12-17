@@ -5,12 +5,11 @@
   @param {number} w - width in pixels
 {%- enddoc -%}
 {%- liquid
-  assign size = w | append: 'x'
   assign file = image.src | split: '/' | last | split: '?' | first | split: '.' | first
   if image == blank
-    echo product.handle | append: '-clear.webp' | asset_img_url: size
+    echo product.handle | append: '-clear.webp' | asset_url
   elsif file contains '-pair'
-    echo product.handle | remove: '-pair' | append: '-pair-clear.webp' | asset_img_url: size
+    echo product.handle | remove: '-pair' | append: '-pair-clear.webp' | asset_url
   else
     echo image | image_url: width: w
   endif
