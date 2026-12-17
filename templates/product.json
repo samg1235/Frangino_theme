@@ -157,6 +157,10 @@
       "type": "ring-craft",
       "settings": {}
     },
+    "material": {
+      "type": "ring-material",
+      "settings": {}
+    },
     "why": {
       "type": "why-us",
       "blocks": {
@@ -202,8 +206,9 @@
   "order": [
     "ring",
     "life",
-    "craft",
+    "material",
     "about",
+    "craft",
     "hands",
     "set",
     "reviews",

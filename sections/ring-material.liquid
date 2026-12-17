@@ -1,0 +1,26 @@
+{%- comment -%} Where the material comes from, next to the material in this ring. Changes with the ring. {%- endcomment -%}
+{%- liquid
+  assign h = product.handle | remove: '-pair'
+  capture title
+    render 'ring-story', product: product, part: 'title'
+  endcapture
+  capture photo
+    render 'ring-story', product: product, part: 'photo'
+  endcapture
+  capture facts
+    render 'ring-story', product: product, part: 'facts'
+  endcapture
+  assign title = title | strip
+  assign photo = photo | strip
+  assign facts = facts | strip | split: '|'
+-%}
+{%- if title != blank -%}
+<section class="ms">
+  <div class="two-up"><img src="{{ 'from-' | append: photo | append: '.jpg' | asset_url }}" alt="{% render 'ring-story', product: product, part: 'alt' %}" width="1200" height="1200" loading="lazy"><img src="{{ 'craft-' | append: h | append: '.jpg' | asset_url }}" alt="The same material in his ring, close up" width="900" height="900" loading="lazy"></div>
+  <div class="wrap"><h2>{{ title }}</h2><div><p>{% render 'ring-story', product: product, part: 'text' %}</p>
+    <ul>{%- for f in facts -%}<li>{% render 'icon', name: 'check' %}{{ f }}</li>{%- endfor -%}</ul></div></div>
+</section>
+{%- endif -%}
+{% schema %}
+{ "name": "Story of the material", "settings": [], "enabled_on": { "templates": ["product"] } }
+{% endschema %}

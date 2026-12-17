@@ -1,0 +1,51 @@
+{%- doc -%}
+  The story of the main material in a ring.
+  @param {product} product - the ring
+  @param {string} part - photo, alt, title, text or facts
+{%- enddoc -%}
+{%- liquid
+  assign h = product.handle | remove: '-pair'
+  case h
+    when 'kelham'
+      assign f = "oak^A very old oak tree in a misty field^An old tree, kept to himself^Oak spends decades growing before anyone can use it. Men have built ships, pubs and front doors out of it. This one is on the inside, against his skin, where only he knows it’s there.^Real oak|A different grain every time|Inside, where only he sees it"
+    when 'dunmore'
+      assign f = "oak^A very old oak tree in a misty field^An old tree, kept to himself^Oak spends decades growing before anyone can use it. Men have built ships, pubs and front doors out of it. Here it sits behind hammered black metal, against his skin, where only he knows it’s there.^Real oak|A different grain every time|Inside, where only he sees it"
+    when 'aldous'
+      assign f = "oak^A very old oak tree in a misty field^An old tree, kept to himself^Oak spends decades growing before anyone can use it. Men have built ships, pubs and front doors out of it. From outside you see a quiet grey ring. He knows what’s underneath.^Real oak|A different grain every time|Inside, where only he sees it"
+    when 'cooper'
+      assign f = "oak^A very old oak tree in a misty field^A piece of something old^Oak spends decades growing before anyone can use it. Men have built ships, pubs and front doors out of it. This ring puts it right on top, where he can see it every time he looks down.^Real oak|A different grain every time|Clear finish over the wood"
+    when 'rannoch'
+      assign f = "antler^A red deer stag on a misty hillside^Grown in one summer^A deer grows its antlers from nothing every year, faster than any other bone there is. Next to it, two strips of oak that took decades. One fast, one slow, in the same ring.^Antler and real oak|No two strips alike|Set into black tungsten"
+    when 'harris'
+      assign f = "shell^An abalone shell on a wet black rock^Made by the sea^Abalone builds its shell in layers far thinner than paper. Light bounces between them, so the colour moves when he does. Green at the bar, blue by the window, pink when you least expect it.^Abalone shell|Wood on both sides|Never the same colour twice"
+    when 'tenor'
+      assign f = "string^The strings of an old acoustic guitar^For the man with three good songs^The low strings on a guitar are one wire wound tightly around another. Look closely at this one and you can count the turns. It’s for the man who still has his first guitar, whether or not he should play it in public.^A wound guitar string|Dark wood on both sides|Every turn of the wire shows"
+    when 'weaver'
+      assign f = "carbon^The frame of a black carbon fibre bike^Woven like cloth, then set hard^Carbon fibre is thousands of threads, each thinner than a hair, woven together and set hard. They build race cars and very expensive bikes with it. He has probably explained this to you already.^Woven carbon fibre|Changes as it catches the light|No wood, so water is fine"
+    when 'fenwick'
+      assign f = "forest^A dark pine forest after rain^A forest at the end of the day^Dark wood, deep green and two thin warm lines, all inside a black ring. It’s the boldest one we sell. For the man who says he doesn’t mind which, and then picks this.^Dark wood and crushed green|Two rose gold tone lines|Clear coat on top"
+    when 'thorne'
+      assign f = "tungsten^A lump of raw tungsten ore on a workbench^Heavy stone^Tungsten is Swedish for “heavy stone”, and you can tell. It weighs about twice as much as steel. He’ll notice it the first day. After a week, he’ll only notice when it’s off.^Solid tungsten carbide|About twice as heavy as steel|No wood, so water is fine"
+    when 'blackwell'
+      assign f = "tungsten^A lump of raw tungsten ore on a workbench^Heavy stone^Tungsten is Swedish for “heavy stone”, and you can tell. It weighs about twice as much as steel. He’ll notice it the first day. After a week, he’ll only notice when it’s off.^Solid tungsten carbide|About twice as heavy as steel|No wood, so water is fine"
+    when 'calder'
+      assign f = "tungsten^A lump of raw tungsten ore on a workbench^Heavy stone^Tungsten is Swedish for “heavy stone”, and you can tell. It weighs about twice as much as steel. He’ll notice it the first day. After a week, he’ll only notice when it’s off.^Solid tungsten carbide|About twice as heavy as steel|The grey is its own colour"
+    when 'marlow'
+      assign f = "tungsten^A lump of raw tungsten ore on a workbench^Heavy stone^Tungsten is Swedish for “heavy stone”, and you can tell. It weighs about twice as much as steel. He’ll notice it the first day. After a week, he’ll only notice when it’s off.^Solid tungsten carbide|About twice as heavy as steel|In 4, 6 and 8 mm, for both of you"
+    when 'rowan'
+      assign f = "tungsten^A lump of raw tungsten ore on a workbench^Heavy stone^Tungsten is Swedish for “heavy stone”, and you can tell. It weighs about twice as much as steel. He’ll notice it the first day. After a week, he’ll only notice when it’s off.^Solid tungsten carbide|About twice as heavy as steel|In 4, 6 and 8 mm, for both of you"
+  endcase
+  assign f = f | split: '^'
+  case part
+    when 'photo'
+      echo f[0]
+    when 'alt'
+      echo f[1]
+    when 'title'
+      echo f[2]
+    when 'text'
+      echo f[3]
+    when 'facts'
+      echo f[4]
+  endcase
+-%}
