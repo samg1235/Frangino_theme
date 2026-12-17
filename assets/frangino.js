@@ -182,7 +182,7 @@
     mm.addEventListener('input', draw); less.onclick = () => { mm.stepDown(); draw(); }; more.onclick = () => { mm.stepUp(); draw(); };
     use.onclick = () => { const uk = UK[mm.value][0]; if (sizeTarget && !pick(uk)) { res.textContent = 'This ring doesn’t come in ' + uk + '. Try another width or ring.'; return; } d.close(); };
     $('[data-sizer]', d).onclick = () => { if (sizeTarget) { pick(''); d.close(); } else location.href = root() + 'collections/rings'; };
-    d.openFor = (t) => { sizeTarget = t; draw(); d.showModal(); d.scrollTop = 0; };
+    d.openFor = (t) => { sizeTarget = t || $('select#size') || $('select#his'); draw(); d.showModal(); d.scrollTop = 0; };
   }
 
   /* ---------- start ---------- */
