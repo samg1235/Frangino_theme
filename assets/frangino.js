@@ -171,13 +171,13 @@
     if (open) { const d = $('#basket'); if (!d.open) d.showModal(); }
   }
 
-  /* ---------- size finder: match a bank card, then match the ring ---------- */
+  /* ---------- size finder: millimetres across a ring that fits ---------- */
   function finder(d) {
     const UK = JSON.parse($('[data-uk]', d).textContent), mm = $('#fz-mm', d), big = $('.dia b', d), dia = $('.dia', d), res = $('.res', d), use = $('[data-use]', d), [less, more] = $$('.rng button', d);
     const pick = (v) => { const o = sizeTarget && [...sizeTarget.options].find((x) => (v ? x.value === v : /sizer/i.test(x.value)) && !x.disabled); if (o) { sizeTarget.value = o.value; sizeTarget.dispatchEvent(new Event('change', { bubbles: true })); } return !!o; };
     const draw = () => {
       const [uk, w] = UK[mm.value]; big.textContent = w.toFixed(1) + ' mm'; dia.style.setProperty('--z', (0.8 + mm.value * 0.0135).toFixed(3));
-      res.innerHTML = ''; res.append('His size: ', el('strong', '', uk)); use.textContent = sizeTarget ? 'Use size ' + uk : 'Got it, size ' + uk;
+      res.innerHTML = ''; res.append('Size: ', el('strong', '', uk)); use.textContent = sizeTarget ? 'Use size ' + uk : 'Got it, size ' + uk;
     };
     mm.addEventListener('input', draw); less.onclick = () => { mm.stepDown(); draw(); }; more.onclick = () => { mm.stepUp(); draw(); };
     use.onclick = () => { const uk = UK[mm.value][0]; if (sizeTarget && !pick(uk)) { res.textContent = 'This ring doesn’t come in ' + uk + '. Try another width or ring.'; return; } d.close(); };

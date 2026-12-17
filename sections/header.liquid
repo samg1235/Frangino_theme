@@ -13,7 +13,6 @@
       {%- endfor -%}
     </nav>
     <div class="r">
-      <button class="fs" type="button" data-open="finder">{% render 'icon', name: 'sizer' %}Find his size</button>
       <a class="ib" href="{{ routes.cart_url }}" data-open="basket" aria-label="Basket">{% render 'icon', name: 'basket' %}<span class="count" data-count>{% if cart.item_count > 0 %}{{ cart.item_count }}{% endif %}</span></a>
     </div>
   </div>

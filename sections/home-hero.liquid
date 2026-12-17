@@ -1,7 +1,7 @@
 {%- assign s = section.settings -%}
 <section class="top-photo dark">
   <picture>
-    <source media="(min-width: 1000px)" srcset="{{ s.wide | asset_url }}" width="2400" height="1029">
+    <source media="(min-width: 1000px)" srcset="{{ s.wide | asset_url }}" width="2800" height="916">
     <img src="{{ s.photo | asset_url }}" alt="{{ s.alt | escape }}" width="1080" height="1920" fetchpriority="high">
   </picture>
   <div class="in">
