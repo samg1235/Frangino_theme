@@ -3,9 +3,9 @@
     "hero": {
       "type": "home-hero",
       "settings": {
-        "photo": "pub-tall.jpg",
-        "wide": "pub.jpg",
-        "alt": "A man laughing with friends in a pub, his black ring on the hand around his pint",
+        "photo": "pub-phone.jpg",
+        "wide": "pub-wide.jpg",
+        "alt": "Three friends laughing in a pub, a black ring on his hand around the pint",
         "heading": "Rings made for everyday wear",
         "text": "",
         "button": "Shop the rings",

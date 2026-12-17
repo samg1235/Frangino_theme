@@ -1,0 +1,20 @@
+{%- liquid
+  assign s = section.settings
+  assign price = product.price
+  if product == blank
+    assign price = all_products[s.ring].price
+  endif
+-%}
+<section class="sp"><div class="wrap">
+  <div><h2>What {{ price | money_without_trailing_zeros }} gets him</h2>
+    <ul>{%- for block in section.blocks -%}<li {{ block.shopify_attributes }}>{% render 'icon', name: 'check' %}<span><b>{{ block.settings.title }}</b>{{ block.settings.text }}</span></li>{%- endfor -%}</ul></div>
+  <aside><p>{{ s.lead }}</p><strong>{{ s.number }}</strong><p>{{ s.after }}</p><small>{{ s.source }}</small></aside>
+</div></section>
+{% schema %}
+{ "name": "Story: what the price gets him", "settings": [
+  { "type": "text", "id": "ring", "label": "Ring for the price (end of its address)", "default": "kelham" },
+  { "type": "text", "id": "lead", "label": "Words above the number", "default": "A man’s wedding ring in the UK costs, on average," }, { "type": "text", "id": "number", "label": "Number", "default": "£1,230" },
+  { "type": "text", "id": "after", "label": "Words below the number", "default": "Usually in gold, which scratches sooner and is a lot more to lose." }, { "type": "text", "id": "source", "label": "Source", "default": "Queensmith, 2024" }],
+  "blocks": [{ "type": "line", "name": "Line", "settings": [{ "type": "text", "id": "title", "label": "Title" }, { "type": "text", "id": "text", "label": "Text" }] }],
+  "presets": [{ "name": "Story: what the price gets him" }] }
+{% endschema %}

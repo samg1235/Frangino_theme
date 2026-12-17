@@ -1,0 +1,15 @@
+{%- assign s = section.settings -%}
+<section class="si"><div class="wrap">
+  <div class="hd"><h2>{{ s.heading }}</h2><p>{{ s.text }}</p></div>
+  <div class="oak2"><figure><img src="{{ s.photo_1 | asset_url }}" alt="{{ s.alt_1 | escape }}" width="1000" height="1250" loading="lazy"><figcaption>{{ s.label_1 }}</figcaption></figure><figure><img src="{{ s.photo_2 | asset_url }}" alt="{{ s.alt_2 | escape }}" width="1000" height="1250" loading="lazy"><figcaption>{{ s.label_2 }}</figcaption></figure></div>
+  {%- if s.button != blank -%}<a class="btn" href="{{ s.link }}">{{ s.button }}</a>{%- endif -%}
+</div></section>
+{% schema %}
+{ "name": "Story: oak inside", "settings": [
+  { "type": "text", "id": "heading", "label": "Heading", "default": "Plain to everyone else. Oak to him." },
+  { "type": "textarea", "id": "text", "label": "Text", "default": "On his hand it’s a plain black ring. Take it off and there’s real oak, with a grain no other ring has. He’ll be the only one who knows." },
+  { "type": "text", "id": "photo_1", "label": "Photo 1" }, { "type": "text", "id": "alt_1", "label": "What photo 1 shows" }, { "type": "text", "id": "label_1", "label": "Words on photo 1", "default": "What everyone sees" },
+  { "type": "text", "id": "photo_2", "label": "Photo 2" }, { "type": "text", "id": "alt_2", "label": "What photo 2 shows" }, { "type": "text", "id": "label_2", "label": "Words on photo 2", "default": "What he knows" },
+  { "type": "text", "id": "button", "label": "Button", "default": "See the rings with oak inside" }, { "type": "text", "id": "link", "label": "Button address", "default": "/collections/wood-inside" }],
+  "presets": [{ "name": "Story: oak inside" }] }
+{% endschema %}

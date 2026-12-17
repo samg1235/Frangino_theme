@@ -1,7 +1,7 @@
 <section class="stone sec"><div class="wrap">
   <h2>{{ section.settings.heading }}</h2><p class="lead">{{ section.settings.text }}</p>
   <div class="ways">
-    <div class="way{% if section.settings.photo_1 != blank %} ph{% endif %}">{% if section.settings.photo_1 != blank %}<img src="{{ section.settings.photo_1 | asset_url }}" alt="" width="800" height="600" loading="lazy">{% else %}{% render 'icon', name: 'screen', class: 'ico' %}{% endif %}<div><h3>Borrow a ring he wears</h3><p>Lay it on your phone screen and match the circle. It takes two minutes.</p></div></div>
+    <div class="way{% if section.settings.photo_1 != blank %} ph{% endif %}">{% if section.settings.photo_1 != blank %}<img src="{{ section.settings.photo_1 | asset_url }}" alt="" width="800" height="600" loading="lazy">{% else %}{% render 'icon', name: 'screen', class: 'ico' %}{% endif %}<div><h3>Borrow a ring he wears</h3><p>Measure across the inside with a ruler. We turn the millimetres into his size.</p></div></div>
     <div class="way{% if section.settings.photo_2 != blank %} ph{% endif %}">{% if section.settings.photo_2 != blank %}<img src="{{ section.settings.photo_2 | asset_url }}" alt="" width="800" height="600" loading="lazy">{% else %}{% render 'icon', name: 'post', class: 'ico' %}{% endif %}<div><h3>We send a free sizer first</h3><p>You try it on him, email us the size, and we send the ring.</p></div></div>
     <div class="way{% if section.settings.photo_3 != blank %} ph{% endif %}">{% if section.settings.photo_3 != blank %}<img src="{{ section.settings.photo_3 | asset_url }}" alt="" width="800" height="600" loading="lazy">{% else %}{% render 'icon', name: 'swap', class: 'ico' %}{% endif %}<div><h3>Guess, then swap</h3><p>Your first size swap is free for {{ settings.swap_days }} days.</p></div></div>
   </div>
@@ -27,7 +27,7 @@
       "type": "text",
       "id": "photo_1",
       "label": "Photo file 1",
-      "default": "him-phone.jpg"
+      "default": "him-ruler.jpg"
     },
     {
       "type": "text",

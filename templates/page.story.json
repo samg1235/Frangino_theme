@@ -1,0 +1,165 @@
+{
+  "sections": {
+    "days": {
+      "type": "story-days",
+      "blocks": {
+        "day1": {
+          "type": "day",
+          "settings": {
+            "photo": "story-day1.jpg",
+            "alt": "A bride’s hand on the groom’s, both wearing their rings",
+            "day": "Day 1",
+            "line": "Both of you shaking."
+          }
+        },
+        "day2": {
+          "type": "day",
+          "settings": {
+            "photo": "story-day412.jpg",
+            "alt": "A baby holding on to dad’s finger",
+            "day": "Day 412",
+            "line": "Nobody has slept."
+          }
+        },
+        "day3": {
+          "type": "day",
+          "settings": {
+            "photo": "story-day3650.jpg",
+            "alt": "A man’s hand on a guitar neck",
+            "day": "Day 3,650",
+            "line": "Same three songs."
+          }
+        },
+        "day4": {
+          "type": "day",
+          "settings": {
+            "photo": "story-day14600.jpg",
+            "alt": "An old couple holding hands, the ring on his",
+            "day": "Day 14,600",
+            "line": "Still on."
+          }
+        }
+      },
+      "block_order": [
+        "day1",
+        "day2",
+        "day3",
+        "day4"
+      ],
+      "settings": {}
+    },
+    "inside": {
+      "type": "story-inside",
+      "settings": {
+        "photo_1": "story-out.jpg",
+        "alt_1": "A plain black ring on his hand around a coffee",
+        "photo_2": "story-in.jpg",
+        "alt_2": "He holds the ring up to the light, real oak inside"
+      }
+    },
+    "first": {
+      "type": "story-first",
+      "settings": {
+        "photo": "story-first.jpg",
+        "alt": "His hand with a black ring, holding a spanner in the garage"
+      }
+    },
+    "price": {
+      "type": "story-price",
+      "blocks": {
+        "line1": {
+          "type": "line",
+          "settings": {
+            "title": "The ring",
+            "text": "Tungsten and real oak. Far harder than gold."
+          }
+        },
+        "line2": {
+          "type": "line",
+          "settings": {
+            "title": "A second one for the gym",
+            "text": "Black silicone, same size."
+          }
+        },
+        "line3": {
+          "type": "line",
+          "settings": {
+            "title": "A wooden box",
+            "text": "To hand it over in."
+          }
+        },
+        "line4": {
+          "type": "line",
+          "settings": {
+            "title": "The right size",
+            "text": "Free sizer first, and the first swap is free."
+          }
+        },
+        "line5": {
+          "type": "line",
+          "settings": {
+            "title": "Two years of cover",
+            "text": "It cracks, we send a new one, once."
+          }
+        }
+      },
+      "block_order": [
+        "line1",
+        "line2",
+        "line3",
+        "line4",
+        "line5"
+      ],
+      "settings": {}
+    },
+    "made": {
+      "type": "story-made",
+      "blocks": {
+        "step1": {
+          "type": "step",
+          "settings": {
+            "title": "Pressed",
+            "text": "Tungsten powder, pressed into the shape of a ring."
+          }
+        },
+        "step2": {
+          "type": "step",
+          "settings": {
+            "title": "Fired",
+            "text": "At around 1,400 °C, until it’s far harder than gold."
+          }
+        },
+        "step3": {
+          "type": "step",
+          "settings": {
+            "title": "Ground",
+            "text": "Too hard for a normal blade, so diamond tools do the shaping."
+          }
+        },
+        "step4": {
+          "type": "step",
+          "settings": {
+            "title": "Lined",
+            "text": "A thin strip of oak, fitted round the inside and sealed."
+          }
+        }
+      },
+      "block_order": [
+        "step1",
+        "step2",
+        "step3",
+        "step4"
+      ],
+      "settings": {
+        "text": "From powder to his hand."
+      }
+    }
+  },
+  "order": [
+    "days",
+    "inside",
+    "first",
+    "price",
+    "made"
+  ]
+}

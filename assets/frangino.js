@@ -173,23 +173,16 @@
 
   /* ---------- size finder: match a bank card, then match the ring ---------- */
   function finder(d) {
-    const UK = JSON.parse($('[data-uk]', d).textContent), a = $('[data-a]', d), b = $('[data-b]', d), card = $('#fz-card', d), ring = $('#fz-ring', d), circ = $('.circ', d), res = $('.res', d), use = $('[data-use]', d);
-    let got = null;
-    const store = (k, v) => { try { if (v == null) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } };
-    if (store('fr-mm')) card.value = store('fr-mm');
+    const UK = JSON.parse($('[data-uk]', d).textContent), mm = $('#fz-mm', d), big = $('.dia b', d), dia = $('.dia', d), res = $('.res', d), use = $('[data-use]', d), [less, more] = $$('.rng button', d);
+    const pick = (v) => { const o = sizeTarget && [...sizeTarget.options].find((x) => (v ? x.value === v : /sizer/i.test(x.value)) && !x.disabled); if (o) { sizeTarget.value = o.value; sizeTarget.dispatchEvent(new Event('change', { bubbles: true })); } return !!o; };
     const draw = () => {
-      d.style.setProperty('--mm', card.value / 100 + 'px'); d.style.setProperty('--d', ring.value / 100); store('fr-mm', card.value);
-      const mm = ring.value / 100; got = UK.reduce((x, y) => (Math.abs(y[1] - mm) < Math.abs(x[1] - mm) ? y : x)); circ.textContent = got[0];
-      res.textContent = 'Size ' + got[0] + ' (' + got[1].toFixed(1) + ' mm across the inside)'; use.textContent = sizeTarget ? 'Use size ' + got[0] : 'Got it, size ' + got[0];
+      const [uk, w] = UK[mm.value]; big.textContent = w.toFixed(1) + ' mm'; dia.style.setProperty('--z', (0.8 + mm.value * 0.0135).toFixed(3));
+      res.innerHTML = ''; res.append('His size: ', el('strong', '', uk)); use.textContent = sizeTarget ? 'Use size ' + uk : 'Got it, size ' + uk;
     };
-    [card, ring].forEach((r) => { r.addEventListener('input', draw); const [m, p] = $$('button', r.parentElement), step = (k) => { r.value = +r.value + k * +r.dataset.step; draw(); }; m.onclick = () => step(-1); p.onclick = () => step(1); });
-    const show = (two) => { a.hidden = two; b.hidden = !two; d.scrollTop = 0; };
-    $('[data-next]', d).onclick = () => show(true); $('[data-back]', d).onclick = () => show(false);
-    use.onclick = () => {
-      if (sizeTarget) { const o = [...sizeTarget.options].find((x) => x.value === got[0] && !x.disabled); if (o) { sizeTarget.value = o.value; sizeTarget.dispatchEvent(new Event('change', { bubbles: true })); } else { res.textContent = 'This ring doesn’t come in ' + got[0] + '. Try another width or ring.'; return; } }
-      d.close();
-    };
-    d.openFor = (t) => { sizeTarget = t; show(false); draw(); d.showModal(); };
+    mm.addEventListener('input', draw); less.onclick = () => { mm.stepDown(); draw(); }; more.onclick = () => { mm.stepUp(); draw(); };
+    use.onclick = () => { const uk = UK[mm.value][0]; if (sizeTarget && !pick(uk)) { res.textContent = 'This ring doesn’t come in ' + uk + '. Try another width or ring.'; return; } d.close(); };
+    $('[data-sizer]', d).onclick = () => { if (sizeTarget) { pick(''); d.close(); } else location.href = root() + 'collections/rings'; };
+    d.openFor = (t) => { sizeTarget = t; draw(); d.showModal(); d.scrollTop = 0; };
   }
 
   /* ---------- start ---------- */

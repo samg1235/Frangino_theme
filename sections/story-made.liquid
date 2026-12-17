@@ -1,0 +1,9 @@
+{%- assign s = section.settings -%}
+<section class="sm"><div class="wrap"><div class="hd"><h2>{{ s.heading }}</h2><p>{{ s.text }}</p></div>
+  <ol>{%- for block in section.blocks -%}{%- assign b = block.settings -%}<li {{ block.shopify_attributes }}>{%- if b.photo != blank -%}<img src="{{ b.photo | asset_url }}" alt="{{ b.alt | escape }}" width="800" height="800" loading="lazy">{%- else -%}<div class="slot">Real photo from the maker goes here</div>{%- endif -%}<h3>{{ b.title }}</h3><p>{{ b.text }}</p></li>{%- endfor -%}</ol>
+</div></section>
+{% schema %}
+{ "name": "Story: how it’s made", "settings": [{ "type": "text", "id": "heading", "label": "Heading", "default": "Four steps, and only diamond can cut it" }, { "type": "textarea", "id": "text", "label": "Text" }],
+  "blocks": [{ "type": "step", "name": "Step", "settings": [{ "type": "text", "id": "photo", "label": "Photo file" }, { "type": "text", "id": "alt", "label": "What the photo shows" }, { "type": "text", "id": "title", "label": "Title" }, { "type": "text", "id": "text", "label": "Text" }] }],
+  "presets": [{ "name": "Story: how it’s made" }] }
+{% endschema %}
