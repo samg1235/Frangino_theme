@@ -1,0 +1,20 @@
+{%- liquid
+  assign m = product.metafields.custom
+  assign name = m.name | default: product.title
+  assign lines = m.points | newline_to_br | split: '<br />'
+-%}
+{%- if m.points != blank -%}
+<section class="made coal">
+  <div class="shot"><img src="{{ product.featured_image | image_url: width: 1000 }}" alt="{{ product.featured_image.alt | escape }}" width="1000" height="1000" loading="lazy">
+    {%- for l in lines -%}{%- assign p = l | strip | split: '|' -%}{%- assign xy = p[0] | split: ',' -%}<span class="dot" style="left:{{ xy[0] }}%;top:{{ xy[1] }}%" aria-hidden="true">{{ forloop.index }}</span>{%- endfor -%}
+  </div>
+  <div class="in">
+    <h2>About the {{ name }}</h2>
+    <div class="st">{{ product.description }}</div>
+    <ol>{%- for l in lines -%}{%- assign p = l | strip | split: '|' -%}<li><span class="num" aria-hidden="true">{{ forloop.index }}</span><div><b>{{ p[1] }}</b><p>{{ p[2] }}</p></div></li>{%- endfor -%}</ol>
+  </div>
+</section>
+{%- endif -%}
+{% schema %}
+{ "name": "About this ring", "settings": [], "enabled_on": { "templates": ["product"] } }
+{% endschema %}

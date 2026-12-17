@@ -1,0 +1,19 @@
+<section class="stone sec"><div class="wrap">
+  <h2>{{ section.settings.heading }}</h2><p class="lead">{{ section.settings.text }}</p>
+  <div class="ways">
+    <div class="way">{% render 'icon', name: 'screen', class: 'ico' %}<div><h3>Borrow a ring he wears</h3><p>Lay it on your phone screen and match the circle. It takes two minutes.</p></div></div>
+    <div class="way">{% render 'icon', name: 'post', class: 'ico' %}<div><h3>Get a free sizer first</h3><p>We send it before the ring. You try it on him, email us the size, and the ring follows.</p></div></div>
+    <div class="way">{% render 'icon', name: 'swap', class: 'ico' %}<div><h3>Guess, then swap</h3><p>Your first size swap is free for {{ settings.swap_days }} days.</p></div></div>
+  </div>
+  <button class="btn" type="button" data-open="finder">Find his size now</button>
+</div></section>
+{% schema %}
+{
+  "name": "Buying it for him",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Buying it for him?" },
+    { "type": "text", "id": "text", "label": "Text", "default": "Three ways to get the size right, even if it’s a secret." }
+  ],
+  "presets": [{ "name": "Buying it for him" }]
+}
+{% endschema %}

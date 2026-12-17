@@ -1,0 +1,19 @@
+{%- doc -%}
+  One ring in a list.
+  @param {product} product - the ring
+  @param {boolean} [eager] - load the photo straight away
+{%- enddoc -%}
+{%- liquid
+  assign worn = nil
+  for image in product.images
+    if image.src contains '-worn'
+      assign worn = image
+      break
+    endif
+  endfor
+-%}
+<a class="card" href="{{ product.url }}">
+  <div class="pic"><img src="{{ product.featured_image | image_url: width: 700 }}" alt="{{ product.featured_image.alt | escape }}" width="700" height="700" loading="{% if eager %}eager{% else %}lazy{% endif %}">{%- if worn -%}<img class="worn" src="{{ worn | image_url: width: 700 }}" alt="" width="700" height="700" loading="lazy">{%- endif -%}</div>
+  <span class="nm"><span>{{ product.metafields.custom.name | default: product.title }}</span><span>{{ product.price | money_without_trailing_zeros }}</span></span>
+  <span class="ds">{{ product.metafields.custom.line }}</span>
+</a>
