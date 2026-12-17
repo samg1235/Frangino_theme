@@ -22,6 +22,8 @@
   </style>
   {{ 'frangino.css' | asset_url | stylesheet_tag }}
   {{ 'v5.css' | asset_url | stylesheet_tag }}
+  {%- if settings.example_reviews -%}<meta name="robots" content="noindex, nofollow">{%- endif -%}
+  <script>window.FR_CUR = {{ cart.currency.iso_code | json }};</script>
   {{ content_for_header }}
 </head>
 <body>
@@ -36,7 +38,8 @@
     <div class="cf" hidden>
       <div class="t"><span>Total</span><span data-total></span></div>
       <p>Delivery is free, in the UK and Australia.</p>
-      <a class="btn" href="{{ routes.cart_url }}" data-checkout>Check out</a>
+      <form action="{{ routes.cart_url }}" method="post"><button class="btn" type="submit" name="checkout" data-checkout>Check out</button></form>
+      {% render 'pay-icons' %}
     </div>
   </dialog>
   <script src="{{ 'frangino.js' | asset_url }}" defer></script>

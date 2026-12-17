@@ -43,6 +43,7 @@
   </div>
   <div class="buyc">
   {%- form 'product', product, class: 'buy', data-buy: 'true', novalidate: 'novalidate' -%}
+    <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}" data-id{% if is_pair == false %} disabled{% endif %}>
     <p class="price">{{ product.price | money_without_trailing_zeros }}{% if product.compare_at_price > product.price %}<s>{{ product.compare_at_price | money_without_trailing_zeros }}</s><small>for two single rings</small>{% else %}<small>Delivery included</small>{% endif %}</p>
     {%- if widths.size > 1 -%}
       <fieldset class="step"><legend class="lb">Width</legend>
@@ -58,9 +59,9 @@
     {%- endif -%}
     {%- if is_pair -%}
       <div class="step"><div class="lb"><label for="his">His size, 8 mm</label><button class="link" type="button" data-open="finder" data-for="#his">Find it</button></div>
-        <span class="sel"><select id="his" data-prop="His size (8 mm)"><option value="">Choose a size</option>{% for o in his %}<option value="{{ o }}">{{ o }}</option>{% endfor %}</select></span></div>
+        <span class="sel"><select id="his" name="properties[His size (8 mm)]" data-prop="His size (8 mm)"><option value="">Choose a size</option>{% for o in his %}<option value="{{ o }}">{{ o }}</option>{% endfor %}</select></span></div>
       <div class="step"><div class="lb"><label for="her">Her size, 4 mm</label><button class="link" type="button" data-open="finder" data-for="#her">Find it</button></div>
-        <span class="sel"><select id="her" data-prop="Her size (4 mm)"><option value="">Choose a size</option>{% for o in her %}<option value="{{ o }}">{{ o }}</option>{% endfor %}</select></span></div>
+        <span class="sel"><select id="her" name="properties[Her size (4 mm)]" data-prop="Her size (4 mm)"><option value="">Choose a size</option>{% for o in her %}<option value="{{ o }}">{{ o }}</option>{% endfor %}</select></span></div>
       <p class="err" role="alert" hidden>Please choose both sizes, or ask for a sizer first.</p>
     {%- else -%}
       <div class="step"><div class="lb"><label for="size">Size</label><button class="link" type="button" data-open="finder" data-for="#size">Find his size</button></div>
@@ -69,6 +70,8 @@
         <p class="err" role="alert" hidden>Please choose a size. Not sure? Pick “Send me a free sizer”.</p></div>
     {%- endif -%}
     <button class="btn" type="submit" data-label="Add to basket, {{ product.price | money_without_trailing_zeros }}"{% unless product.available %} disabled{% endunless %}>{% if product.available %}Add to basket{% else %}Sold out{% endif %}</button>
+    <div class="fast" data-fast hidden>{{ form | payment_button }}</div>
+    {% render 'pay-icons' %}
     <p class="when">{% render 'icon', name: 'truck', class: 'ico' %}<span>Order today and it arrives between <b data-when="{{ when }}">{{ settings.days_min }} and {{ settings.days_max }} working days</b></span></p>
     <ul class="prom">
       <li>{% render 'icon', name: 'swap', class: 'ico' %}<span>Free size swap, {{ settings.swap_days }} days</span></li>

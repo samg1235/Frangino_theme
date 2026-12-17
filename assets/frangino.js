@@ -1,7 +1,7 @@
 (() => {
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const root = () => (window.Shopify && Shopify.routes && Shopify.routes.root) || '/';
-  const money = (p) => '£' + (p % 100 ? (p / 100).toFixed(2) : p / 100).toString();
+  const money = (p) => new Intl.NumberFormat('en', { style: 'currency', currency: window.FR_CUR || 'GBP', currencyDisplay: 'narrowSymbol', minimumFractionDigits: p % 100 ? 2 : 0, maximumFractionDigits: 2 }).format(p / 100);
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -63,7 +63,14 @@
     const grid = $('.sizes', f);
     const face = () => { const v = size && data.find((x) => x.w === width() && x.s === size.value); $$('[data-label]', f.closest('[data-page]') || f).forEach((b) => { b.textContent = !size || v ? b.dataset.label : 'Choose a size'; }); if (grid) $$('button', grid).forEach((b) => b.setAttribute('aria-pressed', b.value === size.value)); };
     const tiles = () => { if (!grid) return; grid.replaceChildren(...[...size.options].slice(1).map((o) => { const b = el('button', /sizer/i.test(o.value) ? 'wide' : '', /sizer/i.test(o.value) ? 'Not sure? Send me a free sizer' : o.value); b.type = 'button'; b.value = o.value; b.disabled = o.disabled; b.onclick = () => { size.value = o.value; size.dispatchEvent(new Event('change', { bubbles: true })); }; return b; })); };
-    fill(); say(); tiles(); face();
+    const idf = $('[data-id]', f), fast = $('[data-fast]', f);
+    const ready = () => {
+      const v = size ? data.find((x) => x.w === width() && x.s === size.value) : data[0], ok = !!v && v.ok && $$('select[data-prop]', f).every((s) => s.value);
+      if (idf) { idf.disabled = !v; if (v && idf.value !== String(v.id)) { idf.value = v.id; idf.dispatchEvent(new Event('change', { bubbles: true })); } }
+      if (fast) fast.hidden = !ok;
+    };
+    fill(); say(); tiles(); face(); ready();
+    f.addEventListener('change', ready);
     $$('input[name=width]', f).forEach((r) => r.addEventListener('change', () => { fill(); say(); tiles(); face(); const n = parseInt(r.value, 10), g = $('.gal', page); if (g && g.showPhoto) g.showPhoto('hand-' + n); pickHand(page, n); }));
     if (size) size.addEventListener('change', () => { say(); face(); });
     $$('select[data-prop]', f).forEach((s) => s.addEventListener('change', () => { err.hidden = true; s.parentElement.classList.remove('bad'); }));
@@ -108,12 +115,17 @@
       Object.entries(it.properties || {}).forEach(([k, v]) => g.append(el('small', '', k + ': ' + v)));
       const q = el('div', 'qty'), w = el('div', 'q'), m = el('button', '', '−'), p = el('button', '', '+'), x = el('button', 'link', 'Remove');
       m.type = p.type = x.type = 'button'; m.setAttribute('aria-label', 'One less ' + short(it.product_title)); p.setAttribute('aria-label', 'One more ' + short(it.product_title));
-      const set = (n) => change(i + 1, n); m.onclick = () => set(it.quantity - 1); p.onclick = () => set(it.quantity + 1); x.onclick = () => set(0);
+      const set = (n) => change(it.key || i + 1, n); m.onclick = () => set(it.quantity - 1); p.onclick = () => set(it.quantity + 1); x.onclick = () => set(0);
       w.append(m, el('span', '', it.quantity), p); q.append(w, x); g.append(q); r.append(im, g); lines.append(r);
     });
     foot.hidden = false; $('[data-total]', foot).textContent = money(c.total_price);
   }
-  async function change(line, quantity) { await fetch(root() + 'cart/change.js', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ line, quantity }) }); await basket(); }
+  async function change(key, quantity) {
+    const by = typeof key === 'number' ? { line: key } : { id: key };
+    const r = await fetch(root() + 'cart/change.js', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ ...by, quantity }) });
+    await basket(); if (!r.ok) { const d = (await r.json().catch(() => ({}))).description; if (d) alertLine(d); }
+  }
+  function alertLine(text) { $$('[data-basket] .lines').forEach((l) => { const p = el('p', 'err', text); p.setAttribute('role', 'alert'); l.prepend(p); }); }
   async function basket(open) {
     const c = await (await fetch(root() + 'cart.js', { headers: { Accept: 'application/json' } })).json();
     $$('[data-count]').forEach((e) => { e.textContent = c.item_count || ''; });

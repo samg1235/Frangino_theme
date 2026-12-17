@@ -10,7 +10,7 @@
       <div><h3>The small print</h3><a href="/policies/shipping-policy">Delivery</a><a href="/policies/refund-policy">Returns</a><a href="/policies/privacy-policy">Privacy</a><a href="/policies/terms-of-service">Terms</a></div>
     </nav>
   </div>
-  <div class="pay">{%- for type in shop.enabled_payment_types -%}{{ type | payment_type_svg_tag }}{%- endfor -%}</div>
+  {% render 'pay-icons' %}
   <p class="end">© {{ 'now' | date: '%Y' }} {{ shop.name }}</p>
 </footer>
 {% schema %}

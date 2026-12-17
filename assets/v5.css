@@ -111,3 +111,8 @@ h2{font-size:56px;letter-spacing:0}.top .logo svg{width:164px}
 @media(min-width:1000px){.set .in{padding:72px 40px;max-width:1360px}.kit li{padding-bottom:18px}}
 .way.ph{flex-direction:column;padding:0;gap:0;overflow:hidden}.way.ph>img{width:100%;aspect-ratio:4/3;object-fit:cover}.way.ph>div{padding:18px 20px 22px}
 @media(min-width:1000px){.way.ph>div{padding:24px 28px 30px}}
+
+/* payment icons and express buttons, from Shopify */
+.payi{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:12px 0 0;padding:0;list-style:none}.payi li{line-height:0}.payi svg{width:38px;height:24px}.foot .payi{justify-content:flex-start;margin:26px 0 0}
+.fast{margin-top:10px}.fast[hidden]{display:none}.fast .shopify-payment-button__button{border-radius:4px;min-height:56px;overflow:hidden}.fast .shopify-payment-button__button--unbranded{background:none;border:1.5px solid var(--ink);color:var(--ink);font:600 18px/1 var(--body)}.fast .shopify-payment-button__button--unbranded:hover{background:rgba(20,22,26,.06)!important}.fast .shopify-payment-button__more-options{font-size:15px;min-height:44px;width:100%}
+#basket .cf form{margin:0}
