@@ -1,0 +1,14 @@
+{%- comment -%} Home page: how tungsten is made, three big cards. {%- endcomment -%}
+{%- assign rr = routes.root_url | append: '/' | replace: '//', '/' -%}
+<section class="cr three"><div class="wrap">
+  <h2>{{ section.settings.heading }}</h2>{% if section.settings.lead != blank %}<p class="ld">{{ section.settings.lead }}</p>{% endif %}
+  <ol>{% render 'made-steps' %}</ol>
+  <a class="btn" href="{{ rr }}collections/pairs">{{ section.settings.button }}</a>
+</div></section>
+{% schema %}
+{ "name": "Born in fire", "settings": [
+  { "type": "text", "id": "heading", "label": "Heading", "default": "Born in fire. Cut by diamond." },
+  { "type": "text", "id": "lead", "label": "Line under it", "default": "How a tungsten ring is made." },
+  { "type": "text", "id": "button", "label": "Button", "default": "Shop couples rings" }],
+  "presets": [{ "name": "Born in fire" }] }
+{% endschema %}

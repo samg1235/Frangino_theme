@@ -12,12 +12,10 @@
 -%}
 {%- if made != blank -%}
 <section class="cr"><div class="wrap">
-  <h2>{{ section.settings.heading }}</h2>
+  <h2>{{ section.settings.heading }}</h2>{% if section.settings.lead != blank %}<p class="ld">{{ section.settings.lead }}</p>{% endif %}
   <ol>
-    <li><img src="{{ 'craft-powder.jpg' | asset_url }}" alt="Grey tungsten powder falling into a steel mould" width="1100" height="1100" loading="lazy"><div><h3>It starts as powder</h3><p>Tungsten carbide begins as a fine grey powder, pressed into the shape of a ring.</p></div></li>
-    <li><img src="{{ 'craft-blank.jpg' | asset_url }}" alt="A row of rings glowing orange in front of a furnace" width="1100" height="1100" loading="lazy"><div><h3>Then it’s baked</h3><p>At well over 1,000 °C it becomes one solid piece, far harder than steel.</p></div></li>
-    <li><img src="{{ 'craft-wheel.jpg' | asset_url }}" alt="A diamond wheel grinding a ring under a spray of water" width="1100" height="1100" loading="lazy"><div><h3>Only diamond can shape it</h3><p>Steel tools can’t cut it. Diamond wheels grind it to size, then polish it.</p></div></li>
-    <li><img src="{{ 'craft-' | append: h | append: '.jpg' | asset_url }}" alt="{{ name | escape }}, close up" width="1100" height="1100" loading="lazy"><div><h3>{{ made }}</h3><p>{% render 'ring-facts', product: product, part: 'text' %}</p></div></li>
+    {% render 'made-steps' %}
+    <li><figure><img src="{{ 'craft-' | append: h | append: '.jpg' | asset_url }}" alt="{{ name | escape }}, close up" width="1100" height="1100" loading="lazy"><b>{% render 'ring-facts', product: product, part: 'figure' %}</b></figure><div><h3>{{ made }}</h3><p>{% render 'ring-facts', product: product, part: 'text' %}</p></div></li>
   </ol>
   <div class="spec"><h3>What it’s made of</h3>
     <dl>
@@ -33,7 +31,8 @@
 {%- endif -%}
 {% schema %}
 { "name": "How it’s made", "settings": [
-  { "type": "text", "id": "heading", "label": "Heading", "default": "How a ring like this is made" },
+  { "type": "text", "id": "heading", "label": "Heading", "default": "Born in fire. Cut by diamond." },
+  { "type": "text", "id": "lead", "label": "Line under it", "default": "How a ring like this is made." },
   { "type": "textarea", "id": "text", "label": "Last line", "default": "We pick our rings from makers who work in tungsten every day. Then we look after the part that usually goes wrong: the size." }],
   "enabled_on": { "templates": ["product"] } }
 {% endschema %}

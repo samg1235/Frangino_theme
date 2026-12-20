@@ -1,55 +1,55 @@
 {%- doc -%}
   What each ring is made of, and the last step of how it is made.
   @param {product} product - the ring
-  @param {string} part - outside, inside, title or text
+  @param {string} part - outside, inside, title, text or figure (the big word on the photo)
 {%- enddoc -%}
 {%- liquid
   assign h = product.handle | remove: '-pair'
   case h
     when 'kelham'
-      assign f = "Brushed black coating, polished edges|Real oak|The oak goes in last|A thin ring of real oak is fitted inside the metal. The grain is different every time."
+      assign f = "Brushed black coating, polished edges|Real oak|Armour outside, oak inside|A band of real oak is locked inside the metal. The grain grew once and never repeats, so nobody else on Earth has yours.|1 of 1"
     when 'dunmore'
-      assign f = "Black coating, hammered look|Real oak|The oak goes in last|A thin ring of real oak is fitted inside the metal. The grain is different every time."
+      assign f = "Black coating, hammered look|Real oak|Armour outside, oak inside|A band of real oak is locked inside the metal. The grain grew once and never repeats, so nobody else on Earth has yours.|1 of 1"
     when 'aldous'
-      assign f = "Bare brushed grey, one black groove|Real oak|The oak goes in last|A thin ring of real oak is fitted inside the metal. The grain is different every time."
+      assign f = "Bare brushed grey, one black groove|Real oak|Armour outside, oak inside|A band of real oak is locked inside the metal. The grain grew once and never repeats, so nobody else on Earth has yours.|1 of 1"
     when 'rannoch'
-      assign f = "Black coating, hammered look, with oak and antler|Polished black|Then the oak and antler|Two strips of oak and one of antler are set into a groove, level with the metal. No two come out the same."
+      assign f = "Black coating, hammered look, with oak and antler|Polished black|Then the wild goes in|Oak and real antler are locked into the metal, side by side. Nature never made two alike, so no two rings are.|1 of 1"
     when 'fenwick'
-      assign f = "Dark wood, two rose gold tone lines, crushed green|Polished black|Then the wood and the green|Dark wood and crushed green are set into the groove, with a clear coat on top to keep dust and water out."
+      assign f = "Dark wood, two rose gold tone lines, crushed green|Polished black|Then the green fire|Dark wood and crushed green are sealed into the metal under a crystal-clear coat. Turn your hand and it lights up.|1 of 1"
     when 'harris'
-      assign f = "Polished metal, wood and abalone shell|Polished metal|Then the shell|Thin pieces of shell are laid between two strips of wood. That’s why the colours never repeat."
+      assign f = "Polished metal, wood and abalone shell|Polished metal|Then a piece of the ocean|Abalone shell is laid between two strips of wood. The sea grew those colours once, and it never repeats them.|1 of 1"
     when 'marlow'
-      assign f = "Black coating, hammered look, rose gold tone line|Rose gold tone|Then the line|One thin groove is cut all the way round and finished in a rose gold tone, like the inside."
+      assign f = "Black coating, hammered look, rose gold tone line|Rose gold tone|Then a line of fire|One groove is cut all the way round, then finished in a blazing rose gold tone to match the inside.|360°"
     when 'cooper'
-      assign f = "Real oak with a clear finish, polished edges|Polished metal|The oak goes on top|A wide strip of real oak is set into the ring, under a clear finish that feels as smooth as the metal."
+      assign f = "Real oak with a clear finish, polished edges|Polished metal|Then the oak wraps round|A wide band of real oak is set into one of the hardest metals a man can wear. The grain never repeats.|1 of 1"
     when 'tenor'
-      assign f = "Rose gold tone, dark wood, guitar string|Polished rose gold tone|Then the guitar string|A wound guitar string is laid right round the ring, between two strips of dark wood."
+      assign f = "Rose gold tone, dark wood, guitar string|Polished rose gold tone|Then a real guitar string|A wound guitar string is stretched right round the ring, between two strips of dark wood. Rock and roll, at the altar.|Loud"
     when 'thorne'
-      assign f = "Black coating, hammered look|Polished black|Cut, not hammered|Tungsten would crack under a hammer. So each flat is ground into it instead."
+      assign f = "Black coating, hammered look|Polished black|Too hard to hammer|No hammer can shape metal like this. Every flat face is ground in instead, until the black flashes like broken rock.|360°"
     when 'weaver'
-      assign f = "Polished metal, woven carbon fibre|Polished metal|Then the carbon fibre|A strip of woven carbon fibre is set into the groove, level with the metal."
+      assign f = "Polished metal, woven carbon fibre|Polished metal|Then the race-car part|Woven carbon fibre, the stuff of race cars and fighter jets, is set into the groove, dead level with the metal.|Fast"
     when 'rowan'
-      assign f = "Rose gold tone, hammered look|Polished rose gold tone|Cut, not hammered|Tungsten would crack under a hammer. So each flat is ground into it instead."
+      assign f = "Rose gold tone, hammered look|Polished rose gold tone|Too hard to hammer|No hammer can shape metal like this. Every flat face is ground in instead, until the rose gold tone catches fire.|360°"
     when 'calder'
-      assign f = "Bare brushed grey|Black coating, polished|Then it’s brushed|Fine lines, all in one direction. The grey is the metal’s own colour, so it can’t wear off."
+      assign f = "Bare brushed grey|Black coating, polished|Then it’s left raw|No paint. No plating on the outside. Just bare brushed metal in its own grey, with nothing on it to wear off.|Raw"
     when 'blackwell'
-      assign f = "Brushed black coating, polished edges|Polished black|The black goes on last|A thin black coating over the grey metal, with a brushed grain that hides daily marks."
+      assign f = "Brushed black coating, polished edges|Polished black|Then it goes black|The metal is coated in deep black over a brushed grain, so the marks of the day disappear into it.|Black"
     when 'night-sky'
-      assign f = "Black coating, purple and blue inlay|Polished black|Then the colour|Small purple and blue pieces are set into a groove and sealed under a clear coat. No two rings come out the same."
+      assign f = "Black coating, purple and blue inlay|Polished black|Then the galaxy goes in|Purple and blue pieces are locked into the metal under a crystal-clear coat. Nobody else on Earth has your sky.|1 of 1"
     when 'moss'
-      assign f = "Bare grey tungsten, green moss agate inlay. His has a hammered look, hers is smooth|Polished grey|Then the moss agate|Green moss agate is set into a groove, level with the metal. The pattern is different in every ring."
+      assign f = "Bare grey tungsten, green moss agate inlay. His has a hammered look, hers is smooth|Polished grey|Then a piece of the wild|Green moss agate is locked into the metal, dead level with the edge. Nature never draws the same pattern twice.|1 of 1"
     when 'frost'
-      assign f = "Bare grey tungsten, silver inlay with a meteorite pattern|Polished grey|Then the pattern|A silver strip with a meteorite pattern is set into the groove under a clear coat. It’s the look of meteorite, not a piece of one."
+      assign f = "Bare grey tungsten, silver inlay with a meteorite pattern|Polished grey|Then the ice goes in|A silver strip with a meteorite pattern is sealed under a crystal-clear coat, sharp as frost on glass. It’s the look of meteorite, not a piece of one.|Ice"
     when 'northern-lights'
-      assign f = "Black coating, green, blue and pink inlay with an opal look. His has cut edges, hers is smooth|Polished black|Then the colour|Small bright pieces are set into a groove and sealed under a clear coat. They change colour as your hand moves."
+      assign f = "Black coating, green, blue and pink inlay with an opal look. His has cut edges, hers is smooth|Polished black|Then the sky catches light|Green, blue and pink pieces are locked into the metal under a crystal-clear coat. Turn your hand and the colours dance.|1 of 1"
     when 'violet'
-      assign f = "Black coating, crushed purple inlay|Polished black|Then the purple|Crushed purple pieces are set into a groove and sealed under a clear coat. No two rings come out the same."
+      assign f = "Black coating, crushed purple inlay|Polished black|Then the purple storm|Crushed purple pieces are locked into the metal under a crystal-clear coat. No two rings on Earth come out the same.|1 of 1"
     when 'copper-leaf'
-      assign f = "Black coating, purple inlay and flakes in a rose gold tone|Polished black|Then the flakes|Purple pieces and rose gold tone flakes are set into a groove and sealed under a clear coat. No two rings come out the same."
+      assign f = "Black coating, purple inlay and flakes in a rose gold tone|Polished black|Then the sparks go in|Purple pieces and glowing rose gold tone flakes are locked in under a crystal-clear coat. No two rings on Earth come out the same.|1 of 1"
     when 'pearl'
-      assign f = "Rose gold tone, one strip of white shell, one strip with a meteorite pattern|Polished rose gold tone|Then the two strips|White shell and a silver strip with a meteorite pattern are set side by side. It’s the look of meteorite, not a piece of one."
+      assign f = "Rose gold tone, one strip of white shell, one strip with a meteorite pattern|Polished rose gold tone|Then sea meets sky|White shell is set beside a silver strip with a meteorite pattern. It’s the look of meteorite, not a piece of one.|2 in 1"
     when 'embers'
-      assign f = "Black coating, red and orange inlay with a fire opal look|Polished black|Then the fire|Small red and orange pieces are set into a groove and sealed under a clear coat. They light up as your hand moves."
+      assign f = "Black coating, red and orange inlay with a fire opal look|Polished black|Then the fire goes in|Red and orange pieces are locked into the metal under a crystal-clear coat. Catch the light and they burn like coals.|1 of 1"
   endcase
   assign f = f | split: '|'
   case part
@@ -61,5 +61,7 @@
       echo f[2]
     when 'text'
       echo f[3]
+    when 'figure'
+      echo f[4]
   endcase
 -%}

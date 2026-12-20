@@ -296,6 +296,51 @@
         "max": 10,
         "skip": 4
       }
+    },
+    "made": {
+      "type": "home-made",
+      "settings": {}
+    },
+    "materials": {
+      "type": "materials",
+      "blocks": {
+        "moss": {
+          "type": "material",
+          "settings": {
+            "name": "Moss agate",
+            "line": "Drawn by nature, locked in metal only diamond can cut. No two patterns on Earth match.",
+            "photo": "mat-moss.jpg",
+            "ring": "moss-pair"
+          }
+        },
+        "shell": {
+          "type": "material",
+          "settings": {
+            "name": "Abalone shell",
+            "line": "Grown by the sea. Every flash of blue and green happened once and never again.",
+            "photo": "mat-shell.jpg",
+            "ring": "harris"
+          }
+        },
+        "oak": {
+          "type": "material",
+          "settings": {
+            "name": "Real oak",
+            "line": "Armour outside, oak inside. The grain grew once, and nobody else on Earth has yours.",
+            "photo": "mat-oak.jpg",
+            "ring": "kelham"
+          }
+        }
+      },
+      "block_order": [
+        "moss",
+        "shell",
+        "oak"
+      ],
+      "settings": {
+        "layout": "slider",
+        "heading": "Nature did the rest"
+      }
     }
   },
   "order": [
@@ -303,8 +348,10 @@
     "trust",
     "pairs",
     "rings",
+    "made",
     "hands",
     "types",
+    "materials",
     "set",
     "roll",
     "reviews",

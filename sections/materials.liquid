@@ -11,7 +11,7 @@
 {%- else -%}
 <section class="mt"><div class="wrap hd"><h2>{{ s.heading }}</h2></div>
   <ul>{%- for block in section.blocks -%}{%- assign b = block.settings -%}{%- assign ring = all_products[b.ring] -%}
-    <li {{ block.shopify_attributes }}><a href="{{ ring.url | default: '/collections/rings' }}"><img src="{{ b.photo | asset_url }}" alt="{{ b.name | escape }}, close up on the ring" width="900" height="1080" loading="lazy"><div><h3>{{ b.name }}</h3><p>{{ b.line }}</p><span>See the {{ ring.metafields.custom.plain_name | default: ring.title }} ring</span></div></a></li>
+    <li {{ block.shopify_attributes }}><a href="{{ ring.url | default: '/collections/rings' }}"><img src="{{ b.photo | asset_url }}" alt="{{ b.name | escape }}, close up on the ring" width="900" height="1080" loading="lazy"><div><h3>{{ b.name }}</h3><p>{{ b.line }}</p><span>See the {{ ring.metafields.custom.plain_name | default: ring.title }}{% unless ring.type == 'Wedding ring pair' %} ring{% endunless %}</span></div></a></li>
   {%- endfor -%}</ul>
 </section>
 {%- endif -%}
