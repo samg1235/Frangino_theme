@@ -121,18 +121,17 @@
     $$('input[name=width]', f).forEach((r) => r.addEventListener('change', () => { fill(); say(); tiles(); face(); const n = parseInt(r.value, 10), g = $('.gal', page); if (g && g.showPhoto) g.showPhoto('hand-' + n); pickHand(page, n); }));
     if (size) size.addEventListener('change', () => { say(); face(); });
     $$('select[data-prop]', f).forEach((s) => s.addEventListener('change', () => { err.hidden = true; s.parentElement.classList.remove('bad'); }));
-    const eng = $('[data-engrave]', f), words = eng && $('input[type=text]', eng.closest('.eng'));
-    if (eng) eng.addEventListener('change', () => { words.parentElement.hidden = !eng.checked; if (eng.checked) words.focus(); if (fast && eng.checked) fast.hidden = true; else ready(); });
+    const eb = $('[data-eng]', f), eg = eb && engrave(eb, f, page, ready);
     f.addEventListener('submit', async (e) => {
       e.preventDefault();
-      if (eng && eng.checked && !words.value.trim()) { words.focus(); words.classList.add('bad'); return; }
+      if (eg && !eg.check()) return;
       const props = {}, miss = [size, ...$$('select[data-prop]', f)].filter((s) => s && !s.value)[0];
       if (miss) { err.hidden = false; miss.parentElement.classList.add('bad'); miss.focus({ preventScroll: true }); (grid || miss).scrollIntoView({ block: 'center', behavior: calm.matches ? 'auto' : 'smooth' }); return; }
       $$('select[data-prop]', f).forEach((s) => { props[s.dataset.prop] = s.value; });
       const v = size ? data.find((x) => x.w === width() && x.s === size.value) : data[0], b = $('.btn', f), was = b.textContent;
       b.disabled = true; b.textContent = 'Adding…';
       try {
-        const r = await fetch(root() + 'cart/add.js', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ items: eng && eng.checked ? [{ id: v.id, quantity: 1, properties: { ...props, Engraving: words.value.trim() } }, { id: Number(eng.value), quantity: 1, properties: { Words: words.value.trim() } }] : [{ id: v.id, quantity: 1, properties: props }] }) });
+        const r = await fetch(root() + 'cart/add.js', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ items: [{ id: v.id, quantity: 1, properties: { ...props, ...(eg ? eg.props() : {}) } }] }) });
         if (!r.ok) throw new Error((await r.json()).description || 'That didn’t go through. Please try again.');
         await basket(true);
       } catch (x) { err.textContent = x.message; err.hidden = false; }
@@ -144,6 +143,83 @@
       new IntersectionObserver(([x]) => st.classList.toggle('on', !x.isIntersecting && x.boundingClientRect.top < 0)).observe(b);
       $('.btn', st).addEventListener('click', () => { if (size && size.value) f.requestSubmit(); else { const s = size || $('select[data-prop]', f); (grid || s).scrollIntoView({ block: 'center', behavior: calm.matches ? 'auto' : 'smooth' }); s.focus({ preventScroll: true }); } });
     }
+  }
+
+  /* ---------- free engraving, with their own ring turning in 3D ---------- */
+  const clean = (t) => t.replace(/\u2764\uFE0F?|\u2661/g, '\u2665').replace(/[^A-Za-z0-9\u00C0-\u00D6\u00D8-\u00F6\u00F8-\u00FF .,'\u2019&+\-!?:/()#@\u2665\u221E\u00B7]/g, '').replace(/ {2,}/g, ' ').replace(/^ /, '');
+  let lib = null;
+  const load3d = (url) => lib || (lib = new Promise((ok, no) => {
+    if (window.FrEng3D) return ok(window.FrEng3D);
+    const s = document.createElement('script'); s.src = url; s.async = true;
+    s.onload = () => (window.FrEng3D ? ok(window.FrEng3D) : no(new Error('3d'))); s.onerror = () => { lib = null; no(new Error('3d')); };
+    document.head.append(s);
+  }));
+  function engrave(box, f, page, ready) {
+    const tog = $('[data-engrave]', box), panel = $('.ep', box), stage = $('[data-stage]', box), cv = $('canvas', stage), lines = $$('.eline input', box), fonts = $$('[data-font]', box), samples = $$('[data-sample]', box), err = $('[data-eerr]', box), full = $('[data-full]', stage);
+    const when = $('[data-when]', page), base = when && when.dataset.when, days = Number(box.dataset.days) || 2, url = (n) => box.dataset.base + n;
+    let v = null, tried = false, at = 0, view = 'inside', last = lines[0];
+    const font = () => ($('[data-font]:checked', box) || fonts[0]).dataset.font;
+    const width = () => { const w = $('input[name=width]:checked', f); return (w && parseInt(w.value, 10)) || 8; };
+    const specs = (L) => (L.SPECS[box.dataset.handle] || []).map((x, k) => ({ ...x, tex: url('eng-tex-' + x.tex + '.jpg'), width: k ? L.HER_W[box.dataset.handle] || 4 : width(), inner: k ? 8.3 : 9.6, thick: k ? 1.6 : width() >= 7 ? 2.1 : 1.9 }));
+    const sample = () => { const t = (lines[at] || lines[0]).value.trim() || (lines.find((i) => i.value.trim()) || {}).value || ''; samples.forEach((x) => { x.textContent = t.trim().slice(0, 16).trim() || 'Forever'; }); };
+    const look = (w) => { view = w; $$('[data-v]', stage).forEach((b) => b.setAttribute('aria-pressed', b.dataset.v === w)); if (v) v.setView(w); };
+    const pick = (k) => { at = k; $$('.ewho [data-i]', stage).forEach((b) => b.setAttribute('aria-pressed', Number(b.dataset.i) === k)); if (v) v.focus(k); sample(); };
+    const start = async () => {
+      if (tried) return; tried = true;
+      try {
+        const L = await load3d(box.dataset.js);
+        v = await L.createViewer(cv, { still: calm.matches, font: font(), fonts: { classic: url('eng-classic.woff2'), modern: url('eng-modern.woff2'), script: url('eng-script.woff2'), round: url('eng-round.woff2') } });
+        lines.forEach((i) => v.setText(Number(i.dataset.i), i.value.trim()));
+        await v.setRings(specs(L)); v.focus(at); stage.classList.add('ok'); setTimeout(() => v.setView(view), 350);
+        if ('IntersectionObserver' in window) new IntersectionObserver(([x]) => v.pause(!x.isIntersecting || panel.hidden)).observe(stage);
+        $$('input[name=width]', f).forEach((r) => r.addEventListener('change', () => v.setRings(specs(L)).then(() => { v.focus(at); v.setView(view); })));
+      } catch (x) { stage.hidden = true; }
+    };
+    const set = (on) => {
+      panel.hidden = !on; [...lines, ...fonts].forEach((i) => { i.disabled = !on; }); err.hidden = true;
+      if (when && base) { const [a, b] = base.split(',').map(Number); when.dataset.when = on ? a + days + ',' + (b + days) : base; dates(page); }
+      if (on) { start(); if (v) v.pause(false); const r = stage.getBoundingClientRect(); if (r.top > innerHeight * 0.55) stage.scrollIntoView({ block: 'center', behavior: calm.matches ? 'auto' : 'smooth' }); } else if (v) v.pause(true);
+      ready();
+    };
+    tog.addEventListener('change', () => set(tog.checked));
+    ['pointerenter', 'touchstart', 'focusin'].forEach((ev) => tog.closest('label').addEventListener(ev, () => load3d(box.dataset.js).catch(() => {}), { once: true, passive: true }));
+    lines.forEach((i) => {
+      const k = Number(i.dataset.i), cnt = $('[data-count]', i.closest('.eline'));
+      const upd = () => {
+        const c = clean(i.value); if (c !== i.value) { const p = Math.max(0, (i.selectionStart || 0) - (i.value.length - c.length)); i.value = c; try { i.setSelectionRange(p, p); } catch (x) { /* fine */ } }
+        cnt.textContent = i.value.length + ' / ' + i.maxLength; i.classList.remove('bad'); err.hidden = true;
+        if (k !== at) pick(k); if (view !== 'inside') look('inside'); if (v) v.setText(k, i.value.trim()); sample();
+      };
+      i.addEventListener('input', upd);
+      i.addEventListener('focus', () => { last = i; if (k !== at) pick(k); });
+      i.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); i.blur(); } });
+    });
+    $$('[data-sym]', box).forEach((b) => b.addEventListener('click', () => {
+      const i = last, s0 = i.selectionStart == null ? i.value.length : i.selectionStart, e0 = i.selectionEnd == null ? s0 : i.selectionEnd;
+      const add = (s0 && i.value[s0 - 1] !== ' ' ? ' ' : '') + b.dataset.sym + ' ';
+      if (i.value.length - (e0 - s0) + add.length > i.maxLength) { i.classList.add('bad'); return; }
+      i.value = i.value.slice(0, s0) + add + i.value.slice(e0); i.focus(); i.setSelectionRange(s0 + add.length, s0 + add.length); i.dispatchEvent(new Event('input', { bubbles: true }));
+    }));
+    fonts.forEach((r) => r.addEventListener('change', () => { if (v) v.setFont(r.dataset.font); if (view !== 'inside') look('inside'); }));
+    $$('[data-v]', stage).forEach((b) => b.addEventListener('click', () => look(b.dataset.v)));
+    $$('.ewho [data-i]', stage).forEach((b) => b.addEventListener('click', () => pick(Number(b.dataset.i))));
+    cv.addEventListener('pointerdown', () => stage.classList.add('moved'), { passive: true });
+    const fs = (on) => { stage.classList.toggle('full', on); document.documentElement.classList.toggle('e3d-open', on); full.setAttribute('aria-pressed', on); full.setAttribute('aria-label', on ? 'Close full screen' : 'Full screen'); };
+    full.addEventListener('click', () => fs(!stage.classList.contains('full')));
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && stage.classList.contains('full')) fs(false); });
+    return {
+      check() {
+        if (!tog.checked) return true;
+        if (lines.some((i) => i.value.trim())) return true;
+        err.hidden = false; lines.forEach((i) => i.classList.add('bad')); lines[0].focus({ preventScroll: true }); lines[0].scrollIntoView({ block: 'center', behavior: calm.matches ? 'auto' : 'smooth' }); return false;
+      },
+      props() {
+        const o = {}; if (!tog.checked) return o;
+        lines.forEach((i) => { const t = i.value.trim(); if (t) o[i.name.slice(11, -1)] = t; });
+        const r = $('[data-font]:checked', box); if (r) o['Engraving font'] = r.value;
+        return o;
+      }
+    };
   }
 
   /* ---------- same hand, other width ---------- */

@@ -15,11 +15,18 @@
 {%- capture a_swap -%}No, the metal is too hard. That’s why the sizer is free. If it still doesn’t fit, post it back unworn within {{ settings.swap_days }} days and we send the new size free, once.{%- endcapture -%}
 {%- capture a_break -%}Keys and tools won’t easily mark it. It’s hard rather than bendy, so a heavy knock on stone can crack it. If that happens in the first {{ settings.crack_years }} years, we replace it once, free.{%- endcapture -%}
 {%- capture a_off -%}Yes. It can’t be cut like gold, but a jeweller or a hospital emergency department can crack it off with locking pliers.{%- endcapture -%}
-{%- capture a_time -%}{{ settings.days_min }} to {{ settings.days_max }} working days, tracked and free, in the UK and Australia.{%- endcapture -%}
-{%- capture a_back -%}Yes, unworn, within {{ settings.return_days }} days of delivery. You pay the return postage.{%- endcapture -%}
+{%- capture a_time -%}{{ settings.days_min }} to {{ settings.days_max }} working days, tracked and free, in the UK and Australia.{% if settings.engraving %} Engraving adds {{ settings.eng_days | default: 2 }} working days.{% endif %}{%- endcapture -%}
+{%- capture a_back -%}Yes, unworn, within {{ settings.return_days }} days of delivery. You pay the return postage.{% if settings.engraving %} An engraved ring can’t be sent back unless it’s faulty.{% endif %}{%- endcapture -%}
+{%- liquid
+  assign can_eng = 'harris,marlow,cooper,tenor,thorne,weaver,rowan,calder,blackwell,rannoch,fenwick,marlow-pair,rowan-pair,calder-pair,night-sky-pair,moss-pair,northern-lights-pair,frost-pair,violet-pair,copper-leaf-pair,pearl-pair,embers-pair' | split: ','
+  assign eng_days = settings.eng_days | default: 2
+  assign eng_max = settings.eng_letters | default: 30
+-%}
+{%- capture a_eng -%}{%- if product == blank or can_eng contains product.handle -%}Yes, free. We laser engrave up to {{ eng_max }} letters inside each ring, in one of four lettering styles, and you can turn your own ring in 3D to see the words before you order. It adds {{ eng_days }} working days. An engraved ring can’t be sent back or swapped for another size unless it’s faulty.{%- else -%}Not this one, the inside is wood. Every ring with a metal inside can be engraved free, up to {{ eng_max }} letters.{%- endif -%}{%- endcapture -%}
 <section class="sec"><div class="wrap faqs">
   <h2>{{ section.settings.heading }}</h2>
   <div class="faq">
+    {% if settings.engraving %}{% render 'faq-item', q: 'Can you engrave it?', a: a_eng %}{% endif %}
     {% render 'faq-item', q: 'What if I don’t know the size?', a: a_size %}
     {% render 'faq-item', q: 'Can a tungsten ring be resized?', a: a_swap %}
     {% render 'faq-item', q: 'Will it scratch or break?', a: a_break %}

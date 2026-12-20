@@ -1,0 +1,50 @@
+{%- doc -%}
+  Free engraving inside the ring, with the customer's own ring turning in 3D.
+  @param {object} product - the ring or pair
+  @param {boolean} is_pair - his and hers
+{%- enddoc -%}
+{%- liquid
+  assign can = 'harris,marlow,cooper,tenor,thorne,weaver,rowan,calder,blackwell,rannoch,fenwick,marlow-pair,rowan-pair,calder-pair,night-sky-pair,moss-pair,northern-lights-pair,frost-pair,violet-pair,copper-leaf-pair,pearl-pair,embers-pair' | split: ','
+  assign max = settings.eng_letters | default: 30
+  assign base = 'engrave3d.js' | asset_url | split: 'engrave3d.js' | first
+-%}
+{%- if settings.engraving and can contains product.handle -%}
+<div class="eng" data-eng data-handle="{{ product.handle }}" data-days="{{ settings.eng_days | default: 2 }}" data-base="{{ base }}" data-js="{{ 'engrave3d.js' | asset_url }}">
+  <label class="et"><input type="checkbox" data-engrave><i aria-hidden="true"></i><span>Engrave it inside</span><b>Free</b></label>
+  <div class="ep" hidden>
+    <div class="e3d" data-stage>
+      <canvas aria-label="Your {% if is_pair %}rings{% else %}ring{% endif %} in 3D, with your words inside. Drag to turn." role="img"></canvas>
+      <p class="eload" data-load><span></span>Loading your ring</p>
+      <div class="etop">
+        <div class="eseg" role="group" aria-label="Show">
+          <button type="button" data-v="inside" aria-pressed="true">Inside</button><button type="button" data-v="outside" aria-pressed="false">Outside</button>
+        </div>
+        <button type="button" class="efull" data-full aria-label="Full screen" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+      </div>
+      {%- if is_pair -%}
+        <div class="eseg ewho" role="group" aria-label="Ring">
+          <button type="button" data-i="0" aria-pressed="true">His</button><button type="button" data-i="1" aria-pressed="false">Hers</button>
+        </div>
+      {%- endif -%}
+      <p class="ehint" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 12h10M7 12l3-3M7 12l3 3M17 12l-3-3M17 12l-3 3"/></svg>Drag to turn</p>
+    </div>
+    {%- if is_pair -%}
+      <label class="eline"><span>His ring<small data-count>0 / {{ max }}</small></span><input type="text" name="properties[His engraving]" data-i="0" maxlength="{{ max }}" autocomplete="off" autocapitalize="sentences" spellcheck="false" enterkeyhint="done" placeholder="Forever yours ∞ 14.06.27" disabled></label>
+      <label class="eline"><span>Her ring<small data-count>0 / {{ max }}</small></span><input type="text" name="properties[Her engraving]" data-i="1" maxlength="{{ max }}" autocomplete="off" autocapitalize="sentences" spellcheck="false" enterkeyhint="done" placeholder="Always yours ♥ 14.06.27" disabled></label>
+    {%- else -%}
+      <label class="eline"><span>Your words<small data-count>0 / {{ max }}</small></span><input type="text" name="properties[Engraving]" data-i="0" maxlength="{{ max }}" autocomplete="off" autocapitalize="sentences" spellcheck="false" enterkeyhint="done" placeholder="Forever yours ∞ 14.06.27" disabled></label>
+    {%- endif -%}
+    <div class="esym" role="group" aria-label="Add a symbol"><button type="button" data-sym="♥" aria-label="Add a heart">♥</button><button type="button" data-sym="∞" aria-label="Add infinity">∞</button><button type="button" data-sym="&" aria-label="Add and">&amp;</button><button type="button" data-sym="·" aria-label="Add a dot">·</button></div>
+    <fieldset class="efont"><legend>Lettering</legend>
+      <div>
+        <label><input type="radio" name="properties[Engraving font]" value="Classic (Times New Roman)" data-font="classic" checked disabled><span class="f-classic" data-sample>Forever</span><small>Classic</small></label>
+        <label><input type="radio" name="properties[Engraving font]" value="Modern (Arial)" data-font="modern" disabled><span class="f-modern" data-sample>Forever</span><small>Modern</small></label>
+        <label><input type="radio" name="properties[Engraving font]" value="Script (Great Vibes)" data-font="script" disabled><span class="f-script" data-sample>Forever</span><small>Script</small></label>
+        <label><input type="radio" name="properties[Engraving font]" value="Round (Century Gothic)" data-font="round" disabled><span class="f-round" data-sample>Forever</span><small>Round</small></label>
+      </div>
+    </fieldset>
+    <p class="efine">Laser engraved inside, free, up to {{ max }} letters a ring. It adds {{ settings.eng_days | default: 2 }} working days. An engraved ring can’t be sent back or swapped for another size unless it’s faulty, so please check the size first.</p>
+    <p class="err" data-eerr role="alert" hidden>Type the words to engrave, or turn engraving off.</p>
+  </div>
+</div>
+{%- endif -%}

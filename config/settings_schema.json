@@ -94,9 +94,21 @@
       {
         "type": "checkbox",
         "id": "engraving",
-        "label": "Offer engraving",
-        "info": "Turn on only once a product called Engraving exists in Shopify. It sets the price.",
+        "label": "Offer free engraving",
+        "info": "Shows the free engraving option, with the 3D preview, on every ring with a metal inside. Turn it off if the sellers can't engrave.",
         "default": false
+      },
+      {
+        "type": "number",
+        "id": "eng_days",
+        "label": "Extra working days for engraving",
+        "default": 2
+      },
+      {
+        "type": "number",
+        "id": "eng_letters",
+        "label": "Most letters a ring can take",
+        "default": 30
       }
     ]
   }
