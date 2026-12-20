@@ -4,6 +4,9 @@
   assign group = collections['rings'].products
   assign max = s.max
   assign n = 0
+  if product.type == 'Wedding ring pair'
+    assign group = collections['pairs'].products
+  endif
 -%}
 {%- if page == blank or page.handle == 'about' -%}
 <section class="sec oh" id="on-hands">

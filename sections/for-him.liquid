@@ -1,11 +1,12 @@
+{%- assign two = false -%}{%- if product.type == 'Wedding ring pair' -%}{%- assign two = true -%}{%- endif -%}
 <section class="stone sec"><div class="wrap">
-  <h2>{{ section.settings.heading }}</h2><p class="lead">{{ section.settings.text }}</p>
+  <h2>{% if two %}Not sure of the sizes?{% else %}{{ section.settings.heading }}{% endif %}</h2><p class="lead">{% if two %}Three ways to get both right.{% else %}{{ section.settings.text }}{% endif %}</p>
   <div class="ways">
-    <div class="way{% if section.settings.photo_1 != blank %} ph{% endif %}">{% if section.settings.photo_1 != blank %}<img src="{{ section.settings.photo_1 | asset_url }}" alt="" width="800" height="600" loading="lazy">{% else %}{% render 'icon', name: 'screen', class: 'ico' %}{% endif %}<div><h3>Borrow a ring he wears</h3><p>Measure across the inside with a ruler. We turn the millimetres into his size.</p></div></div>
-    <div class="way{% if section.settings.photo_2 != blank %} ph{% endif %}">{% if section.settings.photo_2 != blank %}<img src="{{ section.settings.photo_2 | asset_url }}" alt="" width="800" height="600" loading="lazy">{% else %}{% render 'icon', name: 'post', class: 'ico' %}{% endif %}<div><h3>We send a free sizer first</h3><p>You try it on him, email us the size, and we send the ring.</p></div></div>
+    <div class="way{% if section.settings.photo_1 != blank %} ph{% endif %}">{% if section.settings.photo_1 != blank %}<img src="{{ section.settings.photo_1 | asset_url }}" alt="" width="800" height="600" loading="lazy">{% else %}{% render 'icon', name: 'screen', class: 'ico' %}{% endif %}<div>{% if two %}<h3>Measure a ring you wear</h3><p>Measure across the inside with a ruler. We turn the millimetres into a size, his and hers.</p>{% else %}<h3>Borrow a ring he wears</h3><p>Measure across the inside with a ruler. We turn the millimetres into his size.</p>{% endif %}</div></div>
+    <div class="way{% if section.settings.photo_2 != blank %} ph{% endif %}">{% if section.settings.photo_2 != blank %}<img src="{{ section.settings.photo_2 | asset_url }}" alt="" width="800" height="600" loading="lazy">{% else %}{% render 'icon', name: 'post', class: 'ico' %}{% endif %}<div><h3>We send a free sizer first</h3><p>{% if two %}You both try it on, email us the two sizes, and we send the rings.{% else %}You try it on him, email us the size, and we send the ring.{% endif %}</p></div></div>
     <div class="way{% if section.settings.photo_3 != blank %} ph{% endif %}">{% if section.settings.photo_3 != blank %}<img src="{{ section.settings.photo_3 | asset_url }}" alt="" width="800" height="600" loading="lazy">{% else %}{% render 'icon', name: 'swap', class: 'ico' %}{% endif %}<div><h3>Guess, then swap</h3><p>Your first size swap is free for {{ settings.swap_days }} days.</p></div></div>
   </div>
-  <button class="btn" type="button" data-open="finder">Find his size now</button>
+  <button class="btn" type="button" data-open="finder">{% if two %}Find a size now{% else %}Find his size now{% endif %}</button>
 </div></section>
 {% schema %}
 {
