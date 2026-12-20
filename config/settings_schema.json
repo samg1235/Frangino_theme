@@ -51,6 +51,18 @@
       },
       {
         "type": "number",
+        "id": "prep_min",
+        "label": "Part of it to get ready, from (working days)",
+        "default": 1
+      },
+      {
+        "type": "number",
+        "id": "prep_max",
+        "label": "Part of it to get ready, to (working days)",
+        "default": 2
+      },
+      {
+        "type": "number",
         "id": "swap_days",
         "label": "Free size swap (days)",
         "default": 60

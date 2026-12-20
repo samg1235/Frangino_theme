@@ -1,7 +1,8 @@
+{%- assign rr = routes.root_url | append: '/' | replace: '//', '/' -%}
 <section class="dark"><div class="hdr"><h1>{{ collection.title }}</h1>{% if collection.description != blank %}<p class="lead">{{ collection.description | strip_html }}</p>{% endif %}</div></section>
 <nav class="chips" aria-label="Types of ring">
   {%- assign links = 'All:rings,Wood inside:wood-inside,Wood inlay:wood-inlay,Hammered:hammered,Plain:plain,Matching sets:match-hers' | split: ',' -%}
-  {%- for l in links -%}{%- assign a = l | split: ':' -%}<a href="/collections/{{ a[1] }}"{% if collection.handle == a[1] %} aria-current="page"{% endif %}>{{ a[0] }}</a>{%- endfor -%}
+  {%- for l in links -%}{%- assign a = l | split: ':' -%}<a href="{{ rr }}collections/{{ a[1] }}"{% if collection.handle == a[1] %} aria-current="page"{% endif %}>{{ a[0] }}</a>{%- endfor -%}
 </nav>
 {%- assign extra = ',4,8,12,' -%}
 {%- paginate collection.products by 24 -%}
@@ -22,7 +23,7 @@
           break
         endif
       endfor
-    -%}{%- if pic -%}<a class="wide-hand" href="{{ next.url }}"><img src="{{ pic | image_url: width: 1200 }}" alt="{{ pic.alt | escape }}" width="1200" height="1500" loading="lazy"><span>{{ next.metafields.custom.plain_name | default: next.title }}<em>{{ next.price | money_without_trailing_zeros }}</em></span></a>{%- endif -%}{%- endif -%}{%- else -%}<p>No rings here yet. <a href="/collections/rings">See all rings</a></p>{%- endfor -%}
+    -%}{%- if pic -%}<a class="wide-hand" href="{{ next.url }}"><img src="{{ pic | image_url: width: 1200 }}" alt="{{ pic.alt | escape }}" width="1200" height="1500" loading="lazy"><span>{{ next.metafields.custom.plain_name | default: next.title }}<em>{{ next.price | money_without_trailing_zeros }}</em></span></a>{%- endif -%}{%- endif -%}{%- else -%}<p>No rings here yet. <a href="{{ rr }}collections/rings">See all rings</a></p>{%- endfor -%}
   </div>
   {%- if paginate.pages > 1 -%}<p style="margin-top:30px">{{ paginate | default_pagination }}</p>{%- endif -%}
 </div></section>

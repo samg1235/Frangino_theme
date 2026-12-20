@@ -1,0 +1,68 @@
+{%- doc -%}
+  The shop, its delivery and its returns, for search engines. Same numbers as the policies and Merchant Center.
+{%- enddoc -%}
+{%- liquid
+  assign way_min = settings.days_min | minus: settings.prep_min
+  assign way_max = settings.days_max | minus: settings.prep_max
+  assign month = 'now' | date: '%m' | plus: 0
+  assign zone = '+00:00'
+  if month > 3 and month < 11
+    assign zone = '+01:00'
+  endif
+  assign places = 'GB:GBP,AU:AUD' | split: ','
+  assign home = shop.url | append: '/'
+-%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "OnlineStore",
+  "@id": {{ home | append: '#shop' | json }},
+  "name": "Frangino",
+  "url": {{ home | json }},
+  "logo": {{ 'icon.svg' | asset_url | prepend: 'https:' | json }},
+  "email": {{ settings.email | json }},
+  {%- if settings.phone != blank %}"telephone": {{ settings.phone | json }},{% endif %}
+  "hasShippingService": {
+    "@type": "ShippingService",
+    "name": "Free delivery",
+    "fulfillmentType": "https://schema.org/FulfillmentTypeDelivery",
+    "handlingTime": {
+      "@type": "ServicePeriod",
+      "businessDays": ["https://schema.org/Monday", "https://schema.org/Tuesday", "https://schema.org/Wednesday", "https://schema.org/Thursday", "https://schema.org/Friday"],
+      "cutoffTime": "12:00:00{{ zone }}",
+      "duration": { "@type": "QuantitativeValue", "minValue": {{ settings.prep_min }}, "maxValue": {{ settings.prep_max }}, "unitCode": "DAY" }
+    },
+    "shippingConditions": [
+      {%- for place in places -%}{%- assign a = place | split: ':' %}
+      {
+        "@type": "ShippingConditions",
+        "shippingDestination": { "@type": "DefinedRegion", "addressCountry": "{{ a[0] }}" },
+        "shippingRate": { "@type": "MonetaryAmount", "value": 0, "currency": "{{ a[1] }}" },
+        "transitTime": {
+          "@type": "ServicePeriod",
+          "businessDays": ["https://schema.org/Monday", "https://schema.org/Tuesday", "https://schema.org/Wednesday", "https://schema.org/Thursday", "https://schema.org/Friday"],
+          "duration": { "@type": "QuantitativeValue", "minValue": {{ way_min }}, "maxValue": {{ way_max }}, "unitCode": "DAY" }
+        }
+      }{% unless forloop.last %},{% endunless %}
+      {%- endfor %}
+    ]
+  },
+  "hasMerchantReturnPolicy": [
+    {%- for place in places -%}{%- assign a = place | split: ':' %}
+    {
+      "@type": "MerchantReturnPolicy",
+      "applicableCountry": "{{ a[0] }}",
+      "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+      "merchantReturnDays": {{ settings.return_days }},
+      "merchantReturnLink": {{ home | append: 'policies/refund-policy' | json }},
+      "itemCondition": "https://schema.org/NewCondition",
+      "returnMethod": "https://schema.org/ReturnByMail",
+      "returnFees": "https://schema.org/ReturnFeesCustomerResponsibility",
+      "customerRemorseReturnFees": "https://schema.org/ReturnFeesCustomerResponsibility",
+      "itemDefectReturnFees": "https://schema.org/FreeReturn",
+      "refundType": "https://schema.org/FullRefund"
+    }{% unless forloop.last %},{% endunless %}
+    {%- endfor %}
+  ]
+}
+</script>

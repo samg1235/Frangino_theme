@@ -1,3 +1,4 @@
+{%- assign rr = routes.root_url | append: '/' | replace: '//', '/' -%}
 {%- liquid
   assign s = section.settings
   assign group = s.collection
@@ -26,7 +27,7 @@
     {%- endfor -%}
   </div>
   <div class="ar"><button class="p" type="button" aria-label="Ring before">{% render 'icon', name: 'arrow' %}</button><button type="button" aria-label="Next ring">{% render 'icon', name: 'arrow' %}</button></div>
-  <p class="all"><a class="link" href="/collections/rings">Shop all rings</a></p>
+  <p class="all"><a class="link" href="{{ rr }}collections/rings">Shop all rings</a></p>
 </section>
 {%- if s.title != blank -%}</div>{%- endif -%}
 {% schema %}

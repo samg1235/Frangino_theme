@@ -1,3 +1,4 @@
+{%- assign rr = routes.root_url | append: '/' | replace: '//', '/' -%}
 {%- liquid
   assign s = section.settings
   assign here = request.path
@@ -6,10 +7,10 @@
 <header class="top">
   <div class="row">
     <button class="ib menu-b" type="button" data-open="menu" aria-label="Open the menu">{% render 'icon', name: 'menu' %}</button>
-    <a class="logo" href="{{ routes.root_url }}" aria-label="{{ shop.name }}, home">{% render 'logo' %}</a>
+    <a class="logo" href="{{ routes.root_url }}" aria-label="Frangino, home">{% render 'logo' %}</a>
     <nav aria-label="Main">
       {%- for block in section.blocks -%}
-        {%- if block.settings.on_computer -%}<a href="{{ block.settings.link }}"{% if here == block.settings.link %} aria-current="page"{% endif %} {{ block.shopify_attributes }}>{{ block.settings.text }}</a>{%- endif -%}
+        {%- assign to = rr | append: block.settings.link | replace: '//', '/' -%}{%- if block.settings.on_computer -%}<a href="{{ to }}"{% if here == to %} aria-current="page"{% endif %} {{ block.shopify_attributes }}>{{ block.settings.text }}</a>{%- endif -%}
       {%- endfor -%}
     </nav>
     <div class="r">
@@ -21,7 +22,7 @@
   <div class="sh"><h2>Menu</h2><button class="ib" type="button" data-close aria-label="Close">{% render 'icon', name: 'close' %}</button></div>
   <nav class="menu" aria-label="Phone menu">
     {%- for block in section.blocks -%}
-      <a href="{{ block.settings.link }}"{% if block.settings.photo == blank %} class="s"{% endif %}>
+      <a href="{{ rr }}{{ block.settings.link | remove_first: '/' }}"{% if block.settings.photo == blank %} class="s"{% endif %}>
         {%- if block.settings.photo != blank -%}<img src="{{ block.settings.photo | asset_url }}" alt="" width="52" height="52" loading="lazy">{%- endif -%}
         {{ block.settings.text }}</a>
     {%- endfor -%}

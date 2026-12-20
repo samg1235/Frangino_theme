@@ -1,6 +1,7 @@
+{%- assign rr = routes.root_url | append: '/' | replace: '//', '/' -%}
 {%- assign s = section.settings -%}
 <section class="sf"><img src="{{ s.photo | asset_url }}" alt="{{ s.alt | escape }}" width="1200" height="1500" loading="lazy">
-  <div class="in"><h2>{{ s.heading }}</h2><p>{{ s.text }}</p><a class="btn" href="{{ s.link }}">{{ s.button }}</a></div>
+  <div class="in"><h2>{{ s.heading }}</h2><p>{{ s.text }}</p><a class="btn" href="{{ rr }}{{ s.link | remove_first: '/' }}">{{ s.button }}</a></div>
 </section>
 {% schema %}
 { "name": "Story: men who don’t wear rings", "settings": [

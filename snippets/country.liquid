@@ -1,0 +1,12 @@
+{%- doc -%}
+  Pick the country. Shows once the store sells to more than one.
+{%- enddoc -%}
+{%- if localization.available_countries.size > 1 -%}
+{%- form 'localization', class: 'cty' -%}
+  <label for="cty">Delivery to</label>
+  <span class="sel"><select id="cty" name="country_code" onchange="this.form.submit()">
+    {%- for c in localization.available_countries -%}<option value="{{ c.iso_code }}"{% if c.iso_code == localization.country.iso_code %} selected{% endif %}>{{ c.name }}, {{ c.currency.iso_code }} {{ c.currency.symbol }}</option>{%- endfor -%}
+  </select></span>
+  <noscript><button type="submit">Change</button></noscript>
+{%- endform -%}
+{%- endif -%}

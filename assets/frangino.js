@@ -5,11 +5,20 @@
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
 
-  /* ---------- delivery dates: working days, UK bank holidays left out ---------- */
-  const OFF = ['2026-12-25', '2026-12-28', '2027-01-01', '2027-03-26', '2027-03-29', '2027-05-03', '2027-05-31', '2027-08-30', '2027-12-27', '2027-12-28', '2028-01-03'];
-  const key = (d) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
-  const plus = (n) => { const d = new Date(); while (n > 0) { d.setDate(d.getDate() + 1); if (d.getDay() % 6 && !OFF.includes(key(d))) n--; } return d; };
-  const day = (d) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long' });
+  /* ---------- delivery dates: same count as the delivery policy ----------
+     Ordered before 12 noon UK time on a working day: that day is day 0. Later, at the weekend or on a public holiday: the next working day is. */
+  const OFF = window.FR_TO === 'AU'
+    ? ['2026-12-25', '2026-12-28', '2027-01-01', '2027-01-26', '2027-03-26', '2027-03-29', '2027-04-26', '2027-06-14', '2027-12-27', '2027-12-28', '2028-01-03']
+    : ['2026-12-25', '2026-12-28', '2027-01-01', '2027-03-26', '2027-03-29', '2027-05-03', '2027-05-31', '2027-08-30', '2027-12-27', '2027-12-28', '2028-01-03'];
+  const works = (d) => d.getUTCDay() % 6 > 0 && !OFF.includes(d.toISOString().slice(0, 10));
+  const plus = (n) => {
+    const p = {}; new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/London', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', hourCycle: 'h23' }).formatToParts(window.FR_NOW || new Date()).forEach((x) => { p[x.type] = +x.value; });
+    const d = new Date(Date.UTC(p.year, p.month - 1, p.day)), next = () => d.setUTCDate(d.getUTCDate() + 1);
+    if (!works(d) || p.hour >= 12) do next(); while (!works(d));
+    while (n > 0) { next(); if (works(d)) n--; }
+    return d;
+  };
+  const day = (d) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', timeZone: 'UTC' });
   function dates(r) {
     $$('[data-when]', r).forEach((e) => { const [a, b] = e.dataset.when.split(',').map(Number); e.textContent = day(plus(a)) + ' and ' + day(plus(b)); });
   }
@@ -94,7 +103,7 @@
     const fill = () => {
       if (!size) return;
       const keep = size.value; size.replaceChildren(new Option('Choose a size', ''));
-      data.filter((v) => v.w === width()).forEach((v) => { const o = new Option(v.label + (v.ok ? '' : ', sold out'), v.s); o.disabled = !v.ok; size.add(o); });
+      data.filter((v) => v.w === width()).forEach((v) => { const o = new Option(v.s + (v.ok ? '' : ', sold out'), v.s); o.disabled = !v.ok; size.add(o); });
       if ([...size.options].some((o) => o.value === keep && !o.disabled)) size.value = keep;
     };
     const say = () => { if (!size) return; const sizer = /sizer/i.test(size.value); if (note) note.hidden = !sizer; err.hidden = true; size.parentElement.classList.remove('bad'); };
@@ -200,7 +209,9 @@
     const c = e.target.closest('[data-close]'); if (c) c.closest('dialog').close();
     if (e.target.tagName === 'DIALOG') { const q = e.target.getBoundingClientRect(); if (e.clientX < q.left || e.clientX > q.right || e.clientY < q.top || e.clientY > q.bottom) e.target.close(); }
   });
-  const start = () => { $$('#finder').forEach(finder); page(document); basket(); };
+  /* in Australia every link keeps its /en-au, also the ones typed inside a policy */
+  const stay = () => { const r = root(); if (r === '/') return; $$('a[href^="/"]').forEach((a) => { const h = a.getAttribute('href'); if (!h.startsWith(r) && h + '/' !== r && !/^\/(cdn|\/)/.test(h)) a.setAttribute('href', r + h.slice(1)); }); };
+  const start = () => { stay(); $$('#finder').forEach(finder); page(document); basket(); };
   window.Frangino = { page, basket, start };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
   document.addEventListener('shopify:section:load', (e) => page(e.target));

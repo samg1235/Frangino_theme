@@ -1,7 +1,8 @@
+{%- assign rr = routes.root_url | append: '/' | replace: '//', '/' -%}
 {%- assign s = section.settings -%}
 <section class="sd"><div class="wrap hd"><h2>{{ s.heading }}</h2><p>{{ s.text }}</p></div>
   <ol class="dl">{%- for block in section.blocks -%}{%- assign b = block.settings -%}<li {{ block.shopify_attributes }}><img src="{{ b.photo | asset_url }}" alt="{{ b.alt | escape }}" width="900" height="1125" loading="lazy"><div><b>{{ b.day }}</b><p>{{ b.line }}</p></div></li>{%- endfor -%}</ol>
-  {%- if s.button != blank -%}<div class="wrap"><a class="btn" href="{{ s.link }}">{{ s.button }}</a></div>{%- endif -%}
+  {%- if s.button != blank -%}<div class="wrap"><a class="btn" href="{{ rr }}{{ s.link | remove_first: '/' }}">{{ s.button }}</a></div>{%- endif -%}
 </section>
 {% schema %}
 { "name": "Story: the days", "settings": [

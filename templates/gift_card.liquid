@@ -1,2 +1,2 @@
 {% layout 'theme' %}
-<section class="rte"><h1>Your gift card</h1><p>{{ gift_card.balance | money }} to spend at {{ shop.name }}.</p><p><b>{{ gift_card.code | format_code }}</b></p><a class="btn" href="/collections/rings">See all rings</a></section>
+<section class="rte"><h1>Your gift card</h1><p>{{ gift_card.balance | money }} to spend at {{ shop.name }}.</p><p><b>{{ gift_card.code | format_code }}</b></p><a class="btn" href="{{ routes.root_url }}">See all rings</a></section>

@@ -1,3 +1,4 @@
+{%- assign rr = routes.root_url | append: '/' | replace: '//', '/' -%}
 {%- assign s = section.settings -%}
 <section class="top-photo dark">
   <picture>
@@ -7,7 +8,7 @@
   <div class="in">
     <h1>{{ s.heading }}</h1>
     {%- if s.text != blank -%}<p>{{ s.text }}</p>{%- endif -%}
-    <a class="btn" href="{{ s.link }}">{{ s.button }}</a>
+    <a class="btn" href="{{ rr }}{{ s.link | remove_first: '/' }}">{{ s.button }}</a>
   </div>
 </section>
 {% schema %}

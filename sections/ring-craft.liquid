@@ -1,3 +1,4 @@
+{%- assign rr = routes.root_url | append: '/' | replace: '//', '/' -%}
 {%- comment -%} How a ring like this is made, and what it is made of. The last step changes with the ring. {%- endcomment -%}
 {%- liquid
   assign m = product.metafields.custom
@@ -26,7 +27,7 @@
       <div><dt>Width</dt><dd>{% if product.type == 'Wedding ring pair' %}8 mm for him, 4 mm for her{% else %}{% for w in widths %}{{ w | remove: ' mm' }}{% if forloop.rindex == 2 %} or {% elsif forloop.last == false %}, {% endif %}{% endfor %} mm{% endif %}</dd></div>
       <div><dt>Water</dt><dd>{% if m.water %}Fine. Showers, swims, washing up{% else %}Washing hands is fine. Take it off to swim or bathe{% endif %}</dd></div>
     </dl>
-    <p>{{ section.settings.text }} <a href="/pages/about">Our story</a></p>
+    <p>{{ section.settings.text }} <a href="{{ rr }}pages/about">Our story</a></p>
   </div>
 </div></section>
 {%- endif -%}

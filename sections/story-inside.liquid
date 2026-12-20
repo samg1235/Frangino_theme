@@ -1,8 +1,9 @@
+{%- assign rr = routes.root_url | append: '/' | replace: '//', '/' -%}
 {%- assign s = section.settings -%}
 <section class="si"><div class="wrap">
   <div class="hd"><h2>{{ s.heading }}</h2><p>{{ s.text }}</p></div>
   <div class="oak2"><figure><img src="{{ s.photo_1 | asset_url }}" alt="{{ s.alt_1 | escape }}" width="1000" height="1250" loading="lazy"><figcaption>{{ s.label_1 }}</figcaption></figure><figure><img src="{{ s.photo_2 | asset_url }}" alt="{{ s.alt_2 | escape }}" width="1000" height="1250" loading="lazy"><figcaption>{{ s.label_2 }}</figcaption></figure></div>
-  {%- if s.button != blank -%}<a class="btn" href="{{ s.link }}">{{ s.button }}</a>{%- endif -%}
+  {%- if s.button != blank -%}<a class="btn" href="{{ rr }}{{ s.link | remove_first: '/' }}">{{ s.button }}</a>{%- endif -%}
 </div></section>
 {% schema %}
 { "name": "Story: oak inside", "settings": [

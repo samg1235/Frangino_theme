@@ -1,8 +1,9 @@
+{%- assign rr = routes.root_url | append: '/' | replace: '//', '/' -%}
 {%- comment -%} What his ring is made of. "Slider" = big cards you swipe on a phone. "Small" = three and three, all visible at once. {%- endcomment -%}
 {%- assign s = section.settings -%}
 {%- if s.layout == 'small' -%}
 <section class="mg"><div class="wrap">
-  <div class="hd"><h2>{{ s.heading }}</h2>{% if s.text != blank %}<p>{{ s.text }}</p>{% endif %}<a class="btn" href="/collections/rings">See all rings</a></div>
+  <div class="hd"><h2>{{ s.heading }}</h2>{% if s.text != blank %}<p>{{ s.text }}</p>{% endif %}<a class="btn" href="{{ rr }}collections/rings">See all rings</a></div>
   <ul>{%- for block in section.blocks -%}{%- assign b = block.settings -%}{%- assign ring = all_products[b.ring] -%}
     <li {{ block.shopify_attributes }}><a href="{{ ring.url | default: '/collections/rings' }}"><img src="{{ b.photo | asset_url }}" alt="{{ b.name | escape }}, close up on the ring" width="900" height="1080" loading="lazy"><h3>{{ b.name }}</h3><p>{{ b.short }}</p></a></li>
   {%- endfor -%}</ul>

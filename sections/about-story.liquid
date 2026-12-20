@@ -1,3 +1,4 @@
+{%- assign rr = routes.root_url | append: '/' | replace: '//', '/' -%}
 {%- comment -%} Our story. Shows only on the page whose address ends in /about. {%- endcomment -%}
 {%- if page.handle == 'about' -%}
 <section class="as-top"><img src="{{ 'day-kelham.jpg' | asset_url }}" alt="A couple on their wedding day, foreheads together, his hand on her cheek with a black ring on it" width="1400" height="1750" fetchpriority="high">
@@ -28,7 +29,7 @@
 
 <section class="as-straight"><div class="wrap"><h2>No shipwrecks. No dinosaur bones. No “today only”.</h2>
   <p>We don’t make the rings ourselves. We pick them from makers who work in tungsten every day. Then we look after the part that usually goes wrong: the size, the swap, and a straight answer when you write to us.</p>
-  <a href="/pages/contact">Write to us</a></div></section>
+  <a href="{{ rr }}pages/contact">Write to us</a></div></section>
 
 <section class="as-days"><div class="wrap"><h2>Rain, speeches, harbour wind. All good days.</h2></div>
   <ul>
@@ -37,7 +38,7 @@
     <li><img src="{{ 'day-harris.jpg' | asset_url }}" alt="Holding each other on a windy harbour wall" width="900" height="1125" loading="lazy"></li>
     <li><img src="{{ 'day-cooper.jpg' | asset_url }}" alt="Her head on his shoulder during the speeches" width="900" height="1125" loading="lazy"></li>
   </ul>
-  <div class="wrap"><a class="btn" href="/collections/rings">Find his ring</a></div></section>
+  <div class="wrap"><a class="btn" href="{{ rr }}collections/rings">Find his ring</a></div></section>
 {%- endif -%}
 {% schema %}
 { "name": "Our story", "settings": [], "enabled_on": { "templates": ["page"] } }

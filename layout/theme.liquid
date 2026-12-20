@@ -1,3 +1,21 @@
+{%- capture words_title -%}{% render 'page-text', part: 'title' %}{%- endcapture -%}
+{%- capture words_desc -%}{% render 'page-text', part: 'desc' %}{%- endcapture -%}
+{%- liquid
+  assign words_title = words_title | strip
+  assign words_desc = words_desc | strip
+  assign hide = false
+  if settings.example_reviews
+    assign hide = true
+  endif
+  case request.page_type
+    when 'cart', 'search', '404', 'list-collections', 'blog', 'gift_card'
+      assign hide = true
+    when 'collection'
+      if collection.handle == 'frontpage' or collection.handle == 'all'
+        assign hide = true
+      endif
+  endcase
+-%}
 <!doctype html>
 <html lang="{{ request.locale.iso_code }}">
 <head>
@@ -6,9 +24,10 @@
   <meta name="theme-color" content="#14161A">
   <link rel="canonical" href="{{ canonical_url }}">
   <link rel="icon" type="image/svg+xml" href="{{ 'icon.svg' | asset_url }}">
-  <title>{{ page_title }}{% unless page_title contains shop.name %} | {{ shop.name }}{% endunless %}</title>
-  {% if page_description %}<meta name="description" content="{{ page_description | escape }}">{% endif %}
-  {% render 'share-tags' %}
+  <title>{{ words_title }}</title>
+  {% if words_desc != blank %}<meta name="description" content="{{ words_desc }}">{% endif %}
+  {% render 'share-tags', title: words_title, desc: words_desc %}
+  {% render 'shop-data' %}
   <link rel="preload" as="font" type="font/woff2" href="{{ 'montserrat-700.woff2' | asset_url }}" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="{{ 'jost-400.woff2' | asset_url }}" crossorigin>
   <style>
@@ -22,14 +41,14 @@
   </style>
   {{ 'frangino.css' | asset_url | stylesheet_tag }}
   {{ 'v5.css' | asset_url | stylesheet_tag }}
-  {%- if settings.example_reviews -%}<meta name="robots" content="noindex, nofollow">{%- endif -%}
-  <script>window.FR_CUR = {{ cart.currency.iso_code | json }};</script>
+  {%- if hide -%}<meta name="robots" content="noindex">{%- endif -%}
+  <script>window.FR_CUR = {{ cart.currency.iso_code | json }}; window.FR_TO = {{ localization.country.iso_code | json }};</script>
   {{ content_for_header }}
 </head>
 <body>
   <a class="sr" href="#main">Skip to the page</a>
   {% sections 'header-group' %}
-  <main id="main" data-page>{{ content_for_layout }}</main>
+  <main id="main" data-page>{{ content_for_layout }}{% if request.page_type == 'policy' %}<div class="rte pol">{% render 'reach' %}</div>{% endif %}</main>
   {% sections 'footer-group' %}
   {% render 'finder' %}
   <dialog class="sheet" id="basket" aria-labelledby="bk-t" data-basket>

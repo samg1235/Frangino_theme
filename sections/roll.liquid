@@ -1,3 +1,4 @@
+{%- assign rr = routes.root_url | append: '/' | replace: '//', '/' -%}
 {%- comment -%} Swipe through the rings: the ring rolls with your finger, the light follows it, and a tap shows it on a hand. {%- endcomment -%}
 {%- assign s = section.settings -%}
 <section class="roll{% unless s.computer %} phone{% endunless %}" data-roll aria-label="{{ s.heading | escape }}">
@@ -33,7 +34,7 @@
   </div>
   <div class="rl-dots" aria-hidden="true"></div>
   <div class="rl-txt" aria-live="polite"><h3></h3></div>
-  <div class="rl-buy"><button class="rl-go p" type="button" aria-label="Ring before">{% render 'icon', name: 'arrow' %}</button><a class="btn" href="/collections/rings">{{ s.button }}</a><button class="rl-go" type="button" aria-label="Next ring">{% render 'icon', name: 'arrow' %}</button></div>
+  <div class="rl-buy"><button class="rl-go p" type="button" aria-label="Ring before">{% render 'icon', name: 'arrow' %}</button><a class="btn" href="{{ rr }}collections/rings">{{ s.button }}</a><button class="rl-go" type="button" aria-label="Next ring">{% render 'icon', name: 'arrow' %}</button></div>
 </section>
 {% schema %}
 {

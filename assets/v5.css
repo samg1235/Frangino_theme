@@ -253,3 +253,7 @@ h2{font-size:56px;letter-spacing:0}.top .logo svg{width:164px}
 /* real phones */
 .cr ol,.lf ul{overscroll-behavior-x:contain}
 .stick{box-shadow:0 -1px 0 rgba(255,255,255,.16),0 -10px 24px rgba(0,0,0,.28)}.stick::after{content:"";position:absolute;left:0;right:0;top:100%;height:90px;background:inherit}
+
+/* contact details under a policy, and the country picker */
+.rte.pol{max-width:760px;padding:0 16px 56px;margin-top:-34px}.cty{display:flex;align-items:center;gap:12px;margin:26px 0 0;color:var(--pale)}.cty .sel{flex:0 1 250px}.cty select{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.35)}.cty option{color:#14161A}
+@media(min-width:1000px){.rte.pol{padding:0 16px 104px;margin-top:-82px}.cty{max-width:1280px;margin:32px auto 0}}

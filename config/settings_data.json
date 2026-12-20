@@ -5,9 +5,11 @@
     "address": "244 Spring St, New York, NY 10013, USA",
     "days_min": 7,
     "days_max": 14,
+    "prep_min": 1,
+    "prep_max": 2,
     "swap_days": 60,
     "return_days": 30,
     "crack_years": 2,
-    "example_reviews": true
+    "example_reviews": false
   }
 }

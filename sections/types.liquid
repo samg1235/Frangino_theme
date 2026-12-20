@@ -1,8 +1,9 @@
+{%- assign rr = routes.root_url | append: '/' | replace: '//', '/' -%}
 <section class="sec"><div class="wrap">
   <h2 style="margin-bottom:18px">{{ section.settings.heading }}</h2>
   <div class="types">
     {%- for block in section.blocks -%}
-      <a class="type" href="{{ block.settings.link }}" {{ block.shopify_attributes }}><img src="{{ block.settings.photo | asset_url }}" alt="" width="900" height="900" loading="lazy"><span>{{ block.settings.text }}{% render 'icon', name: 'arrow' %}</span></a>
+      <a class="type" href="{{ rr }}{{ block.settings.link | remove_first: '/' }}" {{ block.shopify_attributes }}><img src="{{ block.settings.photo | asset_url }}" alt="" width="900" height="900" loading="lazy"><span>{{ block.settings.text }}{% render 'icon', name: 'arrow' %}</span></a>
     {%- endfor -%}
   </div>
 </div></section>

@@ -1,3 +1,4 @@
+{%- assign rr = routes.root_url | append: '/' | replace: '//', '/' -%}
 {%- liquid
   assign m = product.metafields.custom
   assign name = m.plain_name | default: m.name | default: product.title
@@ -39,7 +40,7 @@
     {%- endif -%}
   </div>
   <div class="name">
-    <p class="crumb"><a href="/collections/rings">All rings</a></p>
+    <p class="crumb"><a href="{{ rr }}collections/rings">All rings</a></p>
     <h1>{{ name }}<span>{{ m.line }}</span></h1>
     {%- if settings.example_reviews -%}<a class="rr" href="#reviews">{% render 'stars' %}<span>Sample reviews</span></a>{%- endif -%}
     <div class="story">{{ product.description }}</div>

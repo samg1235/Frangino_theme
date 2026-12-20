@@ -1,0 +1,75 @@
+{%- doc -%}
+  Title and search description of a page. Shopify's own text wins when there is one.
+  @param {string} part - title or desc
+{%- enddoc -%}
+{%- liquid
+  assign h = ''
+  if request.page_type == 'page'
+    assign h = page.handle
+  elsif request.page_type == 'collection'
+    assign h = collection.handle
+  elsif request.page_type == 'policy'
+    assign h = request.path | split: '/' | last
+  endif
+  assign d = ''
+  case request.page_type
+    when 'index'
+      assign d = 'Men’s wedding rings in tungsten, with real oak, antler and shell. Free ring sizer, free delivery in the UK and Australia, and a free size swap.'
+    when 'page'
+      case h
+        when 'contact'
+          assign d = 'Write to Frangino about a ring, a size or an order. A person answers within one working day.'
+        when 'size-guide'
+          assign d = 'UK and Australian ring sizes in millimetres, how to measure a ring he already wears, and how to get a free ring sizer.'
+        when 'ring-care'
+          assign d = 'How to look after a tungsten wedding ring with wood, antler or shell: water, cleaning, heavy lifting and hard knocks.'
+        when 'about'
+          assign d = 'Why Frangino sells men’s wedding rings made to be worn every day, and what we look after: the metal, the material and the size.'
+      endcase
+    when 'collection'
+      case h
+        when 'rings'
+          assign d = 'All our men’s wedding rings in tungsten: wood inside, wood inlay, hammered and plain, in UK and Australian sizes.'
+        when 'favourites'
+          assign d = 'The rings we would show you first: tungsten with real oak, antler, a green inlay and a guitar string.'
+        when 'pairs', 'match-hers'
+          assign d = 'Matching tungsten wedding rings, 8 mm for him and 4 mm for her. 10% less than buying the two on their own.'
+        when 'wood-inside'
+          assign d = 'Men’s tungsten wedding rings with a thin ring of real oak fitted inside the metal.'
+        when 'wood-inlay'
+          assign d = 'Men’s tungsten wedding rings with wood on the outside, some with antler, shell or a guitar string.'
+        when 'hammered'
+          assign d = 'Men’s tungsten wedding rings with a hammered look, in black and in a rose gold tone.'
+        when 'plain'
+          assign d = 'Plain men’s tungsten wedding rings in black, grey and a rose gold tone, with nothing that minds water.'
+      endcase
+    when 'policy'
+      case h
+        when 'shipping-policy'
+          assign d = 'Free delivery in the UK and Australia, how many working days a ring takes, and what happens if it is late or lost.'
+        when 'refund-policy'
+          assign d = '30 days to send a ring back, 60 days to swap the size, who pays the postage and when you get your refund.'
+        when 'terms-of-service'
+          assign d = 'The terms when you buy a ring from Frangino: your order, prices, delivery, returns and your rights.'
+        when 'privacy-policy'
+          assign d = 'What Frangino does with your personal information, and how to ask us about it.'
+        when 'contact-information'
+          assign d = 'How to reach Frangino by email, phone or post.'
+      endcase
+  endcase
+  if part == 'desc'
+    if page_description != blank
+      echo page_description | strip | escape
+    else
+      echo d | escape
+    endif
+  else
+    if request.page_type == 'index'
+      echo 'Men’s wedding rings made for everyday wear | Frangino'
+    elsif page_title contains 'Frangino'
+      echo page_title | escape
+    else
+      echo page_title | append: ' | Frangino' | escape
+    endif
+  endif
+-%}
