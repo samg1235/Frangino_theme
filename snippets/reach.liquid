@@ -1,4 +1,5 @@
 {%- doc -%}
   Email, phone and address, from Theme settings > Contact details. Shown on the contact page and under every policy.
+  @param {boolean} [short] - without the email, for policies that already give it
 {%- enddoc -%}
-<p class="reach">Email: <a href="mailto:{{ settings.email }}">{{ settings.email }}</a>{% if settings.phone != blank %}<br>Phone: <a href="tel:{{ settings.phone | remove: ' ' | remove: '(' | remove: ')' | remove: '-' }}">{{ settings.phone }}</a>{% endif %}{% if settings.address != blank %}<br>Address: <a href="https://www.google.com/maps/search/?api=1&amp;query={{ settings.address | url_encode }}" target="_blank" rel="noopener">{{ settings.address }}</a>{% endif %}</p>
+<p class="reach">{% unless short %}Email: <a href="mailto:{{ settings.email }}">{{ settings.email }}</a><br>{% endunless %}{% if settings.phone != blank %}Phone: <a href="tel:{{ settings.phone | remove: ' ' | remove: '(' | remove: ')' | remove: '-' }}">{{ settings.phone }}</a>{% endif %}{% if settings.address != blank %}{% if settings.phone != blank %}<br>{% endif %}Address: <a href="https://www.google.com/maps/search/?api=1&amp;query={{ settings.address | url_encode }}" target="_blank" rel="noopener">{{ settings.address }}</a>{% endif %}</p>
