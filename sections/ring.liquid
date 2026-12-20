@@ -94,7 +94,11 @@
       {%- assign pair_handle = product.handle | append: '-pair' -%}
       {%- assign pair = all_products[pair_handle] -%}
       {%- if pair != blank -%}
-        <a class="two" href="{{ pair.url }}"><img src="{% render 'light-src', product: pair, w: 260 %}" alt="" width="104" height="104" loading="lazy"><span><b>Make it a pair, {{ pair.price | money_without_trailing_zeros }}</b>8 mm for him and 4 mm for her, 10% less than two</span></a>
+        {%- liquid
+          assign two = product.price | times: 2
+          assign off = two | minus: pair.price | times: 100 | divided_by: two
+        -%}
+        <a class="two" href="{{ pair.url }}"><img src="{% render 'light-src', product: pair, w: 260 %}" alt="" width="104" height="104" loading="lazy"><span><b>Make it a pair, {{ pair.price | money_without_trailing_zeros }}</b>8 mm for him and 4 mm for her{% if off > 0 %}, {{ off }}% less than two{% endif %}</span></a>
       {%- endif -%}
     {%- endif -%}
     <script type="application/json" data-variants>[{%- for v in product.variants -%}{"id":{{ v.id }},"w":{{ v.option1 | json }},"s":{{ v.option2 | json }},"ok":{{ v.available }}}{% unless forloop.last %},{% endunless %}{%- endfor -%}]</script>
