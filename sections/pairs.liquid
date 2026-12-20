@@ -1,9 +1,10 @@
+{%- assign rr = routes.root_url | append: '/' | replace: '//', '/' -%}
 {%- assign pairs = collections['pairs'] -%}
 {%- if pairs.products.size > 0 -%}
 <section class="sec"><div class="wrap">
   <h2>{{ section.settings.heading }}</h2><p class="lead">{{ section.settings.text }}</p>
-  <div class="pairs">
-    {%- for product in pairs.products limit: 3 -%}{%- liquid
+  <div class="pairs{% if section.settings.max > 3 %} four{% endif %}">
+    {%- for product in pairs.products limit: section.settings.max -%}{%- liquid
       assign couple = nil
       for image in product.images
         if image.src contains '-worn'
@@ -12,20 +13,22 @@
         endif
       endfor
     -%}
-    {%- if couple -%}<a class="card duo" href="{{ product.url }}">
+    {%- if couple and section.settings.max < 4 -%}<a class="card duo" href="{{ product.url }}">
       <div class="pic"><img src="{{ couple | image_url: width: 900 }}" alt="{{ couple.alt | default: product.title | escape }}" width="900" height="1125" loading="lazy"><span class="rings"><img src="{% render 'light-src', product: product, w: 300 %}" alt="" width="104" height="104" loading="lazy"></span></div>
       <span class="nm"><span>{{ product.metafields.custom.plain_name | default: product.title }}</span><span>{{ product.price | money_without_trailing_zeros }}</span></span>
       <span class="ds">{{ product.metafields.custom.line }}</span>
     </a>{%- else -%}{% render 'ring-card', product: product %}{%- endif -%}{%- endfor -%}
   </div>
+  <p class="all"><a class="btn" href="{{ rr }}collections/pairs">See all couples rings</a></p>
 </div></section>
 {%- endif -%}
 {% schema %}
 {
   "name": "Matching pairs",
   "settings": [
-    { "type": "text", "id": "heading", "label": "Heading", "default": "Matching sets" },
-    { "type": "text", "id": "text", "label": "Text", "default": "8 mm for him, 4 mm for her. Save 10% when you buy them together." }
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Matching rings for him and her" },
+    { "type": "text", "id": "text", "label": "Text", "default": "One price for both rings. Each in its own size." },
+    { "type": "range", "id": "max", "label": "How many sets", "min": 3, "max": 12, "step": 1, "default": 8 }
   ],
   "presets": [{ "name": "Matching pairs" }]
 }

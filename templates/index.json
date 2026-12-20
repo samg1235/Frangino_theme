@@ -74,7 +74,11 @@
     },
     "pairs": {
       "type": "pairs",
-      "settings": {}
+      "settings": {
+        "heading": "Matching rings for him and her",
+        "text": "One price for both rings. Each in its own size.",
+        "max": 8
+      }
     },
     "everyday": {
       "type": "everyday",
@@ -297,9 +301,9 @@
   "order": [
     "hero",
     "trust",
+    "pairs",
     "rings",
     "hands",
-    "pairs",
     "types",
     "set",
     "roll",

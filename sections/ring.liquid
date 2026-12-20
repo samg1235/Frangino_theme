@@ -20,6 +20,8 @@
     assign is_pair = true
     assign his = m.his_sizes | split: ','
     assign her = m.her_sizes | split: ','
+    assign his_w = m.his_width.value | default: '8' | append: ' mm'
+    assign her_w = m.her_width.value | default: '4' | append: ' mm'
   endif
   assign when = settings.days_min | append: ',' | append: settings.days_max
 -%}
@@ -40,7 +42,7 @@
     {%- endif -%}
   </div>
   <div class="name">
-    <p class="crumb"><a href="{{ rr }}collections/rings">All rings</a></p>
+    <p class="crumb">{% if is_pair %}<a href="{{ rr }}collections/pairs">Couples rings</a>{% else %}<a href="{{ rr }}collections/rings">All rings</a>{% endif %}</p>
     <h1>{{ name }}<span>{{ m.line }}</span></h1>
     {%- if settings.example_reviews -%}<a class="rr" href="#reviews">{% render 'stars' %}<span>Sample reviews</span></a>{%- endif -%}
     <div class="story">{{ product.description }}</div>
@@ -62,10 +64,10 @@
       <input type="radio" name="width" value="{{ widths.first }}" checked hidden>
     {%- endif -%}
     {%- if is_pair -%}
-      <div class="step"><div class="lb"><label for="his">His size, 8 mm</label><button class="link" type="button" data-open="finder" data-for="#his">Find it</button></div>
-        <span class="sel"><select id="his" name="properties[His size (8 mm)]" data-prop="His size (8 mm)"><option value="">Choose a size</option>{% for o in his %}<option value="{{ o }}">{{ o }}</option>{% endfor %}</select></span></div>
-      <div class="step"><div class="lb"><label for="her">Her size, 4 mm</label><button class="link" type="button" data-open="finder" data-for="#her">Find it</button></div>
-        <span class="sel"><select id="her" name="properties[Her size (4 mm)]" data-prop="Her size (4 mm)"><option value="">Choose a size</option>{% for o in her %}<option value="{{ o }}">{{ o }}</option>{% endfor %}</select></span></div>
+      <div class="step"><div class="lb"><label for="his">His size, {{ his_w }}</label><button class="link" type="button" data-open="finder" data-for="#his">Find it</button></div>
+        <span class="sel"><select id="his" name="properties[His size ({{ his_w }})]" data-prop="His size ({{ his_w }})"><option value="">Choose a size</option>{% for o in his %}<option value="{{ o }}">{{ o }}</option>{% endfor %}</select></span></div>
+      <div class="step"><div class="lb"><label for="her">Her size, {{ her_w }}</label><button class="link" type="button" data-open="finder" data-for="#her">Find it</button></div>
+        <span class="sel"><select id="her" name="properties[Her size ({{ her_w }})]" data-prop="Her size ({{ her_w }})"><option value="">Choose a size</option>{% for o in her %}<option value="{{ o }}">{{ o }}</option>{% endfor %}</select></span></div>
       <p class="err" role="alert" hidden>Please choose both sizes, or ask for a sizer first.</p>
     {%- else -%}
       <div class="step"><div class="lb"><label for="size">Size</label><button class="link" type="button" data-open="finder" data-for="#size">Find my size</button></div>

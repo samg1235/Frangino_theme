@@ -34,6 +34,22 @@
       assign f = "Bare brushed grey|Black coating, polished|Then it’s brushed|Fine lines, all in one direction. The grey is the metal’s own colour, so it can’t wear off."
     when 'blackwell'
       assign f = "Brushed black coating, polished edges|Polished black|The black goes on last|A thin black coating over the grey metal, with a brushed grain that hides daily marks."
+    when 'night-sky'
+      assign f = "Black coating, purple and blue inlay|Polished black|Then the colour|Small purple and blue pieces are set into a groove and sealed under a clear coat. No two rings come out the same."
+    when 'moss'
+      assign f = "Bare grey tungsten, green moss agate inlay. His has a hammered look, hers is smooth|Polished grey|Then the moss agate|Green moss agate is set into a groove, level with the metal. The pattern is different in every ring."
+    when 'frost'
+      assign f = "Bare grey tungsten, silver inlay with a meteorite pattern|Polished grey|Then the pattern|A silver strip with a meteorite pattern is set into the groove under a clear coat. It’s the look of meteorite, not a piece of one."
+    when 'northern-lights'
+      assign f = "Black coating, green, blue and pink inlay with an opal look. His has cut edges, hers is smooth|Polished black|Then the colour|Small bright pieces are set into a groove and sealed under a clear coat. They change colour as your hand moves."
+    when 'violet'
+      assign f = "Black coating, crushed purple inlay|Polished black|Then the purple|Crushed purple pieces are set into a groove and sealed under a clear coat. No two rings come out the same."
+    when 'copper-leaf'
+      assign f = "Black coating, purple inlay and flakes in a rose gold tone|Polished black|Then the flakes|Purple pieces and rose gold tone flakes are set into a groove and sealed under a clear coat. No two rings come out the same."
+    when 'pearl'
+      assign f = "Rose gold tone, one strip of white shell, one strip with a meteorite pattern|Polished rose gold tone|Then the two strips|White shell and a silver strip with a meteorite pattern are set side by side. It’s the look of meteorite, not a piece of one."
+    when 'embers'
+      assign f = "Black coating, red and orange inlay with a fire opal look|Polished black|Then the fire|Small red and orange pieces are set into a groove and sealed under a clear coat. They light up as your hand moves."
   endcase
   assign f = f | split: '|'
   case part

@@ -2,7 +2,8 @@
 <section class="stone sec">
   <div class="wrap" style="margin-bottom:20px"><h2>{{ section.settings.heading }}</h2></div>
   <div class="slide">
-    {%- for p in collections['favourites'].products -%}
+    {%- assign from = 'favourites' -%}{%- if product.type == 'Wedding ring pair' -%}{%- assign from = 'pairs' -%}{%- endif -%}
+    {%- for p in collections[from].products -%}
       {%- if p.id != product.id and shown < 4 -%}{%- assign shown = shown | plus: 1 -%}{% render 'ring-card', product: p %}{%- endif -%}
     {%- endfor -%}
   </div>

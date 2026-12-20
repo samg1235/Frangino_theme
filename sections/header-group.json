@@ -26,9 +26,9 @@
         "hers": {
           "type": "link",
           "settings": {
-            "text": "Matching sets",
-            "link": "/collections/match-hers",
-            "photo": "marlow-pair-clear.webp",
+            "text": "Couples rings",
+            "link": "/collections/pairs",
+            "photo": "night-sky-pair-clear.webp",
             "on_computer": true
           }
         },
@@ -97,9 +97,9 @@
         }
       },
       "block_order": [
+        "hers",
         "all",
         "signature",
-        "hers",
         "inside",
         "inlay",
         "hammered",

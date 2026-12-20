@@ -24,7 +24,7 @@
       <div><dt>Metal</dt><dd>Tungsten carbide</dd></div>
       <div><dt>Outside</dt><dd>{% render 'ring-facts', product: product, part: 'outside' %}</dd></div>
       <div><dt>Inside</dt><dd>{% render 'ring-facts', product: product, part: 'inside' %}, rounded for comfort</dd></div>
-      <div><dt>Width</dt><dd>{% if product.type == 'Wedding ring pair' %}8 mm for him, 4 mm for her{% else %}{% for w in widths %}{{ w | remove: ' mm' }}{% if forloop.rindex == 2 %} or {% elsif forloop.last == false %}, {% endif %}{% endfor %} mm{% endif %}</dd></div>
+      <div><dt>Width</dt><dd>{% if product.type == 'Wedding ring pair' %}{{ m.his_width.value | default: '8' }} mm for him, {{ m.her_width.value | default: '4' }} mm for her{% else %}{% for w in widths %}{{ w | remove: ' mm' }}{% if forloop.rindex == 2 %} or {% elsif forloop.last == false %}, {% endif %}{% endfor %} mm{% endif %}</dd></div>
       <div><dt>Water</dt><dd>{% if m.water %}Fine. Showers, swims, washing up{% else %}Washing hands is fine. Take it off to swim or bathe{% endif %}</dd></div>
     </dl>
     <p>{{ section.settings.text }} <a href="{{ rr }}pages/about">Our story</a></p>

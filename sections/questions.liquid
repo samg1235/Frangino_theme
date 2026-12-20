@@ -24,7 +24,7 @@
     {% render 'faq-item', q: 'Can a tungsten ring be resized?', a: a_swap %}
     {% render 'faq-item', q: 'Will it scratch or break?', a: a_break %}
     {% if black %}{% render 'faq-item', q: 'Does the black wear off?', a: 'The black is a thin coating on the tungsten. It holds up well to daily wear. After some years the edges can show a little grey.' %}{% endif %}
-    {% if wood %}{% render 'faq-item', q: 'Can the wood get wet?', a: 'Washing your hands is fine. Take it off to swim or bathe.' %}{% else %}{% render 'faq-item', q: 'Can it get wet?', a: 'Yes. There’s no wood in this one, so showers and swimming are fine.' %}{% endif %}
+    {% if product != blank and product.tags contains 'inlay' %}{% render 'faq-item', q: 'Can they get wet?', a: 'Washing your hands is fine. Take them off to swim or bathe.' %}{% elsif wood %}{% render 'faq-item', q: 'Can the wood get wet?', a: 'Washing your hands is fine. Take it off to swim or bathe.' %}{% else %}{% render 'faq-item', q: 'Can it get wet?', a: 'Yes. There’s no wood in this one, so showers and swimming are fine.' %}{% endif %}
     {% render 'faq-item', q: 'Can it come off in an emergency?', a: a_off %}
     {% render 'faq-item', q: 'How long is delivery?', a: a_time %}
     {% render 'faq-item', q: 'Can I send it back?', a: a_back %}

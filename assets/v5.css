@@ -257,3 +257,6 @@ h2{font-size:56px;letter-spacing:0}.top .logo svg{width:164px}
 /* contact details under a policy, and the country picker */
 .rte.pol{max-width:760px;padding:0 16px 56px;margin-top:-50px}.cty{display:flex;align-items:center;gap:12px;margin:26px 0 0;color:var(--pale)}.cty .sel{flex:0 1 250px}.cty select{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.35)}.cty option{color:#14161A}
 @media(min-width:1000px){.rte.pol{padding:0 16px 104px;margin-top:-98px}.cty,.foot .payi{max-width:1280px;margin:32px auto 0}}
+/* couples rings on the home page: four across on a computer */
+.pairs+.all{margin-top:24px}.pairs+.all .btn{display:inline-flex;width:auto}
+@media(min-width:1000px){.pairs.four{grid-template-columns:repeat(4,minmax(0,1fr))}.pairs+.all{margin-top:36px;text-align:center}}

@@ -1,7 +1,7 @@
 {%- assign rr = routes.root_url | append: '/' | replace: '//', '/' -%}
 <section class="dark"><div class="hdr"><h1>{{ collection.title }}</h1>{% if collection.description != blank %}<p class="lead">{{ collection.description | strip_html }}</p>{% endif %}</div></section>
 <nav class="chips" aria-label="Types of ring">
-  {%- assign links = 'All:rings,Wood inside:wood-inside,Wood inlay:wood-inlay,Hammered:hammered,Plain:plain,Matching sets:match-hers' | split: ',' -%}
+  {%- assign links = 'All:rings,Couples rings:pairs,Wood inside:wood-inside,Wood inlay:wood-inlay,Hammered:hammered,Plain:plain' | split: ',' -%}
   {%- for l in links -%}{%- assign a = l | split: ':' -%}<a href="{{ rr }}collections/{{ a[1] }}"{% if collection.handle == a[1] %} aria-current="page"{% endif %}>{{ a[0] }}</a>{%- endfor -%}
 </nav>
 {%- assign extra = ',4,8,12,' -%}

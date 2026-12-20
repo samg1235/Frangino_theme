@@ -1,7 +1,7 @@
 <section class="set">
-  <div class="in"><h2>{{ section.settings.heading }}</h2><p>{{ section.settings.text }}</p>
+  <div class="in"><h2>{{ section.settings.heading }}</h2><p>{% if product.type == 'Wedding ring pair' %}Both rings, a silicone one for the gym, and a wooden box to hand them over in.{% else %}{{ section.settings.text }}{% endif %}</p>
     <ul class="kit three">
-      <li><div class="pic ph own"><img src="{% if product %}{% render 'light-src', product: product, w: 600 %}{% else %}{{ 'kelham-clear.webp' | asset_url }}{% endif %}" alt="" width="600" height="600" loading="lazy"></div>Your ring</li>
+      <li><div class="pic ph own"><img src="{% if product %}{% render 'light-src', product: product, w: 600 %}{% else %}{{ 'kelham-clear.webp' | asset_url }}{% endif %}" alt="" width="600" height="600" loading="lazy"></div>{% if product.type == 'Wedding ring pair' %}Your two rings{% else %}Your ring{% endif %}</li>
       <li>{% if section.settings.photo_silicone != blank %}<div class="pic ph"><img src="{{ section.settings.photo_silicone | asset_url }}" alt="" width="600" height="600" loading="lazy"></div>{% else %}<div class="pic">{% render 'icon', name: 'silicone' %}</div>{% endif %}Silicone ring</li>
       <li>{% if section.settings.photo_box != blank %}<div class="pic ph"><img src="{{ section.settings.photo_box | asset_url }}" alt="" width="600" height="600" loading="lazy"></div>{% else %}<div class="pic">{% render 'icon', name: 'box' %}</div>{% endif %}Wooden box</li>
     </ul>
