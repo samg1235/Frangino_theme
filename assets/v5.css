@@ -282,4 +282,4 @@ h2{font-size:56px;letter-spacing:0}.top .logo svg{width:164px}
 @media(min-width:1000px){.cr h2{font-size:76px}.cr .ld{font-size:21px;margin-top:14px}.cr figure b{font-size:54px;left:20px;bottom:16px}.cr ol li h3{font-size:29px;margin-top:20px}.cr.three ol{grid-template-columns:repeat(3,minmax(0,1fr))}.cr.three figure b{font-size:70px}.cr .btn{width:fit-content;margin-top:40px}}
 /* about us, short */
 .as-why h1{font:700 46px/1 var(--head);text-transform:uppercase}.as-why p a{color:inherit;text-underline-offset:4px;overflow-wrap:anywhere}.as-why .btn{margin-top:28px}
-@media(min-width:1000px){.as-why h1{font-size:72px}.as-why .btn{margin-top:36px}}
+@media(min-width:1000px){.as-why h1{font-size:72px}.as-why .btn{margin-top:36px;width:auto;display:inline-flex;padding-inline:56px}}
