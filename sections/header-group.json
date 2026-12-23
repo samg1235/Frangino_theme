@@ -89,7 +89,7 @@
         "story": {
           "type": "link",
           "settings": {
-            "text": "Our story",
+            "text": "About us",
             "link": "/pages/about",
             "photo": "",
             "on_computer": true

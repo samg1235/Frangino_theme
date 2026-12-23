@@ -1,45 +1,17 @@
 {%- assign rr = routes.root_url | append: '/' | replace: '//', '/' -%}
-{%- comment -%} Our story. Shows only on the page whose address ends in /about. {%- endcomment -%}
+{%- comment -%} About us: short and factual. Shows only on the page whose address ends in /about. The longer version is in the branch before-about-short-2026-12-23. {%- endcomment -%}
 {%- if page.handle == 'about' -%}
-<section class="as-top"><img src="{{ 'day-kelham.jpg' | asset_url }}" alt="A couple on their wedding day, foreheads together, his hand on her cheek with a black ring on it" width="1400" height="1750" fetchpriority="high">
-  <div class="in"><h1>He never wanted a ring. He wanted you.</h1><p>Frangino is for the man about to wear a ring for the first time, and then for the rest of his life.</p></div></section>
-
+{%- assign tel = settings.phone | remove: ' ' | remove: '(' | remove: ')' | remove: '-' -%}
 <section class="as-why"><div class="wrap">
-  <div><h2>The first ring he’ll ever own</h2>
-    <p>Plenty of men have never worn a ring before their wedding day. Then you slide one on his finger, in front of everyone he knows, and he’s meant to wear it every day until he’s old.</p>
-    <p>But he works with his hands. He lifts. He fixes the car. So the soft gold one comes off, goes in a pocket, and one day it isn’t there.</p>
-    <p class="big">We wanted one built for the marriage, not just the wedding.</p></div>
-  <img src="{{ 'day-marlow.jpg' | asset_url }}" alt="Bride and groom sharing a bag of chips on a kerb" width="1200" height="1500" loading="lazy">
+  <div><h1>About Frangino</h1>
+    <p>Frangino is an online shop for tungsten wedding rings. We sell rings for men, and matching sets for couples.</p>
+    <p>We don’t make the rings ourselves. We choose them from makers who work with tungsten, and they’re sent straight from there to you, in the UK or Australia. Delivery is free.</p>
+    <p>The size is the hard part, especially if the ring is a surprise. So we can post you a free sizer first. If the ring still doesn’t fit, your first swap is free.</p>
+    <p>Got a question? Email <a href="mailto:{{ settings.email }}">{{ settings.email }}</a>{% if settings.phone != blank %} or call <a href="tel:{{ tel }}">{{ settings.phone }}</a>{% endif %}. We answer within one working day.</p>
+    <a class="btn" href="{{ rr }}collections/rings">See the rings</a></div>
+  <img src="{{ 'kelham-1.jpg' | asset_url }}" alt="Black Oak, a brushed black tungsten ring with oak inside" width="1000" height="1000">
 </div></section>
-
-<section class="sd"><div class="wrap hd"><h2>Other rings come with a story. His starts on the day.</h2></div>
-  <ol class="dl">
-    <li><img src="{{ 'story-day1.jpg' | asset_url }}" alt="The first dance, his hand on her back" width="900" height="1125" loading="lazy"><div><b>Day 1</b><p>You both cried. He says he didn’t.</p></div></li>
-    <li><img src="{{ 'story-day412.jpg' | asset_url }}" alt="A baby holding on to dad’s finger" width="900" height="1125" loading="lazy"><div><b>Day 412</b><p>Nobody has slept.</p></div></li>
-    <li><img src="{{ 'story-day3650.jpg' | asset_url }}" alt="His hand on a guitar neck" width="900" height="1125" loading="lazy"><div><b>Day 3,650</b><p>Same three songs.</p></div></li>
-    <li><img src="{{ 'story-day14600.jpg' | asset_url }}" alt="An old couple holding hands, the ring still on his" width="900" height="1125" loading="lazy"><div><b>Day 14,600</b><p>Still on.</p></div></li>
-  </ol></section>
-
-<section class="as-three"><div class="wrap"><h2>Three things we care about</h2>
-  <ul>
-    <li><img src="{{ 'story-first.jpg' | asset_url }}" alt="His hand with a black ring, holding a spanner" width="1200" height="1500" loading="lazy"><h3>Metal that can take it</h3><p>Tungsten is far harder than gold, so it keeps its looks. Hit it hard enough and it can crack. If that happens in the first two years, we send a new one.</p></li>
-    <li><img src="{{ 'story-in.jpg' | asset_url }}" alt="He holds his ring up to the light, real oak inside" width="1100" height="1375" loading="lazy"><h3>Something that’s his</h3><p>Oak, antler, shell, even a guitar string. On some rings it’s on the inside, where only he knows.</p></li>
-    <li><img src="{{ 'story-sizer.jpg' | asset_url }}" alt="Trying a ring sizer on his finger" width="1000" height="1000" loading="lazy"><h3>The right size</h3><p>You’re guessing, and that’s fine. We post a free sizer first. If the ring still doesn’t fit, the first swap is free.</p></li>
-  </ul></div></section>
-
-<section class="as-straight"><div class="wrap"><h2>No shipwrecks. No dinosaur bones. No “today only”.</h2>
-  <p>We don’t make the rings ourselves. We pick them from makers who work in tungsten every day. Then we look after the part that usually goes wrong: the size, the swap, and a straight answer when you write to us.</p>
-  <a href="{{ rr }}pages/contact">Write to us</a></div></section>
-
-<section class="as-days"><div class="wrap"><h2>Rain, speeches, harbour wind. All good days.</h2></div>
-  <ul>
-    <li><img src="{{ 'day-rannoch.jpg' | asset_url }}" alt="Under one umbrella after the ceremony" width="900" height="1125" loading="lazy"></li>
-    <li><img src="{{ 'day-fenwick.jpg' | asset_url }}" alt="Asleep on his shoulder in the back of the car" width="900" height="1125" loading="lazy"></li>
-    <li><img src="{{ 'day-harris.jpg' | asset_url }}" alt="Holding each other on a windy harbour wall" width="900" height="1125" loading="lazy"></li>
-    <li><img src="{{ 'day-cooper.jpg' | asset_url }}" alt="Her head on his shoulder during the speeches" width="900" height="1125" loading="lazy"></li>
-  </ul>
-  <div class="wrap"><a class="btn" href="{{ rr }}collections/rings">Find his ring</a></div></section>
 {%- endif -%}
 {% schema %}
-{ "name": "Our story", "settings": [], "enabled_on": { "templates": ["page"] } }
+{ "name": "About us", "settings": [], "enabled_on": { "templates": ["page"] } }
 {% endschema %}
