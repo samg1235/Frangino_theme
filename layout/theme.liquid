@@ -48,7 +48,13 @@
 <body>
   <a class="sr" href="#main">Skip to the page</a>
   {% sections 'header-group' %}
-  <main id="main" data-page>{{ content_for_layout }}{% if request.page_type == 'policy' %}<div class="rte pol">{% render 'reach', short: true %}</div>{% endif %}</main>
+  <main id="main" data-page>{% if request.page_type == 'policy' %}
+    {%- comment -%} Shopify writes the privacy policy itself: make its email a link and give Frangino its capital letter. {%- endcomment -%}
+    {%- assign mail_to = '<a href="mailto:' | append: settings.email | append: '">' | append: settings.email | append: '</a>' -%}
+    {%- assign mail_from = 'email us at ' | append: settings.email -%}
+    {%- assign mail_new = 'email us at ' | append: mail_to -%}
+    {{- content_for_layout | replace: mail_from, mail_new | replace: '<p>frangino operates', '<p>Frangino operates' | replace: ' frangino is powered', ' Frangino is powered' -}}
+  {% else %}{{ content_for_layout }}{% endif %}{% if request.page_type == 'policy' %}<div class="rte pol">{% render 'reach', short: true %}</div>{% endif %}</main>
   {% sections 'footer-group' %}
   {% render 'finder' %}
   <dialog class="sheet" id="basket" aria-labelledby="bk-t" data-basket>
