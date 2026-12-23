@@ -20,13 +20,13 @@
         "type": "text",
         "id": "phone",
         "label": "Phone",
-        "default": "+1 (607) 444-8642"
+        "default": "+44 7488 813594"
       },
       {
         "type": "text",
         "id": "address",
         "label": "Address",
-        "default": "244 Spring St, New York, NY 10013, USA"
+        "default": "412 The Quadrant, Warrington, WA3 6FW, United Kingdom"
       }
     ]
   },

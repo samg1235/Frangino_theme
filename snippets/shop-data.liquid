@@ -22,6 +22,10 @@
   "logo": {{ 'icon.svg' | asset_url | prepend: 'https:' | json }},
   "email": {{ settings.email | json }},
   {%- if settings.phone != blank %}"telephone": {{ settings.phone | json }},{% endif %}
+  {%- assign spot = settings.address | split: ', ' %}
+  {%- if spot.size == 4 %}
+  "address": { "@type": "PostalAddress", "streetAddress": {{ spot[0] | json }}, "addressLocality": {{ spot[1] | json }}, "postalCode": {{ spot[2] | json }}, "addressCountry": "GB" },
+  {%- endif %}
   "hasShippingService": {
     "@type": "ShippingService",
     "name": "Free delivery",
