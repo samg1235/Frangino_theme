@@ -61,7 +61,7 @@
   endcase
   if part == 'desc'
     if page_description != blank
-      echo page_description | strip | escape
+      echo page_description | strip | replace: 'Free sizer and free delivery.', 'Free sizing kit with your order and free delivery.' | escape
     else
       echo d | escape
     endif
