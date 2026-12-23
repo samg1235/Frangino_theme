@@ -4,10 +4,10 @@
 {%- assign tel = settings.phone | remove: ' ' | remove: '(' | remove: ')' | remove: '-' -%}
 <section class="as-why"><div class="wrap">
   <div><h1>About Frangino</h1>
-    <p>Frangino is an online shop for tungsten wedding rings. We sell rings for men, and matching sets for couples.</p>
-    <p>We don’t make the rings ourselves. We choose them from makers who work with tungsten, and they’re sent straight from there to you, in the UK or Australia. Delivery is free.</p>
-    <p>The size is the hard part, especially if the ring is a surprise. So we can post you a free sizer first. If the ring still doesn’t fit, your first swap is free.</p>
-    <p>Got a question? Email <a href="mailto:{{ settings.email }}">{{ settings.email }}</a>{% if settings.phone != blank %} or call <a href="tel:{{ tel }}">{{ settings.phone }}</a>{% endif %}. We answer within one working day.</p>
+    <p>Frangino sells tungsten wedding rings for men, and matching sets for couples.</p>
+    <p>Tough rings for everyday wear, with free delivery to the UK and Australia.</p>
+    <p>Not sure of the size? We’ll post you a free ring sizer first.</p>
+    <p>Questions? Email <a href="mailto:{{ settings.email }}">{{ settings.email }}</a>{% if settings.phone != blank %} or call <a href="tel:{{ tel }}">{{ settings.phone }}</a>{% endif %}.</p>
     <a class="btn" href="{{ rr }}collections/rings">See the rings</a></div>
   <img src="{{ 'kelham-1.jpg' | asset_url }}" alt="Black Oak, a brushed black tungsten ring with oak inside" width="1000" height="1000">
 </div></section>
