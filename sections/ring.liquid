@@ -65,21 +65,22 @@
     {%- endif -%}
     {%- if is_pair -%}
       <div class="step"><div class="lb"><label for="his">His size, {{ his_w }}</label><button class="link" type="button" data-open="finder" data-for="#his">Find it</button></div>
-        <span class="sel"><select id="his" name="properties[His size ({{ his_w }})]" data-prop="His size ({{ his_w }})"><option value="">Choose a size</option>{% for o in his %}<option value="{{ o }}">{{ o }}</option>{% endfor %}</select></span></div>
+        <span class="sel"><select id="his" name="properties[His size ({{ his_w }})]" data-prop="His size ({{ his_w }})"><option value="">Choose a size</option>{% for o in his %}{%- assign ov = o -%}{%- if o contains 'sizer' or o contains 'sizing' -%}{%- assign ov = 'Order the rings and get a sizing kit first' -%}{%- endif -%}<option value="{{ ov }}">{{ ov }}</option>{% endfor %}</select></span></div>
       <div class="step"><div class="lb"><label for="her">Her size, {{ her_w }}</label><button class="link" type="button" data-open="finder" data-for="#her">Find it</button></div>
-        <span class="sel"><select id="her" name="properties[Her size ({{ her_w }})]" data-prop="Her size ({{ her_w }})"><option value="">Choose a size</option>{% for o in her %}<option value="{{ o }}">{{ o }}</option>{% endfor %}</select></span></div>
-      <p class="err" role="alert" hidden>Please choose both sizes, or ask for a sizer first.</p>
+        <span class="sel"><select id="her" name="properties[Her size ({{ her_w }})]" data-prop="Her size ({{ her_w }})"><option value="">Choose a size</option>{% for o in her %}{%- assign ov = o -%}{%- if o contains 'sizer' or o contains 'sizing' -%}{%- assign ov = 'Order the rings and get a sizing kit first' -%}{%- endif -%}<option value="{{ ov }}">{{ ov }}</option>{% endfor %}</select></span></div>
+      <p class="note" hidden>You pay for the rings today and we post you a free sizing kit first. Email us the sizes that fit, then we send your rings.</p>
+      <p class="err" role="alert" hidden>Please choose both sizes. Not sure? Pick “Order the rings and get a sizing kit first”.</p>
     {%- else -%}
       <div class="step"><div class="lb"><label for="size">Size</label><button class="link" type="button" data-open="finder" data-for="#size">Find my size</button></div>
         <div class="sizes" role="group" aria-label="Size"></div><span class="sel hide"><select id="size" data-size tabindex="-1" aria-hidden="true"><option value="">Choose a size</option></select></span>
-        <p class="note" hidden>We post a free sizer first. Email us the size, then we send the ring.</p>
-        <p class="err" role="alert" hidden>Please choose a size. Not sure? Pick “Send me a free sizer”.</p></div>
+        <p class="note" hidden>You pay for the ring today and we post you a free sizing kit first. Email us the size that fits, then we send your ring.</p>
+        <p class="err" role="alert" hidden>Please choose a size. Not sure? Pick “Order the ring and get a sizing kit first”.</p></div>
     {%- endif -%}
     {%- render 'engrave', product: product, is_pair: is_pair -%}
     <button class="btn" type="submit" data-label="Add to basket, {{ product.price | money_without_trailing_zeros }}"{% unless product.available %} disabled{% endunless %}>{% if product.available %}Add to basket{% else %}Sold out{% endif %}</button>
     <div class="fast" data-fast hidden>{{ form | payment_button }}</div>
     {% render 'pay-icons' %}
-    <p class="when">{% render 'icon', name: 'truck', class: 'ico' %}<span>Order today and it arrives between <b data-when="{{ when }}">{{ settings.days_min }} and {{ settings.days_max }} working days</b></span></p>
+    <p class="when">{% render 'icon', name: 'truck', class: 'ico' %}<span>Order today and it arrives between <b data-when="{{ when }}">{{ settings.days_min }} and {{ settings.days_max }} working days</b></span><span data-kit hidden>Your {% if is_pair %}rings arrive{% else %}ring arrives{% endif %} <b data-kit-days>{{ settings.days_min }} to {{ settings.days_max }} working days</b> after you email us the size{% if is_pair %}s{% endif %}</span></p>
     <ul class="prom">
       <li>{% render 'icon', name: 'swap', class: 'ico' %}<span>Free size swap, {{ settings.swap_days }} days</span></li>
       <li>{% render 'icon', name: 'back', class: 'ico' %}<span>{{ settings.return_days }}-day returns</span></li>

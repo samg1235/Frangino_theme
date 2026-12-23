@@ -11,8 +11,8 @@
     endunless
   endif
 -%}
-{%- capture a_size -%}Choose “Send me a free sizer” when you order. The sizer comes first, you email us the size, then we send the ring. You can also measure a ring he already wears with our size finder.{%- endcapture -%}
-{%- capture a_swap -%}No, the metal is too hard. That’s why the sizer is free. If it still doesn’t fit, post it back unworn within {{ settings.swap_days }} days and we send the new size free, once.{%- endcapture -%}
+{%- capture a_size -%}Buy the ring and choose “Order the ring and get a sizing kit first” instead of a size. We post you a free sizing kit, you email us the size that fits, then we send your ring. You can also measure a ring he already wears with our size finder.{%- endcapture -%}
+{%- capture a_swap -%}No, the metal is too hard. That’s why we can send a free sizing kit before your ring. If it still doesn’t fit, post it back unworn within {{ settings.swap_days }} days and we send the new size free, once.{%- endcapture -%}
 {%- capture a_break -%}Keys and tools won’t easily mark it. It’s hard rather than bendy, so a heavy knock on stone can crack it. If that happens in the first {{ settings.crack_years }} years, we replace it once, free.{%- endcapture -%}
 {%- capture a_off -%}Yes. It can’t be cut like gold, but a jeweller or a hospital emergency department can crack it off with locking pliers.{%- endcapture -%}
 {%- capture a_time -%}{{ settings.days_min }} to {{ settings.days_max }} working days, tracked and free, in the UK and Australia.{% if settings.engraving %} Engraving adds {{ settings.eng_days | default: 2 }} working days.{% endif %}{%- endcapture -%}

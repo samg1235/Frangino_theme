@@ -96,6 +96,7 @@
   }
 
   /* ---------- buying ---------- */
+  const isKit = (v) => /sizer|sizing kit/i.test(v);
   let sizeTarget = null;
   function buy(f) {
     const data = JSON.parse($('[data-variants]', f).textContent), size = $('select[data-size]', f), err = $('.err', f), note = $('.note', f), page = f.closest('[data-page]') || document;
@@ -106,21 +107,23 @@
       data.filter((v) => v.w === width()).forEach((v) => { const o = new Option(v.s + (v.ok ? '' : ', sold out'), v.s); o.disabled = !v.ok; size.add(o); });
       if ([...size.options].some((o) => o.value === keep && !o.disabled)) size.value = keep;
     };
-    const say = () => { if (!size) return; const sizer = /sizer/i.test(size.value); if (note) note.hidden = !sizer; err.hidden = true; size.parentElement.classList.remove('bad'); };
+    const kit = () => (size ? [size] : $$('select[data-prop]', f)).some((x) => isKit(x.value));
+    const say = () => { if (note) note.hidden = !kit(); if (!size) return; err.hidden = true; size.parentElement.classList.remove('bad'); };
     const grid = $('.sizes', f);
     const face = () => { const v = size && data.find((x) => x.w === width() && x.s === size.value); $$('[data-label]', f.closest('[data-page]') || f).forEach((b) => { b.textContent = !size || v ? b.dataset.label : 'Choose a size'; }); if (grid) $$('button', grid).forEach((b) => b.setAttribute('aria-pressed', b.value === size.value)); };
-    const tiles = () => { if (!grid) return; grid.replaceChildren(...[...size.options].slice(1).map((o) => { const b = el('button', /sizer/i.test(o.value) ? 'wide' : '', /sizer/i.test(o.value) ? 'Not sure? Send me a free sizer' : o.value); b.type = 'button'; b.value = o.value; b.disabled = o.disabled; b.onclick = () => { size.value = o.value; size.dispatchEvent(new Event('change', { bubbles: true })); }; return b; })); };
-    const idf = $('[data-id]', f), fast = $('[data-fast]', f);
+    const tiles = () => { if (!grid) return; grid.replaceChildren(...[...size.options].slice(1).map((o) => { const b = el('button', isKit(o.value) ? 'wide' : '', isKit(o.value) ? 'Not sure? Order the ring and get a sizing kit first' : o.value); b.type = 'button'; b.value = o.value; b.disabled = o.disabled; b.onclick = () => { size.value = o.value; size.dispatchEvent(new Event('change', { bubbles: true })); }; return b; })); };
+    const kitLine = $('[data-kit]', f), idf = $('[data-id]', f), fast = $('[data-fast]', f);
     const ready = () => {
       const v = size ? data.find((x) => x.w === width() && x.s === size.value) : data[0], ok = !!v && v.ok && $$('select[data-prop]', f).every((s) => s.value);
       if (idf) { idf.disabled = !v; if (v && idf.value !== String(v.id)) { idf.value = v.id; idf.dispatchEvent(new Event('change', { bubbles: true })); } }
+      if (kitLine) { const on = kit(), d = $('[data-when]', kitLine.parentElement); kitLine.hidden = !on; kitLine.previousElementSibling.hidden = on; if (d) $('[data-kit-days]', kitLine).textContent = d.dataset.when.replace(',', ' to ') + ' working days'; }
       if (fast) fast.hidden = !ok || !!$('[data-engrave]:checked', f);
     };
     fill(); say(); tiles(); face(); ready();
     f.addEventListener('change', ready);
     $$('input[name=width]', f).forEach((r) => r.addEventListener('change', () => { fill(); say(); tiles(); face(); const n = parseInt(r.value, 10), g = $('.gal', page); if (g && g.showPhoto) g.showPhoto('hand-' + n); pickHand(page, n); }));
     if (size) size.addEventListener('change', () => { say(); face(); });
-    $$('select[data-prop]', f).forEach((s) => s.addEventListener('change', () => { err.hidden = true; s.parentElement.classList.remove('bad'); }));
+    $$('select[data-prop]', f).forEach((s) => s.addEventListener('change', () => { say(); err.hidden = true; s.parentElement.classList.remove('bad'); }));
     const eb = $('[data-eng]', f), eg = eb && engrave(eb, f, page, ready);
     f.addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -237,7 +240,7 @@
     c.items.forEach((it, i) => {
       const r = el('div', 'ln'), g = el('div', 'g'), t = el('div', 't'), im = el('img'); im.src = it.image; im.alt = ''; im.width = 84; im.height = 84;
       t.append(el('b', '', short(it.product_title)), el('span', '', money(it.final_line_price))); g.append(t);
-      if (it.variant_title) g.append(el('small', '', it.variant_title.replace(' / ', ', size ').replace('size Send me a free sizer', 'sizer first')));
+      if (it.variant_title) g.append(el('small', '', it.variant_title.replace(' / ', ', size ').replace(/size .*(sizer|sizing kit).*/i, 'sizing kit first, then the ring')));
       Object.entries(it.properties || {}).forEach(([k, v]) => g.append(el('small', '', k + ': ' + v)));
       const q = el('div', 'qty'), w = el('div', 'q'), m = el('button', '', '−'), p = el('button', '', '+'), x = el('button', 'link', 'Remove');
       m.type = p.type = x.type = 'button'; m.setAttribute('aria-label', 'One less ' + short(it.product_title)); p.setAttribute('aria-label', 'One more ' + short(it.product_title));
@@ -262,7 +265,7 @@
   /* ---------- size finder: millimetres across a ring that fits ---------- */
   function finder(d) {
     const UK = JSON.parse($('[data-uk]', d).textContent), mm = $('#fz-mm', d), big = $('.dia b', d), dia = $('.dia', d), res = $('.res', d), use = $('[data-use]', d), [less, more] = $$('.rng button', d);
-    const pick = (v) => { const o = sizeTarget && [...sizeTarget.options].find((x) => (v ? x.value === v : /sizer/i.test(x.value)) && !x.disabled); if (o) { sizeTarget.value = o.value; sizeTarget.dispatchEvent(new Event('change', { bubbles: true })); } return !!o; };
+    const pick = (v) => { const o = sizeTarget && [...sizeTarget.options].find((x) => (v ? x.value === v : isKit(x.value)) && !x.disabled); if (o) { sizeTarget.value = o.value; sizeTarget.dispatchEvent(new Event('change', { bubbles: true })); } return !!o; };
     const draw = () => {
       const [uk, w] = UK[mm.value]; big.textContent = w.toFixed(1) + ' mm'; dia.style.setProperty('--z', (0.8 + mm.value * 0.0135).toFixed(3));
       res.innerHTML = ''; res.append('Size: ', el('strong', '', uk)); use.textContent = sizeTarget ? 'Use size ' + uk : 'Got it, size ' + uk;
