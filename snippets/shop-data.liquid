@@ -56,6 +56,7 @@
     {
       "@type": "MerchantReturnPolicy",
       "applicableCountry": "{{ a[0] }}",
+      "returnPolicyCountry": "GB",
       "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
       "merchantReturnDays": {{ settings.return_days }},
       "merchantReturnLink": {{ home | append: 'policies/refund-policy' | json }},

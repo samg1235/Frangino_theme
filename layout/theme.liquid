@@ -53,7 +53,8 @@
     {%- assign mail_to = '<a href="mailto:' | append: settings.email | append: '">' | append: settings.email | append: '</a>' -%}
     {%- assign mail_from = 'email us at ' | append: settings.email -%}
     {%- assign mail_new = 'email us at ' | append: mail_to -%}
-    {{- content_for_layout | replace: mail_from, mail_new | replace: '<p>frangino operates', '<p>Frangino operates' | replace: ' frangino is powered', ' Frangino is powered' -}}
+    {%- capture swap_new -%}<h2>Where returns go</h2><p>{{ settings.address | escape }}</p><p>Email us first, so we know it’s coming. If you’re sending a ring back from Australia, that’s international post. You pay for it if you’ve changed your mind. We pay if the ring is faulty, damaged or not the one you ordered.</p><h2>Swapping the size</h2>{%- endcapture -%}
+    {{- content_for_layout | replace: mail_from, mail_new | replace: '<p>frangino operates', '<p>Frangino operates' | replace: ' frangino is powered', ' Frangino is powered' | replace: '<h2>Swapping the size</h2>', swap_new -}}
   {% else %}{{ content_for_layout }}{% endif %}{% if request.page_type == 'policy' %}<div class="rte pol">{% render 'reach', short: true %}</div>{% endif %}</main>
   {% sections 'footer-group' %}
   {% render 'finder' %}
