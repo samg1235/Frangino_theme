@@ -1,0 +1,37 @@
+{%- doc -%}
+  The short story of a ring, shown right after the buy box. Prints nothing for a ring without one.
+  @param {product} product - the ring
+  @param {string} part - line (under the name), open (the first line), text or fact (sizes)
+{%- enddoc -%}
+{%- liquid
+  assign f = ''
+  case product.handle
+    when 'night-sky-pair'
+      assign f = "Matching black tungsten wedding rings · 8 mm and 4 mm|Think of a night you’d both go back to.|Maybe it was the night you met. Or the one you stayed up talking until sunrise. Violet and blue flecks catch the light against black tungsten. On the 8 mm band they form a broad sweep of colour. On the 4 mm they trace a fine line. Engrave the date inside and keep the story between you.|Both rings are included. Choose each size separately."
+    when 'moss-pair'
+      assign f = "Green moss agate wedding rings · 8 mm and 4 mm|Same green. Two very different rings.|One of you loves a bold, hammered edge. The other wants a smooth, slim band. Look closely and you’ll see what ties them together. Green moss agate branches across both rings like woodland seen from above.|The 8 mm band has a hammered finish and the 4 mm band is smooth. Choose a size for each."
+    when 'northern-lights-pair'
+      assign f = "Black tungsten wedding rings · Opal-effect inlay|The pink is easy to miss.|Look past the green and blue and you’ll spot tiny flashes of pink in the dark. The wider band has angled edges that catch the light alongside the inlay. On the slimmer one, a smooth black rim leaves all the colour to the centre.|The pair includes an 8 mm ring and a 4 mm ring, each in your chosen size."
+    when 'frost-pair'
+      assign f = "Grey tungsten wedding rings · Silver meteorite pattern|From across the room, they look like simple silver bands.|Up close, fine lines cross the centre like frost on a window. Polished grey tungsten frames the silver pattern on both rings. The wider band gives you more of that intricate detail, while the slimmer one catches the light in a narrow streak.|One 8 mm band and one 4 mm band, each with a smooth, rounded interior."
+    when 'kelham'
+      assign f = "Brushed black tungsten wedding ring · Real oak lining|The best part disappears when you put it on.|On your hand, Black Oak is a simple brushed black band with a fine glint at each edge. Slip it off and you’ll see the warm grain of real oak running all the way round the inside. For the man who likes to keep a little of the outdoors close.|Choose 6 mm for a narrower profile or 8 mm for a broader band."
+    when 'tenor'
+      assign f = "Rose gold-tone tungsten wedding ring · Dark wood and guitar string|For the man who still has his first guitar.|Run a fingernail across the centre and you can feel the winding of a guitar string. It sits between two strips of dark wood, framed by a polished rose gold-tone finish. For the engraving, how about the date of the first gig you went to together?|An 8 mm band with a rounded interior and free engraving."
+    when 'rannoch'
+      assign f = "Black tungsten wedding ring · Deer antler and oak|Look closely at the pale stripe.|The small dark markings belong to the deer antler itself. Two narrow strips of oak frame it, and the angled faces of the black tungsten catch the light as your hand moves. The grain and markings vary from one ring to the next.|An 8 mm band with a hammered finish and a polished, rounded interior."
+    when 'harris'
+      assign f = "Polished tungsten wedding ring · Abalone shell and wood|Turn your hand. The green becomes blue.|A narrow strip of abalone shell runs between two bands of warm wood. As the shell catches the light, deep green gives way to blue, sometimes with a little pink at the edges. The polished tungsten picks up the colours around it.|An 8 mm band with a rounded interior for everyday wear."
+  endcase
+  assign f = f | split: '|'
+  case part
+    when 'line'
+      echo f[0]
+    when 'open'
+      echo f[1]
+    when 'text'
+      echo f[2]
+    when 'fact'
+      echo f[3]
+  endcase
+-%}

@@ -283,3 +283,7 @@ h2{font-size:56px;letter-spacing:0}.top .logo svg{width:164px}
 /* about us, short */
 .as-why h1{font:700 46px/1 var(--head);text-transform:uppercase}.as-why p a[href^="tel:"]{white-space:nowrap}.as-why p a{color:inherit;text-underline-offset:4px;overflow-wrap:anywhere}.as-why .btn{margin-top:28px}
 @media(min-width:1000px){.as-why h1{font-size:72px}.as-why .btn{margin-top:36px;width:auto;display:inline-flex;padding-inline:56px}}
+
+/* The ring's story, right after the buy box */
+.rs{background:var(--tile)}.rs img{display:block;width:100%;height:auto;aspect-ratio:5/4;object-fit:cover}.rs .in{padding:30px 16px 42px}.rs h2{font:700 38px/1.02 var(--head);text-transform:uppercase;text-wrap:balance}.rs p{margin-top:14px;font-size:18px;line-height:1.5;color:var(--mute);text-wrap:pretty}.rs .ft{color:var(--ink);font-size:17px;font-weight:600;line-height:1.4}
+@media(min-width:1000px){.rs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}.rs img{aspect-ratio:auto;height:620px}.rs .in{padding:60px max(40px,calc((100vw - 1280px)/2)) 60px 84px}.rs h2{font-size:60px}.rs p{margin-top:20px;font-size:20px;max-width:34em}.rs .ft{font-size:18px}}

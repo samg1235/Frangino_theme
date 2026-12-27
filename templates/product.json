@@ -4,6 +4,10 @@
       "type": "ring",
       "settings": {}
     },
+    "story": {
+      "type": "ring-story",
+      "settings": {}
+    },
     "set": {
       "type": "set",
       "settings": {}
@@ -201,6 +205,7 @@
   },
   "order": [
     "ring",
+    "story",
     "life",
     "about",
     "craft",

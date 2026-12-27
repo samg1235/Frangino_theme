@@ -1,6 +1,10 @@
 {%- liquid
   assign m = product.metafields.custom
   assign name = m.plain_name | default: m.name | default: product.title
+  capture story
+    render 'ring-story', product: product, part: 'open'
+  endcapture
+  assign story = story | strip
   assign lines = m.points | newline_to_br | split: '<br />'
 -%}
 {%- if m.points != blank -%}
@@ -10,7 +14,7 @@
   </div>
   <div class="in">
     <h2>About the {{ name }}</h2>
-    <div class="st">{{ product.description }}</div>
+    {%- if story == blank -%}<div class="st">{{ product.description }}</div>{%- endif -%}
     <ol>{%- for l in lines -%}{%- assign p = l | strip | split: '|' -%}<li><span class="num" aria-hidden="true">{{ forloop.index }}</span><div><b>{{ p[1] }}</b><p>{{ p[2] }}</p></div></li>{%- endfor -%}</ol>
   </div>
 </section>

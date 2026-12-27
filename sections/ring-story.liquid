@@ -1,0 +1,23 @@
+{%- comment -%} The story of this ring, beside its close-up. The words are in snippets/ring-story.liquid. {%- endcomment -%}
+{%- liquid
+  assign m = product.metafields.custom
+  assign name = m.plain_name | default: m.name | default: product.title
+  assign h = product.handle | remove: '-pair'
+  capture open
+    render 'ring-story', product: product, part: 'open'
+  endcapture
+  assign open = open | strip
+-%}
+{%- if open != blank -%}
+<section class="rs">
+  <img src="{{ 'craft-' | append: h | append: '.jpg' | asset_url }}" alt="{{ name | escape }}, close up" width="1100" height="1100" loading="lazy">
+  <div class="in">
+    <h2>{{ open }}</h2>
+    <p>{% render 'ring-story', product: product, part: 'text' %}</p>
+    <p class="ft">{% render 'ring-story', product: product, part: 'fact' %}</p>
+  </div>
+</section>
+{%- endif -%}
+{% schema %}
+{ "name": "Ring story", "settings": [], "enabled_on": { "templates": ["product"] } }
+{% endschema %}

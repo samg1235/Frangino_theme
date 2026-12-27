@@ -23,6 +23,10 @@
     assign his_w = m.his_width.value | default: '8' | append: ' mm'
     assign her_w = m.her_width.value | default: '4' | append: ' mm'
   endif
+  capture story_line
+    render 'ring-story', product: product, part: 'line'
+  endcapture
+  assign story_line = story_line | strip
   assign when = settings.days_min | append: ',' | append: settings.days_max
 -%}
 <section class="ring">
@@ -43,9 +47,9 @@
   </div>
   <div class="name">
     <p class="crumb">{% if is_pair %}<a href="{{ rr }}collections/pairs">Couples rings</a>{% else %}<a href="{{ rr }}collections/rings">All rings</a>{% endif %}</p>
-    <h1>{{ name }}<span>{{ m.line }}</span></h1>
+    <h1>{{ name }}<span>{{ story_line | default: m.line }}</span></h1>
     {%- if settings.example_reviews -%}<a class="rr" href="#reviews">{% render 'stars' %}<span>Sample reviews</span></a>{%- endif -%}
-    <div class="story">{{ product.description }}</div>
+    {%- if story_line == blank -%}<div class="story">{{ product.description }}</div>{%- endif -%}
   </div>
   <div class="buyc">
   {%- form 'product', product, class: 'buy', data-buy: 'true', novalidate: 'novalidate' -%}
