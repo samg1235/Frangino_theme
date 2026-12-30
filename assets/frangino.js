@@ -111,7 +111,8 @@
     const say = () => { if (note) note.hidden = !kit(); if (!size) return; err.hidden = true; size.parentElement.classList.remove('bad'); };
     const grid = $('.sizes', f);
     const face = () => { const v = size && data.find((x) => x.w === width() && x.s === size.value); $$('[data-label]', f.closest('[data-page]') || f).forEach((b) => { b.textContent = !size || v ? b.dataset.label : 'Choose a size'; }); if (grid) $$('button', grid).forEach((b) => b.setAttribute('aria-pressed', b.value === size.value)); };
-    const tiles = () => { if (!grid) return; grid.replaceChildren(...[...size.options].slice(1).map((o) => { const b = el('button', isKit(o.value) ? 'wide' : '', isKit(o.value) ? 'Not sure? Order the ring and get a sizing kit first' : o.value); b.type = 'button'; b.value = o.value; b.disabled = o.disabled; b.onclick = () => { size.value = o.value; size.dispatchEvent(new Event('change', { bubbles: true })); }; return b; })); };
+    const half = $('[data-half]', f);
+    const tiles = () => { if (!grid) return; if (half) half.hidden = !['S½', 'T½'].every((z) => data.some((v) => v.w === width() && v.s === z)); grid.replaceChildren(...[...size.options].slice(1).map((o) => { const b = el('button', isKit(o.value) ? 'wide' : '', isKit(o.value) ? 'Not sure? Order the ring and get a sizing kit first' : o.value); b.type = 'button'; b.value = o.value; b.disabled = o.disabled; b.onclick = () => { size.value = o.value; size.dispatchEvent(new Event('change', { bubbles: true })); }; return b; })); };
     const kitLine = $('[data-kit]', f), idf = $('[data-id]', f), fast = $('[data-fast]', f);
     const ready = () => {
       const v = size ? data.find((x) => x.w === width() && x.s === size.value) : data[0], ok = !!v && v.ok && $$('select[data-prop]', f).every((s) => s.value);

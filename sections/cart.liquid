@@ -7,7 +7,7 @@
   </div>
   <form class="cf" action="{{ routes.cart_url }}" method="post">
     <div class="t"><span>Total</span><span data-total>{{ cart.total_price | money_without_trailing_zeros }}</span></div>
-    <p>Delivery is free, in the UK and Australia.</p>
+    <p>FREE Delivery</p>
     <button class="btn" type="submit" name="checkout" data-checkout>Check out</button>
     {%- if additional_checkout_buttons -%}<div class="fast">{{ content_for_additional_checkout_buttons }}</div>{%- endif -%}
     {% render 'pay-icons' %}

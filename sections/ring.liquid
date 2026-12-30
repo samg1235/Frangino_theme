@@ -68,16 +68,19 @@
       <input type="radio" name="width" value="{{ widths.first }}" checked hidden>
     {%- endif -%}
     {%- if is_pair -%}
-      <div class="step"><div class="lb"><label for="his">His size, {{ his_w }}</label><button class="link" type="button" data-open="finder" data-for="#his">Find it</button></div>
+      <div class="step"><div class="lb"><label for="his">His size (UK / AU), {{ his_w }}</label><button class="link" type="button" data-open="finder" data-for="#his">Find it</button></div>
         <span class="sel"><select id="his" name="properties[His size ({{ his_w }})]" data-prop="His size ({{ his_w }})"><option value="">Choose a size</option>{% for o in his %}{%- assign ov = o -%}{%- if o contains 'sizer' or o contains 'sizing' -%}{%- assign ov = 'Order the rings and get a sizing kit first' -%}{%- endif -%}<option value="{{ ov }}">{{ ov }}</option>{% endfor %}</select></span></div>
-      <div class="step"><div class="lb"><label for="her">Her size, {{ her_w }}</label><button class="link" type="button" data-open="finder" data-for="#her">Find it</button></div>
+      <div class="step"><div class="lb"><label for="her">Her size (UK / AU), {{ her_w }}</label><button class="link" type="button" data-open="finder" data-for="#her">Find it</button></div>
         <span class="sel"><select id="her" name="properties[Her size ({{ her_w }})]" data-prop="Her size ({{ her_w }})"><option value="">Choose a size</option>{% for o in her %}{%- assign ov = o -%}{%- if o contains 'sizer' or o contains 'sizing' -%}{%- assign ov = 'Order the rings and get a sizing kit first' -%}{%- endif -%}<option value="{{ ov }}">{{ ov }}</option>{% endfor %}</select></span></div>
       <p class="note" hidden>You pay for the rings today and we post you a free sizing kit first. Email us the sizes that fit, then we send your rings.</p>
+      {%- assign his_all = his | join: '|' -%}{%- assign her_all = her | join: '|' -%}
+      {%- if his_all contains 'S½' and his_all contains 'T½' and her_all contains 'S½' and her_all contains 'T½' -%}<p class="note">Usually a whole size? Pick the half above, so T becomes T½.</p>{%- endif %}
       <p class="err" role="alert" hidden>Please choose both sizes. Not sure? Pick “Order the rings and get a sizing kit first”.</p>
     {%- else -%}
-      <div class="step"><div class="lb"><label for="size">Size</label><button class="link" type="button" data-open="finder" data-for="#size">Find my size</button></div>
+      <div class="step"><div class="lb"><label for="size">Size (UK / AU)</label><button class="link" type="button" data-open="finder" data-for="#size">Find my size</button></div>
         <div class="sizes" role="group" aria-label="Size"></div><span class="sel hide"><select id="size" data-size tabindex="-1" aria-hidden="true"><option value="">Choose a size</option></select></span>
         <p class="note" hidden>You pay for the ring today and we post you a free sizing kit first. Email us the size that fits, then we send your ring.</p>
+        <p class="note" data-half hidden>Usually a whole size? Pick the half above, so T becomes T½.</p>
         <p class="err" role="alert" hidden>Please choose a size. Not sure? Pick “Order the ring and get a sizing kit first”.</p></div>
     {%- endif -%}
     {%- render 'engrave', product: product, is_pair: is_pair -%}
