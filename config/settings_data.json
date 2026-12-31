@@ -14,18 +14,29 @@
     "address": "412 The Quadrant, Warrington, WA3 6FW, United Kingdom",
     "days_min": 7,
     "days_max": 14,
-    "engraving": true,
-    "eng_days": 2,
-    "eng_letters": 30,
     "prep_min": 1,
     "prep_max": 2,
     "swap_days": 60,
     "return_days": 30,
     "crack_years": 2,
     "example_reviews": false,
+    "engraving": true,
+    "eng_days": 2,
+    "eng_letters": 30,
+    "content_for_index": [],
     "blocks": {
       "consentmo-gdpr-4fbe573f-a377-4fea-9801-3ee0858cae41": {
         "type": "shopify://apps/consentmo-gdpr/blocks/gdpr_cookie_consent/4fbe573f-a377-4fea-9801-3ee0858cae41",
+        "disabled": false,
+        "settings": {}
+      },
+      "15048993943116965467": {
+        "type": "shopify://apps/consentmo-gdpr/blocks/ada_compliance/4fbe573f-a377-4fea-9801-3ee0858cae41",
+        "disabled": false,
+        "settings": {}
+      },
+      "14327677521557774844": {
+        "type": "shopify://apps/simprosys-google-shopping-feed/blocks/core_settings_block/1f0b859e-9fa6-4007-97e8-4513aff5ff3b",
         "disabled": false,
         "settings": {}
       }
