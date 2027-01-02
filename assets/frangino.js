@@ -144,7 +144,9 @@
     const st = $('.stick', page);
     if (st) {
       const b = $('.btn', f);
-      new IntersectionObserver(([x]) => st.classList.toggle('on', !x.isIntersecting && x.boundingClientRect.top < 0)).observe(b);
+      /* phones: price and button from the first screen; wider screens: once the real button is scrolled past */
+      const phone = matchMedia('(max-width: 999px)');
+      new IntersectionObserver(([x]) => st.classList.toggle('on', !x.isIntersecting && (phone.matches || x.boundingClientRect.top < 0))).observe(b);
       $('.btn', st).addEventListener('click', () => { if (size && size.value) f.requestSubmit(); else { const s = size || $('select[data-prop]', f); (grid || s).scrollIntoView({ block: 'center', behavior: calm.matches ? 'auto' : 'smooth' }); s.focus({ preventScroll: true }); } });
     }
   }
